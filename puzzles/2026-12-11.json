@@ -1,0 +1,13 @@
+{
+    "date":  "2026-12-11",
+    "diveNumber":  16,
+    "promptIds":  [
+                      "osc-musical",
+                      "gen-courtroom",
+                      "ani-scarlett",
+                      "osc-one-word",
+                      "gen-zombie",
+                      "gen-horror",
+                      "trv-city-title"
+                  ]
+}

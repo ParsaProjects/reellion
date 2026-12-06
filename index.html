@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#11050b">
+  <title>REELLION · The Daily Screening</title>
+  <meta name="description" content="A retro pixel-art movie theater daily trivia game. Rarer film answers roll further down the 35mm film reel.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script defer src="js/dataset_wikidata.js"></script>
+  <script defer src="js/curation.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/canvas.js"></script>
+  <script defer src="js/online.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+  <canvas id="ocean-canvas" aria-hidden="true"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Top Fixed Header / HUD -->
+  <header class="top-bar" id="top-bar">
+    <div class="top-left">
+      <button type="button" class="icon-btn" id="btn-menu" aria-label="Open theater lobby menu" title="Menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+        </svg>
+      </button>
+      <button type="button" class="brand-btn" id="btn-brand-home" aria-label="REELLION Home" title="REELLION · Return Home">
+        <img src="favicon.svg" alt="" width="24" height="24">
+        <span class="brand-btn-text">REELLION</span>
+      </button>
+      <div class="hud-stat hud-depth" id="hud-depth-wrap" hidden>
+        <span class="hud-label">FOOTAGE</span>
+        <span class="hud-value" id="hud-depth">0 ft</span>
+      </div>
+    </div>
+
+    <div class="top-center" id="hud-center" hidden>
+      <div class="progress-squares" id="hud-progress" aria-label="Reel progress"></div>
+      <div class="hud-prompt-label" id="hud-prompt-label">PROMPT 1 OF 7</div>
+    </div>
+
+    <div class="top-right">
+      <div class="hud-stat hud-score" id="hud-score-wrap" hidden>
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="hud-score">0</span>
+      </div>
+      <button type="button" class="icon-btn" id="btn-sound" aria-label="Toggle sound" title="Toggle sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden>
+          <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="btn-settings" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="btn-wardrobe" aria-label="Open concessions and mascots" title="Concessions & Mascots">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M18 3l-3 1-1 3H10L9 4 6 3 4 9h16l-2-6zM5 11l2 10h10l2-10H5z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-edge 35mm Film-Strip Footage Ruler -->
+  <aside class="depth-ruler" id="depth-ruler" aria-hidden="true">
+    <div class="ruler-ticks" id="ruler-ticks"></div>
+    <div class="ruler-thresholds" id="ruler-thresholds" hidden>
+      <div class="threshold-line threshold-rare" data-tier="rare"><span>INDIE · 60</span></div>
+      <div class="threshold-line threshold-deep" data-tier="deep"><span>DIRECTOR'S CUT · 85</span></div>
+      <div class="threshold-line threshold-krillion" data-tier="krillion"><span>CULT CLASSIC · 100</span></div>
+    </div>
+    <div class="ruler-rival" id="ruler-rival" hidden>
+      <span class="you-arrow">◀</span>
+      <span class="you-tag" id="ruler-rival-tag">RIVAL</span>
+    </div>
+    <div class="ruler-you" id="ruler-you">
+      <span class="you-arrow">◀</span>
+      <span class="you-tag">YOU</span>
+    </div>
+  </aside>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+    <!-- 1. Landing View -->
+    <section class="view view-landing" id="view-landing">
+      <div class="hero-block">
+        <h1 class="logo" aria-label="REELLION">REELLION</h1>
+        <p class="subtitle">THE DAILY SCREENING</p>
+        <p class="tagline">7 movie prompts · 25 seconds each · rarer answers roll further</p>
+        <div class="dive-badge-row">
+          <span class="dive-badge" id="landing-dive-badge">SHOWING #1</span>
+          <span class="buddy-pill" id="landing-buddy-pill">MASCOT: POPCORN</span>
+        </div>
+      </div>
+
+      <div class="vs-banner" id="vs-banner" hidden>
+        <p class="vs-banner-kicker">⚔ BOX OFFICE SHOWDOWN CHALLENGE</p>
+        <p class="vs-banner-text" id="vs-banner-text">Friend challenged you to beat their reel!</p>
+        <div class="vs-banner-actions">
+          <button type="button" class="btn-primary btn-glow-cyan" id="btn-accept-vs">ACCEPT VS CHALLENGE</button>
+          <button type="button" class="btn-secondary" id="btn-dismiss-vs">DISMISS</button>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <button type="button" class="btn-primary btn-glow-cyan" id="btn-start-daily">
+          <span aria-hidden="true">▼</span>
+          <span id="btn-start-daily-label">ROLL FILM</span>
+          <span aria-hidden="true">▼</span>
+        </button>
+
+        <div class="mode-row">
+          <button type="button" class="btn-secondary" id="btn-open-archive">ARCHIVE <span aria-hidden="true">⟲</span></button>
+          <button type="button" class="btn-secondary" id="btn-open-packs">THEMED PACKS <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn-secondary" id="btn-start-unlimited">UNLIMITED <span aria-hidden="true">∞</span></button>
+          <button type="button" class="btn-secondary btn-vs" id="btn-open-vs">VS FRIENDS <span aria-hidden="true">⚔</span></button>
+        </div>
+      </div>
+
+      <details class="how-to-play" id="how-to-play">
+        <summary>HOW TO PLAY</summary>
+        <div class="how-body">
+          <ul class="rules-list">
+            <li>Each screening has <strong>7 movie prompts</strong> (or endless reels in Unlimited Mode).</li>
+            <li>Type <strong>one valid film title</strong> before the <strong>25-second</strong> projector clock runs out.</li>
+            <li>Everyone gets the same prompts—but <strong>blockbusters barely roll the reel</strong>.</li>
+            <li>Deep cuts earn <strong>+85 (Director's Cut)</strong>, while <strong>CULT CLASSIC (+100)</strong> is a hand-picked <strong>fun-factor gem</strong>—not just the most obscure title nobody knows, so real movie fans can actually land on it!</li>
+          </ul>
+          <div class="tier-preview-grid">
+            <div class="tier-pill tier-plankton"><span>TRAILER</span><span>+10 · 100 ft</span></div>
+            <div class="tier-pill tier-schooler"><span>MATINEE</span><span>+30 · 300 ft</span></div>
+            <div class="tier-pill tier-rare"><span>INDIE</span><span>+60 · 600 ft</span></div>
+            <div class="tier-pill tier-deep"><span>DIRECTOR'S CUT</span><span>+85 · 850 ft</span></div>
+            <div class="tier-pill tier-krillion"><span>★ CULT CLASSIC GEM</span><span>+100 · 1,000 ft</span></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. Countdown Overlay -->
+    <section class="view view-countdown" id="view-countdown" hidden>
+      <div class="countdown-box">
+        <p class="countdown-mode" id="countdown-mode-label">THE DAILY SCREENING</p>
+        <p class="countdown-sub">ROLLING FILM · COUNTDOWN</p>
+        <div class="countdown-num" id="countdown-num">3</div>
+      </div>
+    </section>
+
+    <!-- 3. Gameplay View -->
+    <section class="view view-gameplay" id="view-gameplay" hidden>
+      <div class="hud-vs-pill" id="hud-vs-pill" hidden>
+        <span id="hud-vs-you">YOU: 0 ft</span>
+        <span class="vs-sep">VS</span>
+        <span id="hud-vs-rival">RIVAL: 0 ft</span>
+      </div>
+      <article class="prompt-card" id="prompt-card">
+        <div class="prompt-meta">
+          <div class="prompt-meta-left">
+            <span class="category-tag" id="prompt-category">DIRECTORS</span>
+            <button type="button" class="autocorrect-pill" id="btn-autocorrect-pill" title="Toggle movie title autocorrect">AUTOCORRECT: ON</button>
+          </div>
+          <div class="timer-ring-wrap" id="timer-ring-wrap" aria-live="off">
+            <svg class="timer-svg" viewBox="0 0 64 64" width="56" height="56">
+              <circle class="timer-bg" cx="32" cy="32" r="27"></circle>
+              <circle class="timer-fg" id="timer-ring" cx="32" cy="32" r="27"></circle>
+            </svg>
+            <span class="timer-text" id="timer-text">25</span>
+          </div>
+        </div>
+
+        <h2 class="prompt-text" id="prompt-text">Name a feature film directed by Christopher Nolan</h2>
+
+        <!-- Input Form -->
+        <form class="answer-form" id="answer-form" autocomplete="off">
+          <div class="input-group" id="input-group">
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input"
+              placeholder="type one movie title..."
+              aria-label="Your movie answer"
+              maxlength="64"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="words"
+              enterkeyhint="send"
+            >
+            <button type="submit" class="btn-dive" id="btn-submit-answer">ACTION</button>
+          </div>
+          <p class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></p>
+          <div class="suggestion-bar" id="suggestion-bar" hidden>
+            <button type="button" class="suggestion-btn" id="btn-use-suggestion">Did you mean ...?</button>
+          </div>
+        </form>
+
+        <!-- Reveal Panel -->
+        <div class="reveal-panel" id="reveal-panel" hidden>
+          <div class="reveal-gem-banner" id="reveal-gem-banner" hidden>★ CULT CLASSIC GEM · FUN-FACTOR PICK ★</div>
+          <div class="reveal-header">
+            <canvas class="reveal-creature-canvas" id="reveal-creature-canvas" width="48" height="48" aria-hidden="true"></canvas>
+            <div class="reveal-tier-info">
+              <span class="reveal-tier-badge" id="reveal-tier-badge">INDIE</span>
+              <h3 class="reveal-answer-name" id="reveal-answer-name">Memento</h3>
+            </div>
+            <div class="reveal-points-box">
+              <span class="reveal-pts" id="reveal-pts">+60 PTS</span>
+              <span class="reveal-depth" id="reveal-depth">+600 ft</span>
+            </div>
+          </div>
+
+          <p class="reveal-autocorrect-note" id="reveal-autocorrect-note" hidden></p>
+          <p class="reveal-picks" id="reveal-picks">6,400 other moviegoers chose this</p>
+          <p class="reveal-vs-line" id="reveal-vs-line" hidden></p>
+          <p class="reveal-fact" id="reveal-fact" hidden></p>
+
+          <div class="reveal-actions">
+            <button type="button" class="btn-primary btn-glow-cyan" id="btn-next-prompt">NEXT REEL ▼</button>
+            <button type="button" class="btn-secondary" id="btn-unlimited-surface" hidden>END CREDITS ▲</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Screening Complete / Summary View -->
+    <section class="view view-summary" id="view-summary" hidden>
+      <div class="summary-card">
+        <div class="summary-vs-card" id="summary-vs-card" hidden>
+          <p class="vs-winner-banner" id="vs-winner-banner">⚔ BOX OFFICE SHOWDOWN</p>
+          <div class="vs-scoreboard">
+            <div class="vs-player-box" id="vs-p1-box">
+              <span class="vs-player-name" id="vs-p1-name">YOU</span>
+              <strong class="vs-player-score" id="vs-p1-score">0 pts</strong>
+              <small id="vs-p1-depth">0 ft</small>
+            </div>
+            <div class="vs-player-box" id="vs-p2-box">
+              <span class="vs-player-name" id="vs-p2-name">RIVAL</span>
+              <strong class="vs-player-score" id="vs-p2-score">0 pts</strong>
+              <small id="vs-p2-depth">0 ft</small>
+            </div>
+          </div>
+          <div class="vs-round-list" id="vs-round-list"></div>
+          <button type="button" class="btn-secondary btn-vs" id="btn-vs-rematch">REMATCH ⚔</button>
+        </div>
+        <header class="summary-header">
+          <p class="summary-kicker" id="summary-kicker">END CREDITS · DAILY SCREENING</p>
+          <div class="summary-hero-stats">
+            <div class="summary-stat">
+              <span class="stat-label">SCORE</span>
+              <span class="stat-num cyan" id="summary-score">0</span>
+            </div>
+            <div class="summary-stat">
+              <span class="stat-label">FOOTAGE</span>
+              <span class="stat-num pink" id="summary-depth">0 ft</span>
+            </div>
+            <div class="summary-stat">
+              <span class="stat-label">CRITIC RATING</span>
+              <span class="stat-num gold" id="summary-bearing">TRAILER</span>
+            </div>
+          </div>
+          <p class="summary-percentile" id="summary-percentile">better than 50% of tonight's audience</p>
+        </header>
+
+        <!-- Bell Curve -->
+        <div class="summary-section">
+          <h3 class="section-title">THE AUDIENCE · SCORE CURVE</h3>
+          <div class="bell-curve-wrap" id="bell-curve-wrap"></div>
+        </div>
+
+        <!-- Reel Strip Chart -->
+        <div class="summary-section">
+          <div class="section-title-row">
+            <h3 class="section-title">REEL STRIP</h3>
+            <span class="section-sub">longer = rarer</span>
+          </div>
+          <div class="dive-log-chart" id="dive-log-chart"></div>
+        </div>
+
+        <!-- Critic Rating Legend -->
+        <div class="summary-section">
+          <h3 class="section-title">CRITIC RATING</h3>
+          <div class="bearing-legend" id="bearing-legend">
+            <div class="bearing-chip" data-tier="plankton"><strong>0–150</strong><span>Trailer</span></div>
+            <div class="bearing-chip" data-tier="schooler"><strong>151–250</strong><span>Matinee</span></div>
+            <div class="bearing-chip" data-tier="rare"><strong>251–350</strong><span>Indie</span></div>
+            <div class="bearing-chip" data-tier="deep"><strong>351–449</strong><span>Director's Cut</span></div>
+            <div class="bearing-chip" data-tier="krillion"><strong>450+</strong><span>Cult Classic</span></div>
+          </div>
+        </div>
+
+        <!-- Summary Action Buttons -->
+        <div class="summary-actions">
+          <button type="button" class="btn-primary btn-glow-cyan" id="btn-copy-result">COPY TICKET STUB</button>
+          <button type="button" class="btn-secondary btn-vs full-span" id="btn-challenge-friend" hidden>🎟️ CHALLENGE A FRIEND ⚔</button>
+          <button type="button" class="btn-secondary" id="btn-summary-unlimited">KEEP ROLLING ∞</button>
+          <button type="button" class="btn-secondary" id="btn-summary-archive">ARCHIVE ⟲</button>
+          <button type="button" class="btn-secondary" id="btn-summary-packs">THEMED PACKS →</button>
+          <button type="button" class="btn-secondary" id="btn-summary-home">LOBBY ▲</button>
+        </div>
+
+        <!-- The Cuts (Per-Round Breakdown) -->
+        <div class="summary-section">
+          <div class="section-title-row">
+            <h3 class="section-title">THE CUTS</h3>
+            <span class="section-sub">tap a round for every answer</span>
+          </div>
+          <div class="catch-list" id="catch-list"></div>
+        </div>
+
+        <!-- Projectionist's Log & Next Screening -->
+        <div class="summary-section logbook-section">
+          <h3 class="section-title">PROJECTIONIST'S LOG</h3>
+          <div class="logbook-grid">
+            <div class="logbook-cell"><span id="stat-played">0</span><small>SHOWINGS</small></div>
+            <div class="logbook-cell"><span id="stat-streak">0</span><small>STREAK</small></div>
+            <div class="logbook-cell"><span id="stat-avg">0</span><small>AVG PTS</small></div>
+            <div class="logbook-cell"><span id="stat-best">0 ft</span><small>BEST REEL</small></div>
+          </div>
+          <p class="next-dive-timer" id="next-dive-timer">NEXT DAILY SCREENING IN --:--:--</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals (Native <dialog>) -->
+  <dialog class="modal" id="modal-menu" aria-labelledby="menu-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="menu-title">THEATER LOBBY</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="menu-grid">
+        <button type="button" class="menu-tile" data-nav="daily"><strong>Daily Screening</strong><span>Today's 7 prompts</span></button>
+        <button type="button" class="menu-tile" data-nav="vs"><strong>VS Friends ⚔</strong><span>Live room or invite link</span></button>
+        <button type="button" class="menu-tile" data-nav="unlimited"><strong>Unlimited ∞</strong><span>Endless film reel</span></button>
+        <button type="button" class="menu-tile" data-nav="archive"><strong>Archive ⟲</strong><span>Past 14 showings</span></button>
+        <button type="button" class="menu-tile" data-nav="packs"><strong>Themed Packs</strong><span>4 curated sets</span></button>
+        <button type="button" class="menu-tile" data-nav="wardrobe"><strong>Concessions</strong><span>9 theater mascots</span></button>
+        <button type="button" class="menu-tile" data-nav="settings"><strong>Settings</strong><span>Audio & projector</span></button>
+        <button type="button" class="menu-tile" data-nav="howto"><strong>How to Play</strong><span>Rules & ratings</span></button>
+        <button type="button" class="menu-tile" data-nav="home"><strong>Lobby</strong><span>Main marquee</span></button>
+      </div>
+      <p class="modal-footer-note">"silence your phones. roll the reel."</p>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="modal-wardrobe" aria-labelledby="wardrobe-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="wardrobe-title">CONCESSIONS &amp; MASCOTS</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Unlock pixel cinema companions by attending screenings, keeping streaks, and rolling further reels.</p>
+      <div class="wardrobe-grid" id="wardrobe-grid"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="modal-settings" aria-labelledby="settings-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="settings-title">SETTINGS</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="settings-list">
+        <label class="setting-row">
+          <div>
+            <strong>Sound Effects</strong>
+            <small>Film leader beeps & projector chimes</small>
+          </div>
+          <input type="checkbox" id="toggle-sound">
+        </label>
+        <label class="setting-row">
+          <div>
+            <strong>Answer Corrections</strong>
+            <small>Suggest typo corrections (press Enter to accept)</small>
+          </div>
+          <input type="checkbox" id="toggle-corrections">
+        </label>
+        <label class="setting-row">
+          <div>
+            <strong>Colorblind Mode</strong>
+            <small>High-contrast Okabe-Ito tier palette</small>
+          </div>
+          <input type="checkbox" id="toggle-colorblind">
+        </label>
+        <label class="setting-row">
+          <div>
+            <strong>Low-Power Mode</strong>
+            <small>Disables film grain & reduces particles</small>
+          </div>
+          <input type="checkbox" id="toggle-low-power">
+        </label>
+      </div>
+      <div class="settings-danger">
+        <button type="button" class="btn-danger" id="btn-reset-stats">RESET LOGBOOK &amp; HISTORY</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="modal-archive" aria-labelledby="archive-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="archive-title">SCREENING ARCHIVE</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Replay any of the last 14 daily screenings.</p>
+      <div class="archive-list" id="archive-list"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="modal-packs" aria-labelledby="packs-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="packs-title">THEMED PACKS</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Focused 7-prompt movie trivia double-features by genre &amp; era.</p>
+      <div class="packs-grid" id="packs-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- VS Friends Setup Modal (Online Separate Devices Only) -->
+  <dialog class="modal" id="modal-vs" aria-labelledby="vs-modal-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="vs-modal-title">⚔ VS FRIENDS · ONLINE</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Each player plays on their own device—either live head-to-head or anytime via challenge link.</p>
+
+      <label class="vs-field">
+        <span>YOUR SCREEN NAME</span>
+        <input type="text" id="vs-my-name" class="vs-input" value="Player 1" maxlength="18">
+      </label>
+
+      <!-- Live Room Setup (hidden while inside an active room) -->
+      <div class="vs-modal-section" id="vs-online-setup">
+        <h3 class="section-title">LIVE ONLINE ROOM · REAL-TIME DUEL</h3>
+        <div class="vs-host-block">
+          <label class="vs-field">
+            <span>REEL SELECTION (IF HOSTING)</span>
+            <select id="vs-reel-select" class="vs-input">
+              <option value="daily">Today's Daily Screening (7 prompts)</option>
+              <option value="random">Random 7-Prompt Showdown</option>
+            </select>
+          </label>
+          <button type="button" class="btn-primary btn-glow-cyan" id="btn-host-room">HOST ONLINE ROOM ⚔</button>
+        </div>
+
+        <div class="vs-divider">OR JOIN A FRIEND'S ROOM</div>
+
+        <div class="vs-inline-row">
+          <input type="text" id="vs-room-code-input" class="vs-input" placeholder="Room code (e.g. K7M2) or ?room= link">
+          <button type="button" class="btn-secondary btn-vs" id="btn-join-room">JOIN</button>
+        </div>
+      </div>
+
+      <!-- Active Online Room Lobby -->
+      <div class="vs-modal-section" id="vs-room-lobby" hidden>
+        <div class="vs-room-header">
+          <h3 class="section-title">SCREENING ROOM</h3>
+          <span class="vs-room-code-badge" id="vs-room-code-display">----</span>
+        </div>
+        <p class="vs-status-text" id="vs-room-status">Creating online room...</p>
+
+        <div class="vs-roster-grid">
+          <div class="vs-roster-slot ready" id="vs-roster-host">
+            <small>HOST</small>
+            <strong id="vs-roster-host-name">Player 1</strong>
+          </div>
+          <div class="vs-roster-slot" id="vs-roster-guest">
+            <small>OPPONENT</small>
+            <strong id="vs-roster-guest-name">Waiting...</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" id="btn-copy-room-link">COPY INVITE LINK</button>
+        <button type="button" class="btn-primary btn-glow-cyan" id="btn-start-online-vs" disabled>▼ ROLL FILM TOGETHER ▼</button>
+        <button type="button" class="btn-danger" id="btn-leave-room">LEAVE ROOM</button>
+      </div>
+
+      <!-- Async Challenge Link -->
+      <div class="vs-modal-section">
+        <h3 class="section-title">ASYNC CHALLENGE LINK · PLAY ANYTIME</h3>
+        <p class="modal-desc">Paste a friend's finished <code>?vs=...</code> link to race their ghost playhead.</p>
+        <div class="vs-inline-row">
+          <input type="text" id="vs-code-input" class="vs-input" placeholder="Paste ?vs=... link or code">
+          <button type="button" class="btn-secondary btn-vs" id="btn-load-vs-code">LOAD</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Challenge a Friend Share Modal -->
+  <dialog class="modal" id="modal-share-vs" aria-labelledby="share-vs-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="share-vs-title">🎟️ CHALLENGE A FRIEND</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Send this link to a friend. They'll play the exact same 7 prompts and race your ghost playhead on the 35mm reel!</p>
+      <label class="vs-field">
+        <span>YOUR DISPLAY NAME</span>
+        <input type="text" id="share-vs-name" class="vs-input" value="Player 1" maxlength="18">
+      </label>
+      <label class="vs-field">
+        <span>CHALLENGE LINK</span>
+        <input type="text" id="share-vs-url" class="vs-input" readonly>
+      </label>
+      <button type="button" class="btn-primary btn-glow-cyan" id="btn-copy-vs-url">COPY CHALLENGE LINK</button>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

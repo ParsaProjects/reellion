@@ -1,0 +1,56 @@
+name: Publish Daily Screening
+
+on:
+  schedule:
+    # Drop tomorrow's UTC screening every day at 00:00 UTC
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate today and tomorrow UTC daily screening JSON
+        shell: pwsh
+        run: |
+          ./scripts/publish_daily.ps1 -Days 2
+
+      - name: Validate puzzle JSON files
+        shell: pwsh
+        run: |
+          $dataText = Get-Content -Path ./js/data.js -Raw -Encoding UTF8
+          $sec = (($dataText -split 'const THEMED_PACKS\s*=')[0] -split 'const PROMPTS\s*=')[1]
+          $validIds = [System.Collections.Generic.HashSet[string]]::new()
+          foreach ($m in [regex]::Matches($sec, '\bid:\s*"([^"]+)"')) {
+            [void]$validIds.Add($m.Groups[1].Value)
+          }
+          foreach ($f in (Get-ChildItem ./puzzles/*.json)) {
+            $obj = Get-Content $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+            if (-not $obj.promptIds -or $obj.promptIds.Count -ne 7) {
+              throw "$($f.Name) does not contain 7 promptIds"
+            }
+            $uniq = [System.Collections.Generic.HashSet[string]]::new()
+            foreach ($p in $obj.promptIds) {
+              if (-not $validIds.Contains([string]$p)) { throw "$($f.Name) unknown prompt ID: $p" }
+              if (-not $uniq.Add([string]$p)) { throw "$($f.Name) duplicate prompt ID: $p" }
+            }
+          }
+          Write-Host "All puzzle JSON files validated cleanly."
+
+      - name: Commit and push updated puzzle files
+        run: |
+          git config user.name "reelion-bot"
+          git config user.email "reelion-bot@users.noreply.github.com"
+          git add puzzles/*.json
+          if git diff --staged --quiet; then
+            echo "No new daily screening JSON files to commit."
+          else
+            git commit -m "chore: publish daily screening $(date -u +%Y-%m-%d)"
+            git push
+          fi
