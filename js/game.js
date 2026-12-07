@@ -23,7 +23,8 @@
       totalScore: 0,
       bestDepth: 0
     },
-    completedDailies: {}
+    completedDailies: {},
+    recentPromptIds: []
   };
 
   function loadState() {
@@ -36,7 +37,8 @@
         settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
         equippedBuddy: (parsed.equippedBuddy && parsed.equippedBuddy !== "krill") ? parsed.equippedBuddy : "popcorn",
         stats: Object.assign({}, DEFAULT_STATE.stats, parsed.stats || {}),
-        completedDailies: parsed.completedDailies || {}
+        completedDailies: parsed.completedDailies || {},
+        recentPromptIds: Array.isArray(parsed.recentPromptIds) ? parsed.recentPromptIds.slice(-65) : []
       };
     } catch (e) {
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -112,6 +114,7 @@
     const countdownNum = document.getElementById("countdown-num");
 
     const promptCategory = document.getElementById("prompt-category");
+    const promptCard = document.querySelector(".prompt-card");
     const timerRingWrap = document.getElementById("timer-ring-wrap");
     const timerRing = document.getElementById("timer-ring");
     const timerText = document.getElementById("timer-text");
@@ -122,11 +125,12 @@
     const answerFeedback = document.getElementById("answer-feedback");
     const btnAutocorrectPill = document.getElementById("btn-autocorrect-pill");
     const suggestionBar = document.getElementById("suggestion-bar");
-    const btnUseSuggestion = document.getElementById("btn-use-suggestion");
     const revealAutocorrectNote = document.getElementById("reveal-autocorrect-note");
 
-    let pendingSuggestion = null;
+    let pendingSuggestions = [];
     let pendingTypedRaw = "";
+    let dropRoundToken = 0;
+    let isDropping = false;
 
     const revealPanel = document.getElementById("reveal-panel");
     const revealGemBanner = document.getElementById("reveal-gem-banner");
@@ -295,6 +299,12 @@
       clearInterval(countdownInterval);
       timerInterval = null;
       countdownInterval = null;
+      dropRoundToken += 1;
+      isDropping = false;
+      if (promptCard) promptCard.classList.remove("is-dropping");
+      if (ocean && typeof ocean.cancelAnswerDrop === "function") {
+        ocean.cancelAnswerDrop();
+      }
     }
 
     function startRun(config) {
@@ -341,12 +351,81 @@
       }, 650);
     }
 
+    function recordRecentPrompt(promptId) {
+      if (!promptId) return;
+      const list = Array.isArray(state.recentPromptIds) ? state.recentPromptIds.filter(function (x) { return x !== promptId; }) : [];
+      list.push(promptId);
+      state.recentPromptIds = list.slice(-65);
+      saveState(state);
+    }
+
     function getNextUnlimitedPrompt() {
       const pool = Data.PROMPTS;
       const usedIds = run.results.map(function (r) { return r.prompt.id; });
-      const fresh = pool.filter(function (p) { return usedIds.indexOf(p.id) === -1; });
-      const source = fresh.length > 0 ? fresh : pool;
-      return source[Math.floor(Math.random() * source.length)];
+      const recentStored = Array.isArray(state.recentPromptIds) ? state.recentPromptIds : [];
+      const freshRun = pool.filter(function (p) { return usedIds.indexOf(p.id) === -1; });
+      let fresh = freshRun.filter(function (p) { return recentStored.indexOf(p.id) === -1; });
+      if (fresh.length === 0) {
+        const veryRecent = recentStored.slice(-20);
+        fresh = freshRun.filter(function (p) { return veryRecent.indexOf(p.id) === -1; });
+      }
+      if (fresh.length === 0) {
+        fresh = freshRun.length > 0 ? freshRun : pool;
+      }
+
+      const recentPrompts = run.results.slice(-3).map(function (r) { return r.prompt; });
+      const getFam = typeof Data.getPromptFamily === "function"
+        ? Data.getPromptFamily
+        : function (p) { return p.category || "genre"; };
+      const getDom = typeof Data.getPromptDomain === "function"
+        ? Data.getPromptDomain
+        : function () { return "movie"; };
+
+      const prevFam = recentPrompts.length > 0 ? getFam(recentPrompts[recentPrompts.length - 1]) : null;
+      const cooldownFams = { director: true, person: true, decade: true, franchise: true, "disney-nick": true };
+      const recentCooldown = Object.create(null);
+      recentPrompts.forEach(function (rp) {
+        const rf = getFam(rp);
+        if (cooldownFams[rf]) recentCooldown[rf] = true;
+      });
+
+      // Enforce ~50/50 Movies vs Non-Movies mix
+      let nonMovieTotal = 0;
+      let movieTotal = 0;
+      run.results.forEach(function (r) {
+        if (getDom(r.prompt) === "non-movie") nonMovieTotal += 1;
+        else movieTotal += 1;
+      });
+      let preferDomain = null;
+      const lastTwo = run.results.slice(-2);
+      if (lastTwo.length === 2 && getDom(lastTwo[0].prompt) === getDom(lastTwo[1].prompt)) {
+        preferDomain = getDom(lastTwo[0].prompt) === "non-movie" ? "movie" : "non-movie";
+      } else if (run.results.length >= 2 && Math.abs(nonMovieTotal - movieTotal) >= 2) {
+        preferDomain = nonMovieTotal < movieTotal ? "non-movie" : "movie";
+      }
+
+      let candidates = fresh.filter(function (p) {
+        const fam = getFam(p);
+        if (prevFam && fam === prevFam) return false;
+        if (recentCooldown[fam]) return false;
+        if (preferDomain && getDom(p) !== preferDomain) return false;
+        return true;
+      });
+      if (candidates.length === 0) {
+        candidates = fresh.filter(function (p) {
+          const fam = getFam(p);
+          if (prevFam && fam === prevFam) return false;
+          if (recentCooldown[fam]) return false;
+          return true;
+        });
+      }
+      if (candidates.length === 0 && prevFam) {
+        candidates = fresh.filter(function (p) { return getFam(p) !== prevFam; });
+      }
+      if (candidates.length === 0) {
+        candidates = fresh;
+      }
+      return candidates[Math.floor(Math.random() * candidates.length)];
     }
 
     function loadPrompt() {
@@ -364,8 +443,9 @@
       revealGemBanner.hidden = true;
       revealVsLine.hidden = true;
       revealAutocorrectNote.hidden = true;
+      suggestionBar.innerHTML = "";
       suggestionBar.hidden = true;
-      pendingSuggestion = null;
+      pendingSuggestions = [];
       pendingTypedRaw = "";
       btnNextPrompt.disabled = false;
       answerInput.value = "";
@@ -421,49 +501,74 @@
       Audio.playInvalid();
     }
 
+    function acceptSuggestionChoice(chosen, typed) {
+      if (!run || !revealPanel.hidden || !chosen) return;
+      answerInput.value = chosen.canonical;
+      suggestionBar.innerHTML = "";
+      suggestionBar.hidden = true;
+      pendingSuggestions = [];
+      clearInterval(timerInterval);
+      timerInterval = null;
+      completeRound(chosen, true, typed);
+    }
+
+    function renderSuggestionChips(suggestions, raw) {
+      suggestionBar.innerHTML = "";
+      suggestions.forEach(function (sug, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "suggestion-btn" + (idx === 0 ? " is-primary" : " is-secondary");
+        if (idx === 0) btn.id = "btn-use-suggestion";
+        btn.textContent = suggestions.length === 1
+          ? 'Did you mean "' + sug.canonical + '"? — Press Enter or click to use'
+          : (idx === 0 ? 'Enter: "' + sug.canonical + '"' : sug.canonical);
+        btn.addEventListener("click", function () {
+          acceptSuggestionChoice(sug, pendingTypedRaw || raw);
+        });
+        suggestionBar.appendChild(btn);
+      });
+      suggestionBar.hidden = false;
+    }
+
     function handleSubmit(e) {
       e.preventDefault();
-      if (!run || !revealPanel.hidden) return;
+      if (!run || !revealPanel.hidden || isDropping) return;
       const raw = answerInput.value.trim();
       if (!raw) {
-        triggerShake("Type a movie title before rolling!");
+        if (performance.now() - lastAdvanceTs < 280) return;
+        triggerShake("Type an answer before rolling!");
         return;
       }
 
       const prompt = run.prompts[run.index];
 
-      // 1. If user pressed Enter again to accept the active suggestion, lock it in
-      if (pendingSuggestion && raw === pendingTypedRaw) {
-        const chosen = pendingSuggestion;
-        answerInput.value = chosen.canonical;
-        suggestionBar.hidden = true;
-        pendingSuggestion = null;
-        clearInterval(timerInterval);
-        timerInterval = null;
-        completeRound(chosen, true, raw);
+      // 1. If user pressed Enter again to accept the primary suggestion, lock it in
+      if (pendingSuggestions.length > 0 && raw === pendingTypedRaw) {
+        acceptSuggestionChoice(pendingSuggestions[0], raw);
         return;
       }
 
-      // 2. Check exact match first (never requires confirmation)
+      // 2. Check unambiguous exact / variation match (never requires confirmation)
       const exact = Data.matchAnswer(prompt, raw, false);
       if (exact) {
+        suggestionBar.innerHTML = "";
         suggestionBar.hidden = true;
-        pendingSuggestion = null;
+        pendingSuggestions = [];
         clearInterval(timerInterval);
         timerInterval = null;
         completeRound(exact.answer, false, raw);
         return;
       }
 
-      // 3. Suggest fuzzy/typo match when Answer Corrections is enabled
+      // 3. Suggest up to 3 fuzzy/stem matches when Answer Corrections is enabled
       if (state.settings.corrections) {
-        const fuzzy = Data.matchAnswer(prompt, raw, true);
-        const suggested = fuzzy ? fuzzy.answer : Data.getSuggestion(prompt, raw);
-        if (suggested) {
-          pendingSuggestion = suggested;
+        const list = typeof Data.getSuggestions === "function"
+          ? Data.getSuggestions(prompt, raw, 3)
+          : (function () { const s = Data.getSuggestion(prompt, raw); return s ? [s] : []; })();
+        if (list.length > 0) {
+          pendingSuggestions = list;
           pendingTypedRaw = raw;
-          btnUseSuggestion.textContent = 'Did you mean "' + suggested.canonical + '"? — Press Enter or click to use';
-          suggestionBar.hidden = false;
+          renderSuggestionChips(list, raw);
           answerFeedback.textContent = "";
           Audio.playClick();
           answerInput.focus();
@@ -471,7 +576,8 @@
         }
       }
 
-      pendingSuggestion = null;
+      pendingSuggestions = [];
+      suggestionBar.innerHTML = "";
       suggestionBar.hidden = true;
       triggerShake("Not recognized for this prompt—keep trying!");
       answerInput.select();
@@ -504,11 +610,11 @@
         depth: tier.depth,
         tier: tier
       });
+      recordRecentPrompt(prompt.id);
 
       renderProgressSquares();
       answerForm.hidden = true;
       const isGem = Boolean(answerObj && (answerObj.gem || points >= 100));
-      revealPanel.hidden = false;
       revealPanel.classList.toggle("is-gem", isGem);
       revealGemBanner.hidden = !isGem;
 
@@ -529,9 +635,7 @@
       }
 
       if (answerObj) {
-        revealPicks.textContent = answerObj.picks.toLocaleString() + " other moviegoers chose this";
-        Audio.playTierReveal(points);
-        ocean.spawnBurst(resolveTierColor(tier));
+        revealPicks.textContent = answerObj.picks.toLocaleString() + " other players chose this";
       } else {
         revealPicks.textContent = "0 ft rolled this round — tap The Cuts at the end to see top picks.";
       }
@@ -574,13 +678,62 @@
 
       btnUnlimitedSurface.hidden = run.mode !== "unlimited";
 
-      animateNumber(hudScore, prevScore, run.score, "");
-      animateNumber(hudDepth, prevDepth, run.depth, " ft");
-      const visualDepth = Math.max(200, run.depth);
-      ocean.setTargetDepth(visualDepth);
-      updateVsHud(run.index + 1);
-      const rProgAfter = getRivalProgress(run.index + 1);
-      renderRuler(run.depth, rProgAfter.depth);
+      const settleReveal = function () {
+        revealPanel.hidden = false;
+        revealPanel.classList.add("is-settling");
+        setTimeout(function () { revealPanel.classList.remove("is-settling"); }, 360);
+        lastRevealTs = performance.now();
+        if (answerObj) {
+          Audio.playTierReveal(points);
+        }
+        animateNumber(hudScore, prevScore, run.score, "");
+        hudDepth.textContent = run.depth.toLocaleString() + " ft";
+        updateVsHud(run.index + 1);
+        const rProgAfter = getRivalProgress(run.index + 1);
+        renderRuler(run.depth, rProgAfter.depth);
+      };
+
+      if (answerObj && points > 0 && ocean && typeof ocean.startAnswerDrop === "function") {
+        revealPanel.hidden = true;
+        isDropping = true;
+        const myToken = ++dropRoundToken;
+        if (promptCard) promptCard.classList.add("is-dropping");
+        Audio.playDescend();
+        ocean.startAnswerDrop({
+          label: answerObj.canonical,
+          points: points,
+          tierName: tier.name,
+          tierColor: resolveTierColor(tier),
+          startFootage: prevDepth,
+          endFootage: run.depth,
+          onProgress: function (curFt) {
+            if (myToken !== dropRoundToken) return;
+            hudDepth.textContent = Math.round(curFt).toLocaleString() + " ft";
+            const rProgMid = getRivalProgress(run.index + 1);
+            renderRuler(curFt, rProgMid ? rProgMid.depth : null);
+          },
+          onComplete: function () {
+            if (myToken !== dropRoundToken) return;
+            isDropping = false;
+            if (promptCard) promptCard.classList.remove("is-dropping");
+            ocean.setTargetDepth(Math.max(200, run.depth));
+            settleReveal();
+          }
+        });
+      } else {
+        revealPanel.hidden = false;
+        if (answerObj) {
+          Audio.playTierReveal(points);
+          ocean.spawnBurst(resolveTierColor(tier));
+        }
+        animateNumber(hudScore, prevScore, run.score, "");
+        animateNumber(hudDepth, prevDepth, run.depth, " ft");
+        const visualDepth = Math.max(200, run.depth);
+        ocean.setTargetDepth(visualDepth);
+        updateVsHud(run.index + 1);
+        const rProgAfter = getRivalProgress(run.index + 1);
+        renderRuler(run.depth, rProgAfter.depth);
+      }
     }
 
     function updateOnlineRevealState() {
@@ -607,7 +760,7 @@
         btnNextPrompt.disabled = false;
         btnNextPrompt.textContent = isFinal ? "END CREDITS ▲" : "NEXT REEL ▼";
       } else {
-        revealVsLine.textContent = "Waiting for " + run.vs.rival.name + " to lock in their movie...";
+        revealVsLine.textContent = "Waiting for " + run.vs.rival.name + " to lock in their answer...";
         revealVsLine.hidden = false;
         btnNextPrompt.disabled = true;
         btnNextPrompt.textContent = "WAITING FOR RIVAL...";
@@ -1230,14 +1383,58 @@
     }
 
     function getRandomSevenPrompts() {
-      const pool = Data.PROMPTS.slice();
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = pool[i];
-        pool[i] = pool[j];
-        pool[j] = tmp;
+      const recentStored = Array.isArray(state.recentPromptIds) ? state.recentPromptIds : [];
+      const getFam = typeof Data.getPromptFamily === "function"
+        ? Data.getPromptFamily
+        : function (p) { return p.category || "genre"; };
+      const getDom = typeof Data.getPromptDomain === "function"
+        ? Data.getPromptDomain
+        : function () { return "movie"; };
+
+      function shuffleCopy(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
       }
-      return pool.slice(0, 7);
+
+      const freshFirst = shuffleCopy(Data.PROMPTS.filter(function (p) { return recentStored.indexOf(p.id) === -1; }))
+        .concat(shuffleCopy(Data.PROMPTS.filter(function (p) { return recentStored.indexOf(p.id) !== -1; })));
+
+      const chosen = [];
+      const usedIds = new Set();
+      let nonMovieCnt = 0;
+      let movieCnt = 0;
+
+      for (let step = 0; step < 7 && chosen.length < 7; step++) {
+        let wantDom = (step % 2 === 0) ? "non-movie" : "movie";
+        if (wantDom === "non-movie" && nonMovieCnt >= 3) wantDom = "movie";
+        if (wantDom === "movie" && movieCnt >= 4) wantDom = "non-movie";
+        const prevFam = chosen.length > 0 ? getFam(chosen[chosen.length - 1]) : null;
+
+        let pick = freshFirst.find(function (p) {
+          return !usedIds.has(p.id) && getDom(p) === wantDom && (!prevFam || getFam(p) !== prevFam);
+        });
+        if (!pick) {
+          pick = freshFirst.find(function (p) {
+            return !usedIds.has(p.id) && (!prevFam || getFam(p) !== prevFam);
+          });
+        }
+        if (!pick) {
+          pick = freshFirst.find(function (p) { return !usedIds.has(p.id); });
+        }
+        if (pick) {
+          usedIds.add(pick.id);
+          if (getDom(pick) === "non-movie") nonMovieCnt += 1;
+          else movieCnt += 1;
+          chosen.push(pick);
+        }
+      }
+      return chosen;
     }
 
     function populateVsReelSelect() {
@@ -1641,22 +1838,17 @@
 
     answerForm.addEventListener("submit", handleSubmit);
     answerInput.addEventListener("input", function () {
+      suggestionBar.innerHTML = "";
       suggestionBar.hidden = true;
-      pendingSuggestion = null;
-    });
-    btnUseSuggestion.addEventListener("click", function () {
-      if (!run || !revealPanel.hidden || !pendingSuggestion) return;
-      const chosen = pendingSuggestion;
-      const typed = pendingTypedRaw || answerInput.value.trim();
-      answerInput.value = chosen.canonical;
-      suggestionBar.hidden = true;
-      pendingSuggestion = null;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      completeRound(chosen, true, typed);
+      pendingSuggestions = [];
     });
     btnAutocorrectPill.addEventListener("click", function () {
       state.settings.corrections = !state.settings.corrections;
+      if (!state.settings.corrections) {
+        suggestionBar.innerHTML = "";
+        suggestionBar.hidden = true;
+        pendingSuggestions = [];
+      }
       saveState(state);
       applySettings();
       Audio.playClick();
@@ -1670,7 +1862,7 @@
 
     // Global Enter key on reveal screen to descend quickly
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && !views.gameplay.hidden && !revealPanel.hidden) {
+      if (e.key === "Enter" && !views.gameplay.hidden && !revealPanel.hidden && !isDropping) {
         if (document.querySelector("dialog[open]")) return;
         if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
         e.preventDefault();
@@ -1738,7 +1930,13 @@
     });
     document.getElementById("toggle-corrections").addEventListener("change", function (e) {
       state.settings.corrections = e.target.checked;
+      if (!state.settings.corrections) {
+        suggestionBar.innerHTML = "";
+        suggestionBar.hidden = true;
+        pendingSuggestions = [];
+      }
       saveState(state);
+      applySettings();
       Audio.playClick();
     });
     document.getElementById("toggle-colorblind").addEventListener("change", function (e) {

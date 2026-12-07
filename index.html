@@ -99,7 +99,7 @@
       <div class="hero-block">
         <h1 class="logo" aria-label="REELLION">REELLION</h1>
         <p class="subtitle">THE DAILY SCREENING</p>
-        <p class="tagline">7 movie prompts · 25 seconds each · rarer answers roll further</p>
+        <p class="tagline">7 pop-culture prompts · 25 seconds each · rarer answers roll further</p>
         <div class="dive-badge-row">
           <span class="dive-badge" id="landing-dive-badge">SHOWING #1</span>
           <span class="buddy-pill" id="landing-buddy-pill">MASCOT: POPCORN</span>
@@ -134,10 +134,10 @@
         <summary>HOW TO PLAY</summary>
         <div class="how-body">
           <ul class="rules-list">
-            <li>Each screening has <strong>7 movie prompts</strong> (or endless reels in Unlimited Mode).</li>
-            <li>Type <strong>one valid film title</strong> before the <strong>25-second</strong> projector clock runs out.</li>
-            <li>Everyone gets the same prompts—but <strong>blockbusters barely roll the reel</strong>.</li>
-            <li>Deep cuts earn <strong>+85 (Director's Cut)</strong>, while <strong>CULT CLASSIC (+100)</strong> is a hand-picked <strong>fun-factor gem</strong>—not just the most obscure title nobody knows, so real movie fans can actually land on it!</li>
+            <li>Each screening has <strong>7 prompts</strong> across movies, TV, music, games &amp; pop culture (or endless reels in Unlimited).</li>
+            <li>Type <strong>one valid answer</strong> before the <strong>25-second</strong> projector clock runs out.</li>
+            <li>Everyone gets the same prompts—but <strong>obvious picks barely roll the reel</strong>.</li>
+            <li>Deep cuts earn <strong>+85 (Director's Cut)</strong>, while <strong>CULT CLASSIC (+100)</strong> is a hand-picked <strong>fun-factor gem</strong>—not just obscure trivia nobody knows, so real fans can actually land on it!</li>
           </ul>
           <div class="tier-preview-grid">
             <div class="tier-pill tier-plankton"><span>TRAILER</span><span>+10 · 100 ft</span></div>
@@ -170,7 +170,7 @@
         <div class="prompt-meta">
           <div class="prompt-meta-left">
             <span class="category-tag" id="prompt-category">DIRECTORS</span>
-            <button type="button" class="autocorrect-pill" id="btn-autocorrect-pill" title="Toggle movie title autocorrect">AUTOCORRECT: ON</button>
+            <button type="button" class="autocorrect-pill" id="btn-autocorrect-pill" title="Toggle answer autocorrect">AUTOCORRECT: ON</button>
           </div>
           <div class="timer-ring-wrap" id="timer-ring-wrap" aria-live="off">
             <svg class="timer-svg" viewBox="0 0 64 64" width="56" height="56">
@@ -190,9 +190,9 @@
               type="text"
               id="answer-input"
               class="answer-input"
-              placeholder="type one movie title..."
-              aria-label="Your movie answer"
-              maxlength="64"
+              placeholder="type one answer..."
+              aria-label="Your answer"
+              maxlength="120"
               spellcheck="false"
               autocomplete="off"
               autocorrect="off"
@@ -202,9 +202,7 @@
             <button type="submit" class="btn-dive" id="btn-submit-answer">ACTION</button>
           </div>
           <p class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></p>
-          <div class="suggestion-bar" id="suggestion-bar" hidden>
-            <button type="button" class="suggestion-btn" id="btn-use-suggestion">Did you mean ...?</button>
-          </div>
+          <div class="suggestion-bar" id="suggestion-bar" hidden role="region" aria-label="Answer suggestions"></div>
         </form>
 
         <!-- Reveal Panel -->

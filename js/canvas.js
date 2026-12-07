@@ -4,14 +4,26 @@
   window.Krillion = window.Krillion || {};
 
   const REEL_MARKERS = [
+    { footage: 250, label: "OPENING LOGOS — 250 ft" },
     { footage: 500, label: "ACT I · PREVIEWS — 500 ft" },
+    { footage: 800, label: "THE POPCORN IS GONE — 800 ft" },
     { footage: 1000, label: "REEL 1 COMPLETE — 1,000 ft" },
+    { footage: 1350, label: "CULT FOLLOWING TERRITORY — 1,350 ft" },
     { footage: 1500, label: "INCITING INCIDENT — 1,500 ft" },
+    { footage: 2000, label: "MIDNIGHT SCREENING — 2,000 ft" },
     { footage: 2500, label: "INTERMISSION — 2,500 ft" },
     { footage: 3200, label: "PLOT TWIST REEL — 3,200 ft" },
     { footage: 4000, label: "DIRECTOR'S VAULT — 4,000 ft" },
     { footage: 5200, label: "70mm IMAX PRINT — 5,200 ft" },
     { footage: 6000, label: "THE SECRET ARCHIVE — 6,000 ft" }
+  ];
+
+  const DROP_TIERS = [
+    { pts: 10, delta: 100, label: "TRAILER · 10", color: "#58b8ff" },
+    { pts: 30, delta: 300, label: "MATINEE · 30", color: "#4ef0c8" },
+    { pts: 60, delta: 600, label: "INDIE · 60", color: "#ff5c8a" },
+    { pts: 85, delta: 850, label: "DIRECTOR'S CUT · 85", color: "#b77cff" },
+    { pts: 100, delta: 1000, label: "CULT CLASSIC · 100", color: "#ffd166" }
   ];
 
   function lerp(a, b, t) {
@@ -20,6 +32,18 @@
 
   function clamp(v, min, max) {
     return Math.max(min, Math.min(max, v));
+  }
+
+  function easeSuspenseDrop(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    // Fast initial plunge across 84% of distance, then suspenseful braking over final 38%
+    if (t < 0.62) {
+      const u = t / 0.62;
+      return 0.84 * (1 - Math.pow(1 - u, 1.45));
+    }
+    const v = (t - 0.62) / 0.38;
+    return 0.84 + 0.16 * (1 - Math.pow(1 - v, 3));
   }
 
   function lerpRgb(c1, c2, t) {
@@ -105,6 +129,11 @@
     let showBuddy = true;
     let motes = [];
     let bursts = [];
+    let dropState = null;
+    let shakeTime = 0;
+    let shakeAmp = 0;
+    let flashAlpha = 0;
+    let flashColor = "#ffd166";
 
     function initEntities() {
       const baseCount = width < 640 ? 34 : 64;
@@ -137,14 +166,17 @@
       }
     }
 
-    function spawnBurst(color) {
-      const count = lowPower ? 10 : 24;
+    function spawnBurst(color, originX, originY, customCount) {
+      const baseCount = typeof customCount === "number" ? customCount : 24;
+      const count = lowPower ? Math.min(10, baseCount) : baseCount;
+      const bx = typeof originX === "number" ? originX : width * 0.15;
+      const by = typeof originY === "number" ? originY : height * 0.44;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
         const speed = 40 + Math.random() * 140;
         bursts.push({
-          x: width * 0.15,
-          y: height * 0.44,
+          x: bx,
+          y: by,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 30,
           life: 1,
@@ -152,6 +184,31 @@
           color: color || "#ffd166"
         });
       }
+    }
+
+    function startAnswerDrop(opts) {
+      if (!opts) return;
+      const pts = typeof opts.points === "number" ? opts.points : 10;
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const durations = { 10: 800, 30: 1350, 60: 2200, 85: 2900, 100: 3500 };
+      const durationMs = (lowPower || reduced) ? 450 : (durations[pts] || 1350);
+      dropState = {
+        label: String(opts.label || ""),
+        points: pts,
+        tierName: String(opts.tierName || ""),
+        tierColor: String(opts.tierColor || "#ffd166"),
+        startFootage: clamp(typeof opts.startFootage === "number" ? opts.startFootage : 0, 0, 7000),
+        endFootage: clamp(typeof opts.endFootage === "number" ? opts.endFootage : 100, 0, 7000),
+        durationMs: durationMs,
+        elapsed: 0,
+        wake: [],
+        onProgress: opts.onProgress || null,
+        onComplete: opts.onComplete || null
+      };
+    }
+
+    function cancelAnswerDrop() {
+      dropState = null;
     }
 
     function drawTheaterAuditorium(footage, timeSec) {
@@ -295,9 +352,40 @@
       lastTs = ts;
       const timeSec = ts / 1000;
 
-      // Smooth reel footage camera
-      currentFootage += (targetFootage - currentFootage) * Math.min(1, dt * 4.5);
-      if (Math.abs(targetFootage - currentFootage) < 0.3) currentFootage = targetFootage;
+      // Smooth reel footage camera (or driven by active answer drop)
+      const prevFrameFootage = currentFootage;
+      let dropEased = 0;
+      let dropDoneCb = null;
+      let dropBurstColor = null;
+      let dropPts = 0;
+      if (dropState) {
+        dropState.elapsed += dt * 1000;
+        const rawT = clamp(dropState.elapsed / dropState.durationMs, 0, 1);
+        dropEased = easeSuspenseDrop(rawT);
+        currentFootage = lerp(dropState.startFootage, dropState.endFootage, dropEased);
+        targetFootage = dropState.endFootage;
+        if (typeof dropState.onProgress === "function") {
+          dropState.onProgress(currentFootage, rawT);
+        }
+        if (rawT >= 1) {
+          dropDoneCb = dropState.onComplete;
+          dropBurstColor = dropState.tierColor;
+          dropPts = dropState.points;
+        }
+      } else {
+        currentFootage += (targetFootage - currentFootage) * Math.min(1, dt * 4.5);
+        if (Math.abs(targetFootage - currentFootage) < 0.3) currentFootage = targetFootage;
+      }
+      const frameVel = Math.max(0, (currentFootage - prevFrameFootage) / Math.max(dt, 0.008));
+
+      if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+      if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.6);
+
+      ctx.save();
+      if (shakeTime > 0 && !lowPower) {
+        const curAmp = shakeAmp * (shakeTime / 0.28);
+        ctx.translate((Math.random() - 0.5) * curAmp * 2, (Math.random() - 0.5) * curAmp * 2);
+      }
 
       // Background auditorium / reel gradient
       const colors = getReelColors(currentFootage);
@@ -353,8 +441,8 @@
         }
       }
 
-      // Equipped Theater Mascot sprite bobbing smoothly
-      if (showBuddy && window.Krillion.Data) {
+      // Equipped Theater Mascot sprite bobbing smoothly (or riding beside descending pill)
+      if (!dropState && showBuddy && window.Krillion.Data) {
         const buddies = window.Krillion.Data.BUDDIES;
         const buddy = buddies.find(function (b) { return b.id === buddyId; }) || buddies[0];
         const pxSize = width < 640 ? 3 : 4;
@@ -369,6 +457,171 @@
           ctx.fill();
         }
         drawPixelGrid(ctx, buddy.grid, buddy.palette, bx, by, pxSize);
+      }
+
+      // Krillion-style Answer-Drop Descent Sequence
+      if (dropState) {
+        const stripW = width < 640 ? 28 : 48;
+        const trackLeft = stripW + 10;
+        const trackRight = width - stripW - 10;
+        const gainedFt = currentFootage - dropState.startFootage;
+
+        // Vertical speed streaks during rapid descent
+        if (!lowPower && frameVel > 55) {
+          const streakAlpha = clamp((frameVel - 55) / 480, 0.06, 0.36);
+          const streakCount = dropState.points >= 60 ? 14 : 7;
+          ctx.save();
+          ctx.strokeStyle = dropState.tierColor;
+          ctx.globalAlpha = streakAlpha;
+          ctx.lineWidth = 1.5;
+          for (let si = 0; si < streakCount; si++) {
+            const frac = (si + 0.5) / streakCount;
+            const sx = trackLeft + 18 + frac * (trackRight - trackLeft - 36);
+            const syOffset = ((timeSec * (420 + si * 37) + currentFootage * 1.3) % height);
+            const sy = height - syOffset;
+            const len = 18 + clamp(frameVel * 0.08, 0, 44);
+            ctx.beginPath();
+            ctx.moveTo(Math.round(sx), Math.round(sy));
+            ctx.lineTo(Math.round(sx), Math.round(sy + len));
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Horizontal dashed tier threshold lines descending past center
+        ctx.save();
+        ctx.font = "bold 11px 'Space Mono', monospace";
+        ctx.textAlign = "right";
+        for (let ti = 0; ti < DROP_TIERS.length; ti++) {
+          const dtier = DROP_TIERS[ti];
+          if (dtier.pts > dropState.points) continue;
+          const lineFt = dropState.startFootage + dtier.delta;
+          const ly = height * 0.5 + (lineFt - currentFootage) * 0.55;
+          if (ly > 64 && ly < height - 48) {
+            const isTarget = dtier.pts === dropState.points;
+            const passed = currentFootage >= lineFt - 6;
+            ctx.globalAlpha = isTarget ? 0.92 : (passed ? 0.65 : 0.42);
+            ctx.strokeStyle = dtier.color;
+            ctx.lineWidth = isTarget ? 2 : 1.5;
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.moveTo(trackLeft, Math.round(ly));
+            ctx.lineTo(trackRight, Math.round(ly));
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = dtier.color;
+            ctx.fillText(dtier.label, trackRight - 6, Math.round(ly) - 6);
+          }
+        }
+        ctx.restore();
+
+        // Pill position & glowing cinema wake
+        const pillX = width * 0.5;
+        const pillY = lerp(height * 0.34, height * 0.5, dropEased);
+        const rawTitle = dropState.label.toUpperCase();
+        const clipped = rawTitle.length > 34 ? rawTitle.slice(0, 33) + "…" : rawTitle;
+        const pillText = '"' + clipped + '" ▼';
+
+        ctx.save();
+        ctx.font = width < 640 ? "bold 13px 'Space Mono', monospace" : "bold 16px 'Space Mono', monospace";
+        const textW = ctx.measureText(pillText).width;
+        const pillW = Math.min(width - stripW * 2 - 24, Math.max(180, textW + 36));
+        const pillH = width < 640 ? 44 : 50;
+
+        // Vertical luminous wake behind descending pill
+        const wakeH = 95 + dropEased * 45;
+        const wakeGrad = ctx.createLinearGradient(pillX, pillY - wakeH, pillX, pillY);
+        wakeGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
+        wakeGrad.addColorStop(1, dropState.tierColor);
+        ctx.globalAlpha = 0.24;
+        ctx.fillStyle = wakeGrad;
+        ctx.fillRect(Math.round(pillX - 6), Math.round(pillY - wakeH), 12, Math.round(wakeH));
+        ctx.globalAlpha = 1;
+
+        if (!lowPower) {
+          dropState.wake.push({
+            x: pillX + (Math.random() - 0.5) * (pillW * 0.65),
+            y: pillY - pillH * 0.35,
+            vy: -(45 + Math.random() * 55),
+            life: 1,
+            size: Math.random() < 0.5 ? 2 : 3
+          });
+          if (dropState.wake.length > 26) dropState.wake.shift();
+        }
+        for (let wi = dropState.wake.length - 1; wi >= 0; wi--) {
+          const wp = dropState.wake[wi];
+          wp.y += wp.vy * dt;
+          wp.life -= dt * 1.9;
+          if (wp.life <= 0) {
+            dropState.wake.splice(wi, 1);
+            continue;
+          }
+          ctx.globalAlpha = clamp(wp.life * 0.75, 0, 1);
+          ctx.fillStyle = dropState.tierColor;
+          ctx.fillRect(Math.round(wp.x), Math.round(wp.y), wp.size, wp.size);
+        }
+        ctx.globalAlpha = 1;
+
+        // Draw tilted/level cinema pill
+        ctx.translate(pillX, pillY);
+        if (dropState.points <= 10) {
+          ctx.rotate(-0.08 * (1 - dropEased * 0.4));
+        }
+        ctx.shadowColor = dropState.tierColor;
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = "rgba(18, 6, 16, 0.94)";
+        ctx.fillRect(-pillW / 2, -pillH / 2, pillW, pillH);
+        ctx.shadowBlur = 0;
+
+        // Subtle scanlines inside pill
+        ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+        for (let sy = -pillH / 2 + 4; sy < pillH / 2; sy += 6) {
+          ctx.fillRect(-pillW / 2 + 2, sy, pillW - 4, 2);
+        }
+
+        ctx.strokeStyle = dropState.tierColor;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-pillW / 2, -pillH / 2, pillW, pillH);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(pillText, 0, 0);
+
+        // Live footage delta caption below pill
+        ctx.font = "bold 11px 'Space Mono', monospace";
+        ctx.fillStyle = dropState.tierColor;
+        ctx.fillText("+" + Math.max(0, Math.round(gainedFt)).toLocaleString() + " ft", 0, pillH / 2 + 16);
+        ctx.restore();
+
+        // Equipped buddy riding beside the falling pill
+        if (showBuddy && window.Krillion.Data) {
+          const buddies = window.Krillion.Data.BUDDIES;
+          const buddy = buddies.find(function (b) { return b.id === buddyId; }) || buddies[0];
+          const pxSize = width < 640 ? 3 : 4;
+          const spriteSize = buddy.grid.length * pxSize;
+          const bx = Math.min(width - stripW - spriteSize - 6, pillX + pillW / 2 + 12);
+          const by = pillY - spriteSize / 2 + Math.sin(timeSec * 9) * 3;
+          if (!lowPower) {
+            ctx.fillStyle = "rgba(255, 209, 102, 0.16)";
+            ctx.beginPath();
+            ctx.arc(bx + spriteSize * 0.5, by + spriteSize * 0.5, pxSize * 7.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          drawPixelGrid(ctx, buddy.grid, buddy.palette, bx, by, pxSize);
+        }
+
+        if (dropDoneCb) {
+          dropState = null;
+          if (dropPts >= 85 && !lowPower) {
+            shakeTime = 0.28;
+            shakeAmp = dropPts >= 100 ? 7 : 4.5;
+            flashAlpha = dropPts >= 100 ? 0.32 : 0.18;
+            flashColor = dropBurstColor;
+          }
+          spawnBurst(dropBurstColor, width * 0.5, height * 0.5, dropPts >= 85 ? 40 : 24);
+          dropDoneCb();
+        }
       }
 
       // Burst particles
@@ -386,6 +639,16 @@
         ctx.fillStyle = sp.color;
         ctx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
         ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
+
+      if (flashAlpha > 0.005 && !lowPower) {
+        ctx.save();
+        ctx.globalAlpha = flashAlpha;
+        ctx.fillStyle = flashColor || "#ffd166";
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
       }
 
       requestAnimationFrame(frame);
@@ -415,7 +678,9 @@
         initEntities();
         resize();
       },
-      spawnBurst: spawnBurst
+      spawnBurst: spawnBurst,
+      startAnswerDrop: startAnswerDrop,
+      cancelAnswerDrop: cancelAnswerDrop
     };
   }
 

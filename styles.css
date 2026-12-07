@@ -646,6 +646,13 @@ button, a, summary, input, select, .setting-row, .catch-trigger {
   border: 2px solid var(--gold);
   padding: 24px;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 209, 102, 0.16);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.prompt-card.is-dropping {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  pointer-events: none;
 }
 
 .prompt-meta {
@@ -821,7 +828,9 @@ button, a, summary, input, select, .setting-row, .catch-trigger {
 
 .suggestion-bar {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: stretch;
 }
 
 .suggestion-bar:not([hidden]) {
@@ -829,23 +838,36 @@ button, a, summary, input, select, .setting-row, .catch-trigger {
 }
 
 .suggestion-btn {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   text-align: left;
   padding: 9px 12px;
   background: rgba(255, 209, 102, 0.1);
   border: 1px dashed var(--gold);
   color: var(--gold);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
+.suggestion-btn.is-secondary {
+  flex: 0 1 auto;
+  background: rgba(56, 232, 255, 0.08);
+  border: 1px solid rgba(56, 232, 255, 0.5);
+  color: var(--cyan);
+}
+
 .suggestion-btn:hover, .suggestion-btn:focus-visible {
-  background: rgba(255, 209, 102, 0.2);
+  background: rgba(255, 209, 102, 0.22);
   border-style: solid;
   outline: none;
+}
+
+.suggestion-btn.is-secondary:hover, .suggestion-btn.is-secondary:focus-visible {
+  background: rgba(56, 232, 255, 0.18);
+  border-color: var(--cyan);
 }
 
 .reveal-autocorrect-note {
@@ -860,6 +882,21 @@ button, a, summary, input, select, .setting-row, .catch-trigger {
 /* Reveal Panel */
 .reveal-panel:not([hidden]) {
   animation: panelPop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes revealPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reveal-panel.is-settling:not([hidden]) {
+  animation: revealPopIn 0.28s ease-out both;
 }
 
 .reveal-panel {

@@ -687,14 +687,14 @@
       scoringMode: "hybrid",
       text: "Name a movie sequel that won or was nominated for Best Picture",
       answers: [
-        a("The Godfather Part II", 10, 54200, ["Godfather 2", "Godfather Part 2"]),
-        a("The Lord of the Rings: The Return of the King", 10, 49800, ["Return of the King"]),
-        a("Toy Story 3", 10, 43100), a("Top Gun: Maverick", 30, 21400, ["Top Gun 2"]),
+        a("The Godfather Part II", 10, 54200, ["Godfather 2", "Godfather Part 2", "Godfather II"]),
+        a("The Lord of the Rings: The Return of the King", 10, 49800, ["Return of the King", "LOTR Return of the King"]),
+        a("Toy Story 3", 10, 43100), a("Top Gun: Maverick", 30, 21400, ["Top Gun 2", "Maverick"]),
         a("Dune: Part Two", 30, 18900, ["Dune 2", "Dune Part 2"]),
         a("Mad Max: Fury Road", 30, 16400, ["Fury Road"]),
-        a("Avatar: The Way of Water", 60, 6100, ["Avatar 2"]),
-        a("The Lord of the Rings: The Two Towers", 60, 5400, ["Two Towers"]),
-        a("The Godfather Part III", 85, 890, ["Godfather 3", "Godfather Part 3"], "Earned 7 Oscar nominations despite mixed initial reviews."),
+        a("Avatar: The Way of Water", 60, 6100, ["Avatar 2", "The Way of Water"]),
+        a("The Lord of the Rings: The Two Towers", 60, 5400, ["Two Towers", "LOTR Two Towers"]),
+        a("The Godfather Part III", 85, 890, ["Godfather 3", "Godfather Part 3", "Godfather III"], "Earned 7 Oscar nominations despite mixed initial reviews."),
         a("The Bells of St. Mary's", 100, 165, ["Bells of St Marys"], "1945 follow-up to 'Going My Way'—the first sequel ever nominated for Best Picture."),
         a("Broadway Melody of 1936", 100, 120, [], "1935 MGM follow-up to 1929's 'The Broadway Melody', nominated for Best Picture.")
       ]
@@ -795,6 +795,13 @@
         a("Time Bandits", 85, 580, [], "Terry Gilliam's 1981 fantasy adventure through historical eras."),
         a("Coherence", 85, 780, [], "Micro-budget 2013 dinner-party reality-branching sci-fi puzzle."),
         a("Triangle", 85, 710, [], "2009 ocean-liner time-loop thriller starring Melissa George."),
+        a("Nirvanna the Band the Show the Movie", 85, 420, ["Nirvana the Band the Show the Movie", "NTBTSTM", "Nirvanna the Band the Show"], "2025 Canadian time-travel mockumentary comedy directed by Matt Johnson."),
+        a("Safety Not Guaranteed", 85, 690, [], "2012 indie sci-fi comedy starring Aubrey Plaza and Jake Johnson."),
+        a("Frequently Asked Questions About Time Travel", 85, 510, ["FAQ About Time Travel"], "2009 British pub time-travel comedy starring Chris O'Dowd."),
+        a("The Map of Tiny Perfect Things", 85, 560, [], "2021 teen romantic time-loop film directed by Ian Samuels."),
+        a("Totally Killer", 85, 620, [], "2023 slasher comedy where a teen travels back to 1987."),
+        a("Synchronic", 85, 480, [], "2019 sci-fi thriller by Justin Benson and Aaron Moorhead starring Anthony Mackie."),
+        a("Beyond the Infinite Two Minutes", 85, 390, [], "2020 single-take Japanese time-loop comedy about a monitor seeing two minutes ahead."),
         a("Timecrimes", 100, 185, ["Los Cronocrimenes"], "Spanish 2007 thriller by Nacho Vigalondo built around a one-hour loop."),
         a("La Jetee", 100, 145, ["La Jetée"], "1962 French sci-fi short told almost entirely in still photographs—inspired '12 Monkeys'."),
         a("Somewhere in Time", 100, 125, [], "1980 romantic drama starring Christopher Reeve and Jane Seymour.")
@@ -2147,6 +2154,1688 @@
         a("Cool Runnings", 100, 155, [], "1993 Jamaican bobsled favorite scored by Zimmer."),
         a("Days of Thunder", 100, 130, [], "1990 Tony Scott NASCAR drama featuring Zimmer's guitar-synth score.")
       ]
+    },
+    {
+      id: "cre-mockumentary",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a mockumentary or found-footage movie",
+      answers: [
+        a("Borat", 10, 48500, ["Borat: Cultural Learnings of America"]),
+        a("The Blair Witch Project", 10, 44200, ["Blair Witch Project"]),
+        a("District 9", 10, 39800),
+        a("Cloverfield", 10, 36900),
+        a("Paranormal Activity", 10, 33400),
+        a("What We Do in the Shadows", 30, 19800),
+        a("This Is Spinal Tap", 30, 18400, ["Spinal Tap"]),
+        a("Chronicle", 30, 15600),
+        a("Surf's Up", 30, 13200),
+        a("Best in Show", 30, 11800),
+        a("Popstar: Never Stop Never Stopping", 60, 5600, ["Popstar"]),
+        a("REC", 60, 4900, ["[REC]"]),
+        a("Waiting for Guffman", 60, 3800),
+        a("Drop Dead Gorgeous", 60, 3400),
+        a("Creep", 60, 3100),
+        a("Marcel the Shell with Shoes On", 60, 2900),
+        a("A Mighty Wind", 60, 2500),
+        a("Trollhunter", 85, 810, ["The Troll Hunter"], "2010 Norwegian dark-fantasy mockumentary about student filmmakers tracking trolls."),
+        a("Nirvanna the Band the Show the Movie", 85, 520, ["Nirvana the Band the Show the Movie", "NTBTSTM", "Nirvanna the Band the Show"], "2025 Canadian time-travel mockumentary comedy directed by Matt Johnson."),
+        a("Lake Mungo", 85, 760, [], "2008 Australian psychological horror mockumentary about a drowned teenager."),
+        a("Behind the Mask: The Rise of Leslie Vernon", 85, 620, ["Behind the Mask"], "2006 slasher mockumentary following a crew filming an aspiring killer."),
+        a("Savageland", 85, 490, [], "2015 found-footage horror mockumentary built around recovered photographs."),
+        a("The Dirties", 100, 180, [], "Matt Johnson's 2013 Canadian mockumentary debut winner at Slamdance."),
+        a("Noroi: The Curse", 100, 165, ["Noroi"], "Koji Shiraishi's 2005 Japanese found-footage occult mystery."),
+        a("Man Bites Dog", 100, 140, [], "1992 Belgian black-comedy crime mockumentary by Remy Belvaux.")
+      ]
+    },
+    {
+      id: "cre-music-band",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a movie about a band, musician, or making music",
+      answers: [
+        a("Whiplash", 10, 52400),
+        a("Bohemian Rhapsody", 10, 49100),
+        a("School of Rock", 10, 45600),
+        a("La La Land", 10, 43200),
+        a("A Star Is Born", 10, 39800),
+        a("8 Mile", 30, 21400, ["Eight Mile"]),
+        a("Almost Famous", 30, 19200),
+        a("Rocketman", 30, 17800),
+        a("Amadeus", 30, 16400),
+        a("Walk the Line", 30, 14900),
+        a("Straight Outta Compton", 30, 13600),
+        a("Scott Pilgrim vs. the World", 60, 6100, ["Scott Pilgrim"]),
+        a("This Is Spinal Tap", 60, 5400, ["Spinal Tap"]),
+        a("Sound of Metal", 60, 4700),
+        a("The Blues Brothers", 60, 4300, ["Blues Brothers"]),
+        a("Ray", 60, 3900),
+        a("Inside Llewyn Davis", 60, 3400),
+        a("Sing Street", 60, 3100),
+        a("Begin Again", 60, 2700),
+        a("Green Room", 85, 820, [], "2015 punk-band survival thriller directed by Jeremy Saulnier."),
+        a("That Thing You Do!", 85, 760, [], "Tom Hanks's 1996 directorial debut about fictional one-hit-wonder band The Wonders."),
+        a("Once", 85, 690, [], "2007 Dublin street-musician romance featuring Glen Hansard and Marketa Irglova."),
+        a("Nirvanna the Band the Show the Movie", 85, 480, ["Nirvana the Band the Show the Movie", "NTBTSTM", "Nirvanna the Band the Show"], "2025 Canadian comedy following an indie duo trying to book a gig at The Rivoli."),
+        a("The Commitments", 85, 640, [], "Alan Parker's 1991 Dublin soul-band dramedy adapted from Roddy Doyle."),
+        a("Frank", 100, 190, [], "2014 indie comedy starring Michael Fassbender inside a giant papier-mache head."),
+        a("Hedwig and the Angry Inch", 100, 155, [], "2001 punk-glam rock musical directed by and starring John Cameron Mitchell."),
+        a("Control", 100, 135, [], "Anton Corbijn's 2007 monochrome biopic of Joy Division singer Ian Curtis.")
+      ]
+    },
+    {
+      id: "cre-one-location",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a 'bottle' movie set almost entirely in one room or location",
+      answers: [
+        a("12 Angry Men", 10, 51200, ["Twelve Angry Men"]),
+        a("The Breakfast Club", 10, 46400, ["Breakfast Club"]),
+        a("Rear Window", 10, 42100),
+        a("Reservoir Dogs", 10, 38900),
+        a("Saw", 10, 35600),
+        a("The Hateful Eight", 30, 19400, ["Hateful Eight"]),
+        a("Ex Machina", 30, 18100),
+        a("10 Cloverfield Lane", 30, 15900, ["Ten Cloverfield Lane"]),
+        a("Panic Room", 30, 14200),
+        a("Clue", 30, 12800),
+        a("Phone Booth", 60, 5700),
+        a("Buried", 60, 4900),
+        a("Cube", 60, 4200),
+        a("Rope", 60, 3600),
+        a("The Lighthouse", 60, 3300, ["Lighthouse"]),
+        a("Moon", 60, 2900),
+        a("Locke", 85, 830, [], "2013 real-time solo-driver drama starring Tom Hardy inside one car."),
+        a("Exam", 85, 760, [], "2009 British thriller locking eight job candidates in an exam room."),
+        a("Coherence", 85, 720, [], "2013 single-house dinner-party sci-fi puzzle shot over five nights."),
+        a("Circle", 85, 640, [], "2015 sci-fi chamber thriller starring fifty strangers in a dark room."),
+        a("The Man from Earth", 100, 185, [], "2007 cabin dialogue sci-fi drama written by Jerome Bixby."),
+        a("Pontypool", 100, 150, [], "2008 Canadian linguistic-virus horror set inside a small radio station."),
+        a("Tape", 100, 130, [], "Richard Linklater's 2001 single-motel-room drama with Ethan Hawke and Uma Thurman.")
+      ]
+    },
+    {
+      id: "cre-international",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name an acclaimed non-English-language movie",
+      answers: [
+        a("Parasite", 10, 56800),
+        a("Spirited Away", 10, 51400),
+        a("Life Is Beautiful", 10, 41200),
+        a("Crouching Tiger, Hidden Dragon", 10, 38600),
+        a("Pan's Labyrinth", 10, 36900),
+        a("Oldboy", 30, 20600),
+        a("Train to Busan", 30, 18900),
+        a("City of God", 30, 17400),
+        a("Amélie", 30, 16200, ["Amelie"]),
+        a("RRR", 30, 14800),
+        a("All Quiet on the Western Front", 30, 13400),
+        a("Cinema Paradiso", 60, 5800),
+        a("Seven Samurai", 60, 5300),
+        a("Roma", 60, 4700),
+        a("Godzilla Minus One", 60, 4400),
+        a("Anatomy of a Fall", 60, 3900),
+        a("Another Round", 60, 3400),
+        a("The Lives of Others", 60, 3100),
+        a("Portrait of a Lady on Fire", 85, 840, [], "Celine Sciamma's 2019 French romance set on an isolated Brittany island."),
+        a("In the Mood for Love", 85, 790, [], "Wong Kar-wai's 2000 Hong Kong drama starring Tony Leung and Maggie Cheung."),
+        a("Drive My Car", 85, 710, [], "2021 Japanese Best International Feature winner directed by Ryusuke Hamaguchi."),
+        a("A Separation", 85, 650, [], "Asghar Farhadi's 2011 Iranian Oscar-winning family drama."),
+        a("The Worst Person in the World", 85, 590, [], "Joachim Trier's 2021 Oslo romantic dramedy starring Renate Reinsve."),
+        a("La Haine", 100, 195, [], "Mathieu Kassovitz's 1995 French black-and-white Parisian banlieue classic."),
+        a("Stalker", 100, 160, [], "Andrei Tarkovsky's 1979 Soviet sci-fi odyssey into The Zone."),
+        a("Persona", 100, 135, [], "Ingmar Bergman's 1966 Swedish modernist psychological chamber drama.")
+      ]
+    },
+    {
+      id: "cre-ai-robots",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a movie centered on robots, androids, or artificial intelligence",
+      answers: [
+        a("WALL-E", 10, 55900, ["Wall E", "WallE"]),
+        a("The Terminator", 10, 51400, ["Terminator"]),
+        a("The Matrix", 10, 48900, ["Matrix"]),
+        a("Terminator 2: Judgment Day", 10, 44100, ["Terminator 2", "T2"]),
+        a("2001: A Space Odyssey", 10, 39800, ["2001"]),
+        a("Big Hero 6", 30, 21200),
+        a("Ex Machina", 30, 19800),
+        a("Blade Runner", 30, 18200),
+        a("I, Robot", 30, 16900, ["I Robot"]),
+        a("Her", 30, 15400),
+        a("Blade Runner 2049", 30, 14100),
+        a("The Iron Giant", 60, 6100, ["Iron Giant"]),
+        a("Transformers", 60, 5600),
+        a("M3GAN", 60, 4900, ["Megan"]),
+        a("A.I. Artificial Intelligence", 60, 4400, ["AI Artificial Intelligence", "AI"]),
+        a("The Wild Robot", 60, 4100),
+        a("RoboCop", 60, 3700),
+        a("Chappie", 60, 3100),
+        a("Short Circuit", 60, 2600),
+        a("Upgrade", 85, 820, [], "2018 cyberpunk revenge thriller about a brain-chip implant called STEM."),
+        a("Alita: Battle Angel", 85, 760, ["Alita"], "2019 cyborg manga adaptation directed by Robert Rodriguez."),
+        a("Companion", 85, 640, [], "2025 sci-fi thriller starring Sophie Thatcher as a companion android."),
+        a("After Yang", 85, 580, [], "2021 sci-fi drama starring Colin Farrell trying to repair a family android."),
+        a("Robot Dreams", 100, 190, [], "Pablo Berger's wordless 2023 animated tale set in 1980s Manhattan."),
+        a("Metropolis", 100, 155, [], "Fritz Lang's 1927 silent expressionist landmark featuring the Machine-Man."),
+        a("Colossus: The Forbin Project", 100, 125, ["Colossus"], "1970 Cold War thriller about a defense supercomputer seizing nuclear control.")
+      ]
+    },
+    {
+      id: "cre-prison-escape",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a prison or great-escape movie",
+      answers: [
+        a("The Shawshank Redemption", 10, 59400, ["Shawshank Redemption", "Shawshank"]),
+        a("The Green Mile", 10, 47800, ["Green Mile"]),
+        a("The Great Escape", 10, 41200, ["Great Escape"]),
+        a("Chicken Run", 10, 37400),
+        a("Paddington 2", 10, 33800),
+        a("The Rock", 30, 19600),
+        a("Escape from Alcatraz", 30, 18100),
+        a("Con Air", 30, 16500),
+        a("Cool Hand Luke", 30, 14800),
+        a("The Grand Budapest Hotel", 30, 13400),
+        a("O Brother, Where Art Thou?", 60, 5600, ["O Brother Where Art Thou"]),
+        a("Papillon", 60, 4800),
+        a("Escape Plan", 60, 4200),
+        a("Law Abiding Citizen", 60, 3700),
+        a("Midnight Express", 60, 3100),
+        a("Shot Caller", 60, 2700),
+        a("Bronson", 85, 790, [], "Nicolas Winding Refn's 2008 biopic starring Tom Hardy as Britain's toughest inmate."),
+        a("A Prophet", 85, 720, [], "Jacques Audiard's 2009 French prison crime drama."),
+        a("Starred Up", 85, 650, [], "2013 British prison drama starring Jack O'Connell and Ben Mendelsohn."),
+        a("Brawl in Cell Block 99", 85, 590, [], "2017 prison thriller directed by S. Craig Zahler and starring Vince Vaughn."),
+        a("A Man Escaped", 100, 175, [], "Robert Bresson's 1956 French WWII prison-break masterwork."),
+        a("Le Trou", 100, 145, [], "Jacques Becker's 1960 French tunneling escape classic."),
+        a("Down by Law", 100, 125, [], "Jim Jarmusch's 1986 black-and-white New Orleans prison comedy.")
+      ]
+    },
+    {
+      id: "cre-train-plane",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a movie set mainly on a train, plane, or bus",
+      answers: [
+        a("Snowpiercer", 10, 49200),
+        a("Train to Busan", 10, 46800),
+        a("Airplane!", 10, 43900, ["Airplane"]),
+        a("Speed", 10, 41200),
+        a("Bullet Train", 10, 38400),
+        a("Snakes on a Plane", 30, 20400),
+        a("Murder on the Orient Express", 30, 18900),
+        a("Air Force One", 30, 17200),
+        a("The Polar Express", 30, 15800, ["Polar Express"]),
+        a("Sully", 30, 13900),
+        a("Source Code", 60, 5800),
+        a("Non-Stop", 60, 4900, ["Non Stop"]),
+        a("Flightplan", 60, 4200),
+        a("Red Eye", 60, 3800),
+        a("Unstoppable", 60, 3400),
+        a("United 93", 60, 3000),
+        a("Before Sunrise", 60, 2700),
+        a("The Taking of Pelham 123", 85, 820, ["The Taking of Pelham One Two Three"], "NYC subway hostage thriller adapted in 1974 and 2009."),
+        a("Strangers on a Train", 85, 770, [], "Alfred Hitchcock's 1951 crisscross-murder suspense classic."),
+        a("The Darjeeling Limited", 85, 710, [], "Wes Anderson's 2007 Indian railway dramedy with Owen Wilson, Adrien Brody, and Jason Schwartzman."),
+        a("Carry-On", 85, 640, ["Carry On"], "2024 airport security thriller starring Taron Egerton."),
+        a("Executive Decision", 85, 580, [], "1996 mid-air hijacking action thriller starring Kurt Russell."),
+        a("The Lady Vanishes", 100, 180, [], "Alfred Hitchcock's 1938 British mystery set aboard a transcontinental train."),
+        a("Runaway Train", 100, 150, [], "1985 Alaskan survival thriller written from a script by Akira Kurosawa.")
+      ]
+    },
+    {
+      id: "cre-about-movies",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a movie about filmmaking, actors, or cinema itself",
+      answers: [
+        a("La La Land", 10, 51400),
+        a("The Truman Show", 10, 47800, ["Truman Show"]),
+        a("Once Upon a Time in Hollywood", 10, 44900, ["Once Upon a Time in... Hollywood"]),
+        a("Singin' in the Rain", 10, 41200, ["Singing in the Rain"]),
+        a("Tropic Thunder", 10, 37900),
+        a("Scream", 30, 20600),
+        a("Cinema Paradiso", 30, 18400),
+        a("Argo", 30, 16900),
+        a("Birdman", 30, 15400, ["Birdman or (The Unexpected Virtue of Ignorance)"]),
+        a("Sunset Boulevard", 30, 13800),
+        a("The Fabelmans", 60, 5600, ["Fabelmans"]),
+        a("Babylon", 60, 4900),
+        a("The Artist", 60, 4400),
+        a("Mulholland Drive", 60, 3900),
+        a("The Disaster Artist", 60, 3500),
+        a("Ed Wood", 60, 3100),
+        a("Hugo", 60, 2800),
+        a("Adaptation", 85, 810, ["Adaptation."], "2002 meta-screenwriting comedy by Charlie Kaufman starring Nicolas Cage."),
+        a("Bowfinger", 85, 740, [], "1999 Frank Oz guerrilla-filmmaking comedy starring Steve Martin and Eddie Murphy."),
+        a("Hail, Caesar!", 85, 680, ["Hail Caesar"], "Coen brothers' 2016 Golden Age Hollywood studio caper."),
+        a("One Cut of the Dead", 85, 620, [], "2017 Japanese single-take zombie film-shoot comedy."),
+        a("8½", 100, 195, ["8 1/2", "Eight and a Half"], "Federico Fellini's 1963 surreal masterpiece about a blocked film director."),
+        a("Day for Night", 100, 160, [], "Francois Truffaut's 1973 Oscar-winning tribute to making 'Meet Pamela'."),
+        a("Living in Oblivion", 100, 135, [], "Tom DiCillo's 1995 indie-filmmaking nightmare starring Steve Buscemi.")
+      ]
+    },
+    {
+      id: "cre-stop-motion",
+      category: "creative",
+      scoringMode: "mechanical",
+      text: "Name a stop-motion or claymation feature film",
+      answers: [
+        a("The Nightmare Before Christmas", 10, 56400, ["Nightmare Before Christmas"]),
+        a("Coraline", 10, 51200),
+        a("Chicken Run", 10, 42900),
+        a("Fantastic Mr. Fox", 10, 39400),
+        a("Corpse Bride", 10, 36100),
+        a("Wallace & Gromit: The Curse of the Were-Rabbit", 30, 20800, ["Curse of the Were-Rabbit", "Wallace and Gromit: The Curse of the Were-Rabbit"]),
+        a("Isle of Dogs", 30, 18400),
+        a("Kubo and the Two Strings", 30, 16900),
+        a("Guillermo del Toro's Pinocchio", 30, 15200, ["Pinocchio"]),
+        a("ParaNorman", 30, 13800),
+        a("Frankenweenie", 60, 5400),
+        a("Shaun the Sheep Movie", 60, 4800),
+        a("James and the Giant Peach", 60, 4300),
+        a("The Boxtrolls", 60, 3600),
+        a("Marcel the Shell with Shoes On", 60, 3200),
+        a("Missing Link", 60, 2700),
+        a("Early Man", 60, 2300),
+        a("Memoir of a Snail", 85, 780, [], "2024 Oscar-nominated Australian adult stop-motion drama by Adam Elliot."),
+        a("Anomalisa", 85, 720, [], "Charlie Kaufman and Duke Johnson's 2015 R-rated stop-motion drama."),
+        a("Wendell & Wild", 85, 640, ["Wendell and Wild"], "2022 Henry Selick stop-motion horror comedy co-written by Jordan Peele."),
+        a("The Pirates! Band of Misfits", 85, 590, ["The Pirates! In an Adventure with Scientists!"], "2012 Aardman stop-motion swashbuckler."),
+        a("Mary and Max", 100, 185, [], "Adam Elliot's 2009 claymation pen-pal drama voiced by Toni Collette and Philip Seymour Hoffman."),
+        a("My Life as a Zucchini", 100, 150, ["Ma Vie de Courgette"], "Claude Barras's 2016 Swiss-French Oscar-nominated stop-motion film."),
+        a("Mad God", 100, 130, [], "Phil Tippett's 30-year dark stop-motion passion project released in 2021.")
+      ]
+    },
+    {
+      id: "cre-person-name",
+      category: "title-hook",
+      scoringMode: "hybrid",
+      text: "Name a movie whose title is just a character's or person's name",
+      answers: [
+        a("Forrest Gump", 10, 58200),
+        a("Oppenheimer", 10, 55400),
+        a("Barbie", 10, 53100),
+        a("Shrek", 10, 49600),
+        a("Joker", 10, 46800),
+        a("Rocky", 30, 21400),
+        a("Deadpool", 30, 20200),
+        a("John Wick", 30, 19100),
+        a("Mulan", 30, 17800),
+        a("Moana", 30, 16600),
+        a("Aladdin", 30, 15900),
+        a("Beetlejuice", 30, 14800),
+        a("Logan", 60, 6100),
+        a("Elvis", 60, 5400),
+        a("Coraline", 60, 4900),
+        a("Matilda", 60, 4400),
+        a("Amélie", 60, 3900, ["Amelie"]),
+        a("Carrie", 60, 3500),
+        a("Napoleon", 60, 3200),
+        a("Gandhi", 60, 2800),
+        a("Lincoln", 60, 2500),
+        a("Anora", 85, 840, [], "Sean Baker's 2024 Palme d'Or and Best Picture winner starring Mikey Madison."),
+        a("Michael Clayton", 85, 780, [], "2007 Tony Gilroy legal thriller starring George Clooney."),
+        a("Barry Lyndon", 85, 710, [], "Stanley Kubrick's 1975 candlelight-lit 18th-century period drama."),
+        a("Frances Ha", 85, 640, [], "Noah Baumbach's 2012 black-and-white New York dramedy starring Greta Gerwig."),
+        a("Tár", 100, 190, ["Tar"], "Todd Field's 2022 psychological drama starring Cate Blanchett as Lydia Tar."),
+        a("Barton Fink", 100, 155, [], "Coen brothers' 1991 Palme d'Or winner starring John Turturro.")
+      ]
+    },
+    {
+      id: "cre-neon",
+      category: "creative",
+      scoringMode: "mechanical",
+      text: "Name a movie distributed by NEON",
+      answers: [
+        a("Parasite", 10, 56200),
+        a("Anora", 10, 46400),
+        a("Longlegs", 10, 41800),
+        a("Anatomy of a Fall", 10, 37400),
+        a("I, Tonya", 10, 34900, ["I Tonya"]),
+        a("Palm Springs", 30, 19800),
+        a("Triangle of Sadness", 30, 17900),
+        a("Portrait of a Lady on Fire", 30, 16200),
+        a("Pig", 30, 14600),
+        a("The Monkey", 30, 13400),
+        a("Spencer", 60, 5600),
+        a("Ferrari", 60, 4900),
+        a("Immaculate", 60, 4400),
+        a("The Worst Person in the World", 60, 3900),
+        a("Titane", 60, 3500),
+        a("Infinity Pool", 60, 3100),
+        a("Perfect Days", 60, 2700),
+        a("Robot Dreams", 85, 810, [], "2023 Oscar-nominated wordless animated feature about Dog and Robot in NYC."),
+        a("Cuckoo", 85, 740, [], "2024 German Alps horror thriller starring Hunter Schafer and Dan Stevens."),
+        a("Possessor", 85, 680, [], "Brandon Cronenberg's 2020 corporate brain-jacking sci-fi thriller."),
+        a("Ingrid Goes West", 85, 620, [], "NEON's 2017 dark social-media satire starring Aubrey Plaza."),
+        a("Colossal", 100, 185, [], "NEON's very first theatrical release (2017), starring Anne Hathaway."),
+        a("Border", 100, 155, [], "2018 Swedish supernatural drama directed by Ali Abbasi."),
+        a("La Chimera", 100, 130, [], "Alice Rohrwacher's 2023 Italian tomb-raiding fable starring Josh O'Connor.")
+      ]
+    },
+    {
+      id: "cre-time-loop",
+      category: "creative",
+      scoringMode: "hybrid",
+      text: "Name a time-loop or mind-bending reality movie",
+      answers: [
+        a("Inception", 10, 58400),
+        a("Groundhog Day", 10, 54100),
+        a("Everything Everywhere All at Once", 10, 49600, ["EEAAO"]),
+        a("The Matrix", 10, 47200, ["Matrix"]),
+        a("Interstellar", 10, 44800),
+        a("Shutter Island", 30, 21400),
+        a("Eternal Sunshine of the Spotless Mind", 30, 19800, ["Eternal Sunshine"]),
+        a("Memento", 30, 18400),
+        a("The Truman Show", 30, 17100, ["Truman Show"]),
+        a("Fight Club", 30, 15900),
+        a("Edge of Tomorrow", 60, 5900, ["Live Die Repeat"]),
+        a("Palm Springs", 60, 5200),
+        a("Donnie Darko", 60, 4800),
+        a("Tenet", 60, 4300),
+        a("Happy Death Day", 60, 3700),
+        a("Source Code", 60, 3300),
+        a("Being John Malkovich", 60, 2800),
+        a("Mulholland Drive", 85, 830, [], "David Lynch's 2001 surreal Los Angeles identity puzzle."),
+        a("Run Lola Run", 85, 760, [], "Tom Tykwer's 1998 German kinetic three-run thriller starring Franka Potente."),
+        a("Dark City", 85, 700, [], "Alex Proyas's 1998 neo-noir sci-fi where strangers reshape the city at midnight."),
+        a("Paprika", 85, 650, [], "Satoshi Kon's 2006 animated dream-invasion thriller."),
+        a("Coherence", 85, 600, [], "2013 parallel-reality dinner-party sci-fi puzzle."),
+        a("Beyond the Infinite Two Minutes", 100, 190, [], "2020 Japanese comedy filmed as one continuous shot around a 120-second time monitor."),
+        a("Synecdoche, New York", 100, 155, [], "Charlie Kaufman's 2008 labyrinthine life-stage masterpiece starring Philip Seymour Hoffman."),
+        a("Triangle", 100, 130, [], "2009 haunted ocean-liner time-loop puzzle starring Melissa George.")
+      ]
+    },
+    {
+      id: "dn-nickelodeon",
+      category: "disney-nick",
+      scoringMode: "mechanical",
+      text: "Name a Nickelodeon Movies feature film",
+      answers: [
+        a("The SpongeBob SquarePants Movie", 10, 56800, ["SpongeBob SquarePants Movie", "SpongeBob Movie"]),
+        a("Rango", 10, 46400),
+        a("The Rugrats Movie", 10, 41200, ["Rugrats Movie"]),
+        a("Teenage Mutant Ninja Turtles: Mutant Mayhem", 10, 38900, ["TMNT: Mutant Mayhem", "Mutant Mayhem"]),
+        a("Good Burger", 10, 35600),
+        a("Jimmy Neutron: Boy Genius", 30, 21400, ["Jimmy Neutron"]),
+        a("Nacho Libre", 30, 19800),
+        a("Lemony Snicket's A Series of Unfortunate Events", 30, 18100, ["A Series of Unfortunate Events"]),
+        a("The SpongeBob Movie: Sponge Out of Water", 30, 16500, ["Sponge Out of Water"]),
+        a("Barnyard", 30, 14800),
+        a("Rugrats in Paris: The Movie", 30, 13600, ["Rugrats in Paris"]),
+        a("PAW Patrol: The Movie", 30, 12400),
+        a("The Adventures of Tintin", 60, 5800),
+        a("The Spiderwick Chronicles", 60, 5100, ["Spiderwick Chronicles"]),
+        a("Dora and the Lost City of Gold", 60, 4600),
+        a("Hey Arnold!: The Movie", 60, 4100, ["Hey Arnold The Movie"]),
+        a("The SpongeBob Movie: Sponge on the Run", 60, 3700, ["Sponge on the Run"]),
+        a("The Wild Thornberrys Movie", 60, 3300),
+        a("The Last Airbender", 60, 3000),
+        a("Charlotte's Web", 60, 2700),
+        a("Hotel for Dogs", 60, 2400),
+        a("Rugrats Go Wild", 60, 2100),
+        a("Harriet the Spy", 85, 810, [], "1996 adaptation starring Michelle Trachtenberg—Nickelodeon Movies' very first film."),
+        a("Clockstoppers", 85, 720, [], "2002 teen sci-fi adventure directed by Jonathan Frakes."),
+        a("Snow Day", 85, 650, [], "2000 winter-closure comedy starring Chevy Chase and Josh Peck."),
+        a("Wonder Park", 85, 580, [], "2019 animated amusement-park adventure."),
+        a("The Loud House Movie", 85, 520, [], "2021 Scottish castle musical adventure featuring Lincoln Loud's 10 sisters."),
+        a("Good Burger 2", 100, 185, [], "2023 sequel reuniting Kenan Thompson and Kel Mitchell as Dexter and Ed."),
+        a("Angus, Thongs and Perfect Snogging", 100, 150, [], "Gurinder Chadha's 2008 British teen comedy co-produced by Nickelodeon Movies."),
+        a("Fun Size", 100, 125, [], "2012 Halloween teen comedy directed by Josh Schwartz and starring Victoria Justice.")
+      ]
+    },
+    {
+      id: "dn-dcom",
+      category: "disney-nick",
+      scoringMode: "mechanical",
+      text: "Name a Disney Channel Original Movie (DCOM)",
+      answers: [
+        a("High School Musical", 10, 59400),
+        a("Camp Rock", 10, 51200),
+        a("Descendants", 10, 46800),
+        a("High School Musical 2", 10, 43900),
+        a("Halloweentown", 10, 40400),
+        a("Zombies", 30, 21200, ["Z-O-M-B-I-E-S"]),
+        a("Lemonade Mouth", 30, 19400),
+        a("The Cheetah Girls", 30, 17900, ["Cheetah Girls"]),
+        a("Teen Beach Movie", 30, 16200),
+        a("Cadet Kelly", 30, 14800),
+        a("Descendants 2", 30, 13600),
+        a("Twitches", 30, 12400),
+        a("Zenon: Girl of the 21st Century", 60, 5800, ["Zenon"]),
+        a("Smart House", 60, 5200),
+        a("Phineas and Ferb the Movie: Across the 2nd Dimension", 60, 4800, ["Across the 2nd Dimension"]),
+        a("Camp Rock 2: The Final Jam", 60, 4300, ["Camp Rock 2"]),
+        a("Princess Protection Program", 60, 3900),
+        a("Wendy Wu: Homecoming Warrior", 60, 3400, ["Wendy Wu"]),
+        a("Jump In!", 60, 3100),
+        a("StarStruck", 60, 2700),
+        a("Descendants 3", 60, 2400),
+        a("Halloweentown II: Kalabar's Revenge", 60, 2100, ["Halloweentown 2"]),
+        a("Brink!", 85, 820, [], "1998 inline-skating cult classic about 'Soul Skaters' vs. Team X-Bladz."),
+        a("Johnny Tsunami", 85, 760, [], "1999 surfer-turned-snowboarder favorite set in Hawaii and Vermont."),
+        a("The Luck of the Irish", 85, 700, ["Luck of the Irish"], "2001 basketball leprechaun comedy starring Ryan Merriman."),
+        a("Radio Rebel", 85, 630, [], "2012 shy-DJ high school movie starring Debby Ryan."),
+        a("Avalon High", 85, 560, [], "2010 King Arthur reincarnation mystery starring Britt Robertson."),
+        a("Wizards of Waverly Place: The Movie", 85, 510, [], "2009 Caribbean family-vacation fantasy starring Selena Gomez."),
+        a("Motocrossed", 100, 185, [], "2001 Twelfth Night-inspired motocross DCOM starring Alana Austin."),
+        a("Phantom of the Megaplex", 100, 155, [], "2000 movie-theater mystery starring Taylor Handley and Mickey Rooney."),
+        a("Pixel Perfect", 100, 130, [], "2004 holographic pop-star DCOM featuring the band Zetta Bytes.")
+      ]
+    },
+    {
+      id: "dn-disney-live",
+      category: "disney-nick",
+      scoringMode: "hybrid",
+      text: "Name a live-action Walt Disney Pictures movie",
+      answers: [
+        a("Pirates of the Caribbean: The Curse of the Black Pearl", 10, 58600, ["Pirates of the Caribbean"]),
+        a("Mary Poppins", 10, 51400),
+        a("Hocus Pocus", 10, 47200),
+        a("The Parent Trap", 10, 43600, ["Parent Trap"]),
+        a("National Treasure", 10, 40800),
+        a("Freaky Friday", 30, 21400),
+        a("The Princess Diaries", 30, 19800, ["Princess Diaries"]),
+        a("Enchanted", 30, 18100),
+        a("Remember the Titans", 30, 16900),
+        a("Maleficent", 30, 15400),
+        a("Cruella", 30, 14100),
+        a("The Santa Clause", 30, 12800),
+        a("Holes", 60, 6100),
+        a("Sky High", 60, 5400),
+        a("Honey, I Shrunk the Kids", 60, 4900),
+        a("The Mighty Ducks", 60, 4400, ["Mighty Ducks"]),
+        a("Cool Runnings", 60, 3900),
+        a("Tron", 60, 3500),
+        a("Jungle Cruise", 60, 3200),
+        a("Alice in Wonderland", 60, 2800),
+        a("The Chronicles of Narnia: The Lion, the Witch and the Wardrobe", 60, 2500, ["The Lion, the Witch and the Wardrobe", "Narnia"]),
+        a("Flubber", 60, 2200),
+        a("Newsies", 85, 810, [], "1992 newspaper-boys musical starring Christian Bale with songs by Alan Menken."),
+        a("George of the Jungle", 85, 740, [], "1997 slapstick adventure starring Brendan Fraser."),
+        a("The Rocketeer", 85, 690, ["Rocketeer"], "Joe Johnston's 1991 Art Deco jetpack adventure."),
+        a("20,000 Leagues Under the Sea", 85, 620, ["20000 Leagues Under the Sea"], "1954 Verne submarine epic starring Kirk Douglas and James Mason."),
+        a("Bedknobs and Broomsticks", 85, 560, [], "1971 live-action/animation hybrid starring Angela Lansbury."),
+        a("Pete's Dragon", 85, 490, [], "Magical orphan-and-dragon musical originally released in 1977."),
+        a("Flight of the Navigator", 100, 190, [], "1986 time-dilation sci-fi adventure about a boy abducted to 1986."),
+        a("Return to Oz", 100, 160, [], "Walter Murch's darkly whimsical 1985 sequel featuring the Wheelers and Tik-Tok."),
+        a("The Black Hole", 100, 130, [], "Disney's 1979 deep-space sci-fi epic featuring V.I.N.CENT. and Maximilian.")
+      ]
+    },
+    {
+      id: "dn-disney-musical",
+      category: "disney-nick",
+      scoringMode: "hybrid",
+      text: "Name a Disney animated musical movie",
+      answers: [
+        a("The Lion King", 10, 62400, ["Lion King"]),
+        a("Frozen", 10, 58900),
+        a("Aladdin", 10, 55100),
+        a("Beauty and the Beast", 10, 52400),
+        a("Moana", 10, 49800),
+        a("The Little Mermaid", 30, 22400, ["Little Mermaid"]),
+        a("Mulan", 30, 20600),
+        a("Tangled", 30, 19100),
+        a("Encanto", 30, 17800),
+        a("Hercules", 30, 16200),
+        a("Tarzan", 30, 14600),
+        a("The Nightmare Before Christmas", 30, 13200, ["Nightmare Before Christmas"]),
+        a("The Princess and the Frog", 60, 5900, ["Princess and the Frog"]),
+        a("Pocahontas", 60, 5200),
+        a("Coco", 60, 4700),
+        a("Frozen II", 60, 4300, ["Frozen 2"]),
+        a("The Jungle Book", 60, 3900, ["Jungle Book"]),
+        a("Cinderella", 60, 3500),
+        a("Snow White and the Seven Dwarfs", 60, 3100, ["Snow White"]),
+        a("Pinocchio", 60, 2700),
+        a("The Hunchback of Notre Dame", 60, 2400, ["Hunchback of Notre Dame"]),
+        a("A Goofy Movie", 60, 2100),
+        a("Sleeping Beauty", 85, 820, [], "1959 Tchaikovsky-adapted fairy tale designed in medieval tapestry style."),
+        a("The Aristocats", 85, 760, ["Aristocats"], "1970 Parisian jazz-cat caper featuring 'Ev'rybody Wants to Be a Cat'."),
+        a("Oliver & Company", 85, 690, ["Oliver and Company"], "1988 NYC Dickens adaptation with Billy Joel voicing Dodger."),
+        a("Robin Hood", 85, 640, [], "1973 animal Sherwood Forest musical featuring Roger Miller's 'Whistle-Stop'."),
+        a("Brother Bear", 85, 580, [], "2003 Pacific Northwest fable featuring Phil Collins songs."),
+        a("Wish", 85, 490, [], "2023 centennial musical set in the kingdom of Rosas."),
+        a("The Sword in the Stone", 100, 185, [], "1963 Arthurian Sherman Brothers musical released as Walt Disney's final animated film."),
+        a("The Great Mouse Detective", 100, 155, [], "1986 Basil of Baker Street mystery featuring Vincent Price singing 'The World's Greatest Criminal Mind'."),
+        a("The Many Adventures of Winnie the Pooh", 100, 130, ["Winnie the Pooh"], "1977 anthology compiling Disney's classic Hundred Acre Wood musical featurettes.")
+      ]
+    },
+    {
+      id: "dn-tv-movies",
+      category: "disney-nick",
+      scoringMode: "hybrid",
+      text: "Name a movie based on a Disney or Nickelodeon TV show",
+      answers: [
+        a("The SpongeBob SquarePants Movie", 10, 57600, ["SpongeBob SquarePants Movie", "SpongeBob Movie"]),
+        a("A Goofy Movie", 10, 48900, ["Goofy Movie"]),
+        a("The Rugrats Movie", 10, 43400, ["Rugrats Movie"]),
+        a("Hannah Montana: The Movie", 10, 39200, ["Hannah Montana Movie"]),
+        a("The Lizzie McGuire Movie", 10, 36800, ["Lizzie McGuire Movie"]),
+        a("Jimmy Neutron: Boy Genius", 30, 21200, ["Jimmy Neutron"]),
+        a("Good Burger", 30, 19400),
+        a("Rugrats in Paris: The Movie", 30, 17800, ["Rugrats in Paris"]),
+        a("Chip 'n Dale: Rescue Rangers", 30, 16400, ["Chip n Dale Rescue Rangers"]),
+        a("The SpongeBob Movie: Sponge Out of Water", 30, 14900, ["Sponge Out of Water"]),
+        a("Wizards of Waverly Place: The Movie", 30, 13600),
+        a("Phineas and Ferb the Movie: Across the 2nd Dimension", 30, 12200, ["Across the 2nd Dimension"]),
+        a("Hey Arnold!: The Movie", 60, 5600, ["Hey Arnold The Movie"]),
+        a("The Wild Thornberrys Movie", 60, 4900),
+        a("Recess: School's Out", 60, 4400),
+        a("DuckTales the Movie: Treasure of the Lost Lamp", 60, 3900, ["DuckTales the Movie"]),
+        a("The Tigger Movie", 60, 3500),
+        a("The Even Stevens Movie", 60, 3100, ["Even Stevens Movie"]),
+        a("Phineas and Ferb the Movie: Candace Against the Universe", 60, 2800),
+        a("Big Time Movie", 60, 2500),
+        a("Drake & Josh Go Hollywood", 60, 2200, ["Drake and Josh Go Hollywood"]),
+        a("Kim Possible Movie: So the Drama", 60, 1950, ["Kim Possible: So the Drama", "So the Drama"]),
+        a("The Proud Family Movie", 85, 810, [], "2005 DCOM finale sending Penny Proud to Legume Island against Dr. Carver."),
+        a("An Extremely Goofy Movie", 85, 760, [], "2000 direct-to-video college sequel featuring Goofy and Max at the X-Games."),
+        a("Piglet's Big Movie", 85, 680, [], "2003 Winnie the Pooh spin-off scored with new Carly Simon songs."),
+        a("Doug's 1st Movie", 85, 620, ["Dougs First Movie"], "1999 Bluffington Lake monster comedy ending Disney's run of Doug."),
+        a("The Loud House Movie", 85, 560, [], "2021 Netflix animated feature sending the Loud family to Scotland."),
+        a("Hey Arnold!: The Jungle Movie", 85, 510, [], "2017 two-hour TV film that finally resolved the mystery of Arnold's parents."),
+        a("Teacher's Pet", 100, 185, [], "Gary Baseman's 2004 musical feature adaptation starring Nathan Lane as Spot."),
+        a("Pooh's Heffalump Movie", 100, 150, [], "2005 Hundred Acre Wood feature introducing Lumpy the Heffalump."),
+        a("Rugrats Go Wild", 100, 130, [], "2003 Nickelodeon crossover uniting the Rugrats and the Wild Thornberrys.")
+      ]
+    },
+    {
+      id: "fun-villain-wins",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie where the villain wins (or gets away with it)",
+      answers: [
+        a("Avengers: Infinity War", 10, 61200, ["Infinity War"]),
+        a("Se7en", 10, 52400, ["Seven"]),
+        a("No Country for Old Men", 10, 48900),
+        a("The Empire Strikes Back", 10, 46200, ["Star Wars: Episode V - The Empire Strikes Back", "Empire Strikes Back"]),
+        a("The Silence of the Lambs", 10, 42100, ["Silence of the Lambs"]),
+        a("Gone Girl", 30, 21400),
+        a("The Usual Suspects", 30, 19800, ["Usual Suspects"]),
+        a("Chinatown", 30, 18200),
+        a("The Dark Knight", 30, 16900),
+        a("Saw", 30, 15400),
+        a("Oldboy", 30, 14100),
+        a("Nightcrawler", 60, 6100),
+        a("Whiplash", 60, 5400),
+        a("Watchmen", 60, 4800),
+        a("Upgrade", 60, 4300),
+        a("Hereditary", 60, 3900),
+        a("Primal Fear", 60, 3500),
+        a("The Omen", 60, 3100),
+        a("Match Point", 60, 2700),
+        a("Arlington Road", 85, 810, [], "1999 paranoia thriller starring Jeff Bridges and Tim Robbins."),
+        a("The Vanishing", 85, 720, ["Spoorloos"], "1988 Dutch psychological thriller ending with one of cinema's bleakest turns."),
+        a("Eden Lake", 85, 650, [], "2008 British survival horror starring Kelly Reilly and Michael Fassbender."),
+        a("Funny Games", 85, 590, [], "Michael Haneke's chilling home-invasion meta-thriller."),
+        a("Fallen", 100, 185, [], "1998 Denzel Washington supernatural thriller ending on 'Time Is on My Side'."),
+        a("Skeleton Key", 100, 155, ["The Skeleton Key"], "2005 Louisiana hoodoo gothic thriller starring Kate Hudson."),
+        a("Brightburn", 100, 130, [], "2019 dark superhero horror asking what if young Superman turned evil.")
+      ]
+    },
+    {
+      id: "fun-sequel-better",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie sequel widely considered as good as (or better than) the original",
+      answers: [
+        a("The Dark Knight", 10, 62800),
+        a("Terminator 2: Judgment Day", 10, 57400, ["Terminator 2", "T2"]),
+        a("Spider-Man 2", 10, 52100, ["Spiderman 2"]),
+        a("Shrek 2", 10, 49600),
+        a("The Empire Strikes Back", 10, 46900, ["Empire Strikes Back"]),
+        a("Top Gun: Maverick", 30, 22400),
+        a("The Godfather Part II", 30, 20800, ["Godfather 2", "Godfather Part 2"]),
+        a("Aliens", 30, 19400),
+        a("Toy Story 2", 30, 17900),
+        a("Captain America: The Winter Soldier", 30, 16500, ["Winter Soldier"]),
+        a("Dune: Part Two", 30, 15100, ["Dune 2"]),
+        a("Paddington 2", 60, 6200),
+        a("Blade Runner 2049", 60, 5600),
+        a("Mad Max 2: The Road Warrior", 60, 4900, ["The Road Warrior", "Mad Max 2"]),
+        a("Thor: Ragnarok", 60, 4400),
+        a("Dawn of the Planet of the Apes", 60, 3900),
+        a("John Wick: Chapter 4", 60, 3500, ["John Wick 4"]),
+        a("Evil Dead II", 60, 3100, ["Evil Dead 2"]),
+        a("Across the Spider-Verse", 60, 2800, ["Spider-Man: Across the Spider-Verse"]),
+        a("Before Sunset", 85, 820, [], "Richard Linklater's 2004 Paris reunion walk-and-talk sequel."),
+        a("Gremlins 2: The New Batch", 85, 760, ["Gremlins 2"], "Joe Dante's unhinged 1990 studio-satire sequel set in a smart skyscraper."),
+        a("Logan", 85, 690, [], "2017 R-rated Western farewell to Wolverine."),
+        a("Star Trek II: The Wrath of Khan", 85, 630, ["The Wrath of Khan", "Star Trek 2"], "Nicholas Meyer's 1982 submarine-style sci-fi comeback."),
+        a("The Bride of Frankenstein", 100, 190, ["Bride of Frankenstein"], "James Whale's witty 1935 Universal Monsters masterpiece."),
+        a("For a Few Dollars More", 100, 155, [], "Sergio Leone's 1965 Dollars Trilogy middle entry with Clint Eastwood and Lee Van Cleef."),
+        a("22 Jump Street", 100, 130, [], "2014 college comedy openly mocking the formula of big-budget sequels.")
+      ]
+    },
+    {
+      id: "fun-fake-place",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie set mostly in a fictional city, country, or world",
+      answers: [
+        a("Black Panther", 10, 56800),
+        a("Avatar", 10, 53400),
+        a("The Lord of the Rings: The Fellowship of the Ring", 10, 49200, ["Lord of the Rings", "Fellowship of the Ring"]),
+        a("The Wizard of Oz", 10, 45600, ["Wizard of Oz"]),
+        a("The Batman", 10, 41200),
+        a("Zootopia", 30, 21200, ["Zootropolis"]),
+        a("Dune", 30, 19800),
+        a("Star Wars", 30, 18400, ["A New Hope"]),
+        a("The Grand Budapest Hotel", 30, 16900, ["Grand Budapest Hotel"]),
+        a("Mad Max: Fury Road", 30, 15400),
+        a("Wicked", 30, 14100),
+        a("Barbie", 60, 5900, ["Barbieland"], "Greta Gerwig's 2023 hit set largely in pastel-pink Barbieland."),
+        a("The Truman Show", 60, 5400, ["Truman Show"]),
+        a("Coco", 60, 4800),
+        a("Wonka", 60, 4300),
+        a("Metropolis", 60, 3700),
+        a("Coming to America", 60, 3200),
+        a("The Princess Bride", 60, 2800),
+        a("Dark City", 85, 810, [], "1998 noir sci-fi city rebuilt every night by the Strangers."),
+        a("Duck Soup", 85, 740, [], "Marx Brothers' 1933 farce starring Rufus T. Firefly ruling Freedonia."),
+        a("The Mouse That Roared", 85, 670, [], "1959 Peter Sellers satire about the tiny Duchy of Grand Fenwick."),
+        a("A Bug's Life", 85, 590, [], "Pixar's 1998 Ant Island adventure."),
+        a("Sin City", 100, 185, [], "Robert Rodriguez and Frank Miller's stylized 2005 Basin City noir."),
+        a("City of Ember", 100, 150, [], "2008 subterranean dying-generator dystopia starring Saoirse Ronan."),
+        a("Dinotopia", 100, 125, [], "Gurney-inspired hidden island where humans and dinosaurs coexist.")
+      ]
+    },
+    {
+      id: "fun-talking-animal",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie where an animal talks (animated or live-action)",
+      answers: [
+        a("The Lion King", 10, 61900, ["Lion King"]),
+        a("Finding Nemo", 10, 57400),
+        a("Shrek", 10, 53800),
+        a("Zootopia", 10, 49200, ["Zootropolis"]),
+        a("Ratatouille", 10, 45900),
+        a("Toy Story", 30, 21400),
+        a("Kung Fu Panda", 30, 19800),
+        a("Paddington", 30, 18200),
+        a("Ted", 30, 16900),
+        a("Babe", 30, 15400),
+        a("Garfield", 30, 13900),
+        a("Guardians of the Galaxy", 60, 6100),
+        a("Stuart Little", 60, 5400),
+        a("Alvin and the Chipmunks", 60, 4700),
+        a("Dr. Dolittle", 60, 4200, ["Doctor Dolittle"]),
+        a("Charlotte's Web", 60, 3800),
+        a("The Jungle Book", 60, 3400),
+        a("Fantastic Mr. Fox", 60, 2900),
+        a("The Fox and the Hound", 85, 810, [], "1981 Disney tearjerker about Tod and Copper."),
+        a("Secret of NIMH", 85, 740, ["The Secret of NIMH"], "Don Bluth's lush 1982 animated mouse adventure."),
+        a("The Mitchells vs. the Machines", 85, 670, [], "Features Monchi the pug eventually speaking via voice translator."),
+        a("Milo & Otis", 85, 590, ["The Adventures of Milo and Otis"], "1986 live-action cat-and-pug cross-country narration favorite."),
+        a("Cats Don't Dance", 100, 185, [], "1997 Gene Kelly-choreographed animated musical about Danny the cat in Hollywood."),
+        a("A Talking Cat!?!", 100, 150, [], "Notorious 2013 low-budget family comedy voiced by Eric Roberts."),
+        a("Babe: Pig in the City", 100, 125, [], "George Miller's darkly inventive 1998 urban follow-up.")
+      ]
+    },
+    {
+      id: "fun-wedding",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie featuring a memorable wedding (or wedding disaster)",
+      answers: [
+        a("Bridesmaids", 10, 56400),
+        a("Wedding Crashers", 10, 51200),
+        a("The Godfather", 10, 46900, ["Godfather"]),
+        a("Mamma Mia!", 10, 42800, ["Mamma Mia"]),
+        a("My Big Fat Greek Wedding", 10, 39600),
+        a("27 Dresses", 30, 21200, ["Twenty Seven Dresses"]),
+        a("The Wedding Singer", 30, 19400),
+        a("The Hangover", 30, 17900),
+        a("Crazy Rich Asians", 30, 16500),
+        a("Father of the Bride", 30, 15100),
+        a("Shrek", 30, 13600),
+        a("Palm Springs", 60, 5800),
+        a("Bride Wars", 60, 5100),
+        a("Four Weddings and a Funeral", 60, 4600),
+        a("The Princess Bride", 60, 4100),
+        a("Kill Bill: Volume 1", 60, 3600, ["Kill Bill Vol 1"]),
+        a("Runaway Bride", 60, 3100),
+        a("The Graduate", 60, 2700),
+        a("Rachel Getting Married", 85, 810, [], "Jonathan Demme's 2008 family wedding drama starring Anne Hathaway."),
+        a("Monsoon Wedding", 85, 740, [], "Mira Nair's vibrant 2001 Golden Lion-winning Delhi Punjabi wedding comedy-drama."),
+        a("Melancholia", 85, 670, [], "Lars von Trier's 2011 apocalypse wedding reception starring Kirsten Dunst."),
+        a("Muriel's Wedding", 85, 590, [], "1994 Australian ABBA-fueled comedy-drama starring Toni Collette."),
+        a("Ready or Not", 100, 185, [], "2019 wedding-night hide-and-seek horror comedy starring Samara Weaving."),
+        a("REC 3: Genesis", 100, 150, ["[REC] 3: Genesis"], "2012 Spanish zombie outbreak crashing a daytime wedding reception."),
+        a("The Philadelphia Story", 100, 125, [], "George Cukor's razor-sharp 1940 society wedding screwball classic.")
+      ]
+    },
+    {
+      id: "fun-con-artist",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie about a con artist, scam, or elaborate fake identity",
+      answers: [
+        a("Catch Me If You Can", 10, 59800),
+        a("Ocean's Eleven", 10, 53400, ["Oceans Eleven", "Oceans 11"]),
+        a("The Wolf of Wall Street", 10, 48900),
+        a("Now You See Me", 10, 44600),
+        a("Parasite", 10, 41200),
+        a("The Sting", 30, 20600),
+        a("American Hustle", 30, 18900),
+        a("Focus", 30, 17200),
+        a("The Talented Mr. Ripley", 30, 15800),
+        a("Saltburn", 30, 14100),
+        a("Mrs. Doubtfire", 30, 12800),
+        a("Dirty Rotten Scoundrels", 60, 5800),
+        a("Matchstick Men", 60, 5100),
+        a("Paper Moon", 60, 4400),
+        a("School of Rock", 60, 3900),
+        a("The Brothers Bloom", 60, 3300),
+        a("I Care a Lot", 60, 2800),
+        a("The Handmaiden", 85, 820, [], "Park Chan-wook's 2016 three-part Korean con thriller."),
+        a("House of Games", 85, 750, [], "David Mamet's 1987 directorial debut about a poker confidence ring."),
+        a("Nine Queens", 85, 680, ["Nueve Reinas"], "2000 Argentine street-con thriller about forged stamps."),
+        a("The Spanish Prisoner", 85, 610, [], "1997 Mamet corporate-espionage puzzle starring Campbell Scott and Steve Martin."),
+        a("The Grifters", 100, 185, [], "Stephen Frears's 1990 neo-noir with Anjelica Huston, John Cusack, and Annette Bening."),
+        a("Diggstown", 100, 150, [], "1992 boxing-town ten-man bet con starring James Woods and Louis Gossett Jr."),
+        a("F for Fake", 100, 125, [], "Orson Welles's 1973 playful essay film on art forger Elmyr de Hory.")
+      ]
+    },
+    {
+      id: "fun-single-day",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie whose plot happens in a single day or night",
+      answers: [
+        a("Ferris Bueller's Day Off", 10, 56800, ["Ferris Bueller"]),
+        a("The Breakfast Club", 10, 52400, ["Breakfast Club"]),
+        a("Superbad", 10, 48900),
+        a("Groundhog Day", 10, 44100),
+        a("12 Angry Men", 10, 40600, ["Twelve Angry Men"]),
+        a("Training Day", 30, 21200),
+        a("Friday", 30, 19800),
+        a("Die Hard", 30, 18400),
+        a("Dazed and Confused", 30, 16900),
+        a("Before Sunrise", 30, 15200),
+        a("Collateral", 30, 13800),
+        a("Do the Right Thing", 60, 6100),
+        a("After Hours", 60, 5400),
+        a("Dog Day Afternoon", 60, 4700),
+        a("Clerks", 60, 4100),
+        a("Good Time", 60, 3500),
+        a("1917", 60, 3100),
+        a("American Graffiti", 60, 2700),
+        a("Run Lola Run", 85, 810, [], "20-minute real-time Berlin dash repeated three ways."),
+        a("Locke", 85, 740, [], "85 real-time minutes inside one BMW driving toward London."),
+        a("La Haine", 85, 680, [], "Follows 20 hours in a Parisian housing project after a night of unrest."),
+        a("Victoria", 85, 610, [], "2015 Berlin heist thriller filmed in one uninterrupted 138-minute single take."),
+        a("Cleo from 5 to 7", 100, 185, ["Cléo from 5 to 7"], "Agnes Varda's 1962 French New Wave afternoon waiting on test results."),
+        a("Shiva Baby", 100, 150, [], "Emma Seligman's 2020 panic-attack comedy inside one Brooklyn shiva."),
+        a("Night on Earth", 100, 125, [], "Jim Jarmusch's 1991 anthology following five nocturnal taxi rides simultaneously.")
+      ]
+    },
+    {
+      id: "fun-school-college",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie about college life, boarding school, or a legendary teacher",
+      answers: [
+        a("Dead Poets Society", 10, 58400),
+        a("Good Will Hunting", 10, 53200),
+        a("Monsters University", 10, 47900),
+        a("Legally Blonde", 10, 44100),
+        a("School of Rock", 10, 40800),
+        a("Animal House", 30, 20600),
+        a("Whiplash", 30, 18900),
+        a("21 Jump Street", 30, 17400),
+        a("The Holdovers", 30, 15900),
+        a("Pitch Perfect", 30, 14600),
+        a("Stand and Deliver", 30, 13100),
+        a("Matilda", 60, 5700),
+        a("Freedom Writers", 60, 4900),
+        a("Mona Lisa Smile", 60, 4200),
+        a("October Sky", 60, 3600),
+        a("Everybody Wants Some!!", 60, 3100, ["Everybody Wants Some"]),
+        a("Goodbye, Mr. Chips", 60, 2600),
+        a("Rushmore", 85, 810, [], "Wes Anderson's 1998 eccentric prep-school comedy starring Jason Schwartzman."),
+        a("The Prime of Miss Jean Brodie", 85, 730, [], "1969 Oscar winner starring Maggie Smith at a 1930s Edinburgh girls' school."),
+        a("Dangerous Minds", 85, 660, [], "1995 high school drama starring Michelle Pfeiffer set to 'Gangsta's Paradise'."),
+        a("PCU", 85, 590, [], "1994 Port Chester University campus comedy starring Jeremy Piven and David Spade."),
+        a("Real Genius", 100, 185, [], "1985 Caltech-inspired laser prodigy comedy starring Val Kilmer."),
+        a("To Sir, with Love", 100, 155, [], "Sidney Poitier's beloved 1967 East End London classroom drama."),
+        a("Kicking and Screaming", 100, 130, [], "Noah Baumbach's 1995 post-graduation inertia comedy about lingering on campus.")
+      ]
+    },
+    {
+      id: "fun-food-cooking",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie centered on food, cooking, or a restaurant",
+      answers: [
+        a("Ratatouille", 10, 62400),
+        a("Chef", 10, 51800),
+        a("The Menu", 10, 47600),
+        a("Willy Wonka & the Chocolate Factory", 10, 43400, ["Willy Wonka", "Charlie and the Chocolate Factory"]),
+        a("Cloudy with a Chance of Meatballs", 10, 38900),
+        a("Julie & Julia", 30, 20400, ["Julie and Julia"]),
+        a("Burnt", 30, 18100),
+        a("Waitress", 30, 16500),
+        a("Chocolat", 30, 14900),
+        a("The Hundred-Foot Journey", 30, 13400, ["Hundred Foot Journey"]),
+        a("My Big Fat Greek Wedding", 30, 11800),
+        a("Sausage Party", 60, 5600),
+        a("Harold & Kumar Go to White Castle", 60, 4800, ["Harold and Kumar Go to White Castle"]),
+        a("Jiro Dreams of Sushi", 60, 4200),
+        a("The Platform", 60, 3700),
+        a("Big Night", 60, 3100),
+        a("Mystic Pizza", 60, 2600),
+        a("Babette's Feast", 85, 810, [], "1987 Danish Oscar-winning fable about a Paris chef cooking for an austere village."),
+        a("Eat Drink Man Woman", 85, 740, [], "Ang Lee's 1994 Taipei master-chef Sunday-dinner family drama."),
+        a("Boiling Point", 85, 670, [], "2021 single-take London kitchen meltdown starring Stephen Graham."),
+        a("Pig", 85, 590, [], "2021 Portland culinary-soul drama starring Nicolas Cage searching for his truffle pig."),
+        a("Tampopo", 100, 185, [], "Juzo Itami's 1985 Japanese 'ramen western' about crafting the perfect noodle bowl."),
+        a("Like Water for Chocolate", 100, 150, [], "1992 Mexican magical-realist romance where emotions infuse every dish."),
+        a("The Taste of Things", 100, 125, ["La Passion de Dodin Bouffant"], "Tran Anh Hung's 2023 Cannes Best Director French culinary romance.")
+      ]
+    },
+    {
+      id: "fun-survival",
+      category: "party",
+      scoringMode: "hybrid",
+      text: "Name a movie about surviving in the wilderness, desert, or stranded alone",
+      answers: [
+        a("Cast Away", 10, 61200),
+        a("The Martian", 10, 55800),
+        a("The Revenant", 10, 49400),
+        a("Life of Pi", 10, 45600),
+        a("127 Hours", 10, 41200),
+        a("Into the Wild", 30, 21200),
+        a("The Grey", 30, 18900),
+        a("Gravity", 30, 17400),
+        a("Society of the Snow", 30, 15800),
+        a("Alive", 30, 14100),
+        a("Swiss Army Man", 30, 12600),
+        a("All Is Lost", 60, 5700),
+        a("The Shallows", 60, 4900),
+        a("Arctic", 60, 4200),
+        a("Jungle", 60, 3600),
+        a("Touch of the Void", 60, 3100, ["Touching the Void"]),
+        a("Jeremiah Johnson", 60, 2700),
+        a("The Edge", 85, 810, [], "1997 Alaskan bear-survival showdown starring Anthony Hopkins and Alec Baldwin."),
+        a("Walkabout", 85, 740, [], "Nicolas Roeg's 1971 Australian Outback survival odyssey."),
+        a("Rescue Dawn", 85, 660, [], "Werner Herzog's 2006 jungle-escape drama starring Christian Bale."),
+        a("Rabbit-Proof Fence", 85, 590, [], "2002 Australian 1,500-mile desert trek based on a true story."),
+        a("Hell in the Pacific", 100, 185, [], "John Boorman's 1968 two-man desert-island standoff with Lee Marvin and Toshiro Mifune."),
+        a("Flight of the Phoenix", 100, 155, ["The Flight of the Phoenix"], "1965 Sahara plane-crash crew rebuilding a flyable aircraft from wreckage."),
+        a("Kon-Tiki", 100, 130, ["Kon Tiki"], "2012 Norwegian true-story balsa-raft Pacific crossing nominated for an Oscar.")
+      ]
+    },
+    {
+      id: "tv-sitcoms",
+      category: "tv",
+      scoringMode: "hybrid",
+      text: "Name a classic or modern TV sitcom",
+      answers: [
+        a("Friends", 10, 62400),
+        a("The Office", 10, 60800, ["Office"]),
+        a("Seinfeld", 10, 54200),
+        a("Modern Family", 10, 49600),
+        a("How I Met Your Mother", 10, 46800, ["HIMYM"]),
+        a("Parks and Recreation", 30, 21400, ["Parks and Rec"]),
+        a("Brooklyn Nine-Nine", 30, 20200, ["Brooklyn 99", "B99"]),
+        a("Community", 30, 18900),
+        a("It's Always Sunny in Philadelphia", 30, 17400, ["Always Sunny"]),
+        a("Schitt's Creek", 30, 16100, ["Schitts Creek"]),
+        a("Abbott Elementary", 30, 14600),
+        a("Arrested Development", 60, 6100),
+        a("30 Rock", 60, 5600, ["Thirty Rock"]),
+        a("The Good Place", 60, 5100),
+        a("Curb Your Enthusiasm", 60, 4700),
+        a("Frasier", 60, 4200),
+        a("Cheers", 60, 3800),
+        a("Scrubs", 60, 3400),
+        a("New Girl", 60, 2900),
+        a("Peep Show", 85, 810, [], "Cult 2003 British POV sitcom starring David Mitchell and Robert Webb."),
+        a("Derry Girls", 85, 740, [], "Critically acclaimed 1990s Northern Ireland teen sitcom by Lisa McGee."),
+        a("Party Down", 85, 620, [], "LA catering-crew comedy starring Adam Scott and Lizzy Caplan."),
+        a("Better Off Ted", 100, 185, [], "Satirical 2009 workplace comedy set inside amoral megacorp Veridian Dynamics."),
+        a("Garth Marenghi's Darkplace", 100, 145, ["Darkplace"], "2004 British horror-hospital parody posing as a lost 1980s cult series.")
+      ]
+    },
+    {
+      id: "tv-animated",
+      category: "tv",
+      scoringMode: "hybrid",
+      text: "Name an animated TV series or cartoon (kids or adult)",
+      answers: [
+        a("The Simpsons", 10, 63200, ["Simpsons"]),
+        a("SpongeBob SquarePants", 10, 61400, ["SpongeBob"]),
+        a("Avatar: The Last Airbender", 10, 54800, ["Avatar Last Airbender", "ATLA"]),
+        a("Rick and Morty", 10, 51200),
+        a("South Park", 10, 48600),
+        a("Family Guy", 30, 21900),
+        a("Gravity Falls", 30, 20100),
+        a("Adventure Time", 30, 18800),
+        a("Futurama", 30, 17200),
+        a("Bob's Burgers", 30, 15900),
+        a("Bluey", 30, 14800),
+        a("Batman: The Animated Series", 60, 5900, ["Batman Animated Series"]),
+        a("BoJack Horseman", 60, 5400),
+        a("Phineas and Ferb", 60, 4800),
+        a("Regular Show", 60, 4300),
+        a("Arcane", 60, 3900),
+        a("Scooby-Doo, Where Are You!", 60, 3500, ["Scooby Doo", "Scooby-Doo"]),
+        a("Steven Universe", 60, 2900),
+        a("Over the Garden Wall", 85, 820, [], "Cartoon Network's 2014 autumnal 10-part miniseries with Elijah Wood."),
+        a("Samurai Jack", 85, 760, [], "Genndy Tartakovsky's stylized 2001 time-displaced warrior saga."),
+        a("The Venture Bros.", 85, 670, ["Venture Bros"], "Adult Swim's razor-sharp 2003 Jonny Quest and spy parody."),
+        a("Primal", 85, 590, [], "Dialogue-free prehistoric survival series created by Genndy Tartakovsky."),
+        a("Home Movies", 100, 180, [], "Brendon Small and Loren Bouchard's improvisational 1999 cult cartoon."),
+        a("Infinity Train", 100, 145, [], "Anthology sci-fi mystery aboard a desert train of glowing puzzle cars.")
+      ]
+    },
+    {
+      id: "tv-drama",
+      category: "tv",
+      scoringMode: "hybrid",
+      text: "Name a prestige TV drama series",
+      answers: [
+        a("Breaking Bad", 10, 64100),
+        a("Game of Thrones", 10, 61800, ["GOT"]),
+        a("Stranger Things", 10, 57200),
+        a("The Sopranos", 10, 51400, ["Sopranos"]),
+        a("Better Call Saul", 10, 46800),
+        a("Succession", 30, 21400),
+        a("The Last of Us", 30, 19800, ["Last of Us"]),
+        a("The Wire", 30, 18400, ["Wire"]),
+        a("Mad Men", 30, 16900),
+        a("Lost", 30, 15200),
+        a("The Bear", 30, 13800),
+        a("Severance", 60, 6200),
+        a("Chernobyl", 60, 5600),
+        a("True Detective", 60, 5100),
+        a("The Crown", 60, 4500),
+        a("Fargo", 60, 4100),
+        a("Peaky Blinders", 60, 3600),
+        a("Twin Peaks", 60, 3100),
+        a("Mr. Robot", 85, 830, ["Mr Robot"], "Sam Esmail's hacker thriller starring Rami Malek as Elliot Alderson."),
+        a("The Leftovers", 85, 760, [], "Damon Lindelof's haunting HBO drama after 2% of humanity vanishes."),
+        a("Deadwood", 85, 690, [], "David Milch's Shakespearean South Dakota gold-camp drama."),
+        a("Halt and Catch Fire", 100, 190, [], "AMC's four-season 1980s–90s PC and early-web character drama."),
+        a("Rectify", 100, 155, [], "Slow-burn Georgia drama about a man released after 19 years on death row."),
+        a("Patriot", 100, 130, [], "Dryly comic espionage drama starring Michael Dorman as folk-singing spy John Tavner.")
+      ]
+    },
+    {
+      id: "tv-anime",
+      category: "tv",
+      scoringMode: "hybrid",
+      text: "Name a famous anime series",
+      answers: [
+        a("Naruto", 10, 61200, ["Naruto Shippuden"]),
+        a("Attack on Titan", 10, 58400, ["Shingeki no Kyojin", "AOT"]),
+        a("One Piece", 10, 56900),
+        a("Dragon Ball Z", 10, 54100, ["DBZ", "Dragon Ball"]),
+        a("Death Note", 10, 49800),
+        a("Demon Slayer", 30, 21800, ["Kimetsu no Yaiba"]),
+        a("Pokemon", 30, 20400, ["Pokémon"]),
+        a("Jujutsu Kaisen", 30, 19100, ["JJK"]),
+        a("My Hero Academia", 30, 17600, ["Boku no Hero Academia", "MHA"]),
+        a("Fullmetal Alchemist: Brotherhood", 30, 16200, ["Fullmetal Alchemist", "FMAB"]),
+        a("Hunter x Hunter", 30, 14800),
+        a("Cowboy Bebop", 60, 6100),
+        a("Sailor Moon", 60, 5400),
+        a("Bleach", 60, 4900),
+        a("Chainsaw Man", 60, 4400),
+        a("Neon Genesis Evangelion", 60, 3900, ["Evangelion"]),
+        a("Spy x Family", 60, 3400),
+        a("Mob Psycho 100", 60, 2900),
+        a("Steins;Gate", 85, 820, ["Steins Gate"], "2011 microwave-time-travel thriller adapted from 5pb.'s visual novel."),
+        a("Vinland Saga", 85, 760, [], "Makoto Yukimura's Viking revenge-and-pacifism historical epic."),
+        a("Monster", 85, 680, [], "Naoki Urasawa's 74-episode Berlin psychological thriller starring Dr. Tenma."),
+        a("Samurai Champloo", 85, 610, [], "Shinichiro Watanabe's 2004 hip-hop Edo period road series."),
+        a("Mushishi", 100, 185, [], "Serene supernatural anthology following wandering researcher Ginko."),
+        a("Odd Taxi", 100, 150, [], "2021 tight-knit Tokyo crime mystery told with anthropomorphic animal characters.")
+      ]
+    },
+    {
+      id: "tv-reality",
+      category: "tv",
+      scoringMode: "hybrid",
+      text: "Name a reality TV or competition show",
+      answers: [
+        a("Survivor", 10, 59400),
+        a("American Idol", 10, 54200),
+        a("The Bachelor", 10, 49800, ["The Bachelorette"]),
+        a("RuPaul's Drag Race", 10, 46200, ["Drag Race"]),
+        a("Keeping Up with the Kardashians", 10, 42900, ["KUWTK"]),
+        a("MasterChef", 30, 21200),
+        a("The Great British Bake Off", 30, 19600, ["Great British Baking Show", "GBBO"]),
+        a("Shark Tank", 30, 18100),
+        a("Big Brother", 30, 16500),
+        a("The Voice", 30, 15200),
+        a("Love Island", 30, 13900),
+        a("The Amazing Race", 60, 5800),
+        a("Hell's Kitchen", 60, 5100),
+        a("Top Chef", 60, 4600),
+        a("Love Is Blind", 60, 4100),
+        a("Project Runway", 60, 3500),
+        a("The Traitors", 60, 3100, ["Traitors"]),
+        a("Queer Eye", 60, 2700),
+        a("Taskmaster", 85, 820, [], "Greg Davies and Alex Horne's gloriously absurd British comedy task show."),
+        a("Alone", 85, 740, [], "Self-filmed wilderness endurance competition with zero camera crew."),
+        a("Physical: 100", 85, 670, ["Physical 100"], "South Korean Netflix tournament testing 100 elite athletes."),
+        a("Forged in Fire", 85, 590, [], "History Channel bladesmithing competition culminating in historical weapons."),
+        a("The Mole", 100, 185, [], "Saboteur-hunting adventure race revived globally by Netflix."),
+        a("The Joe Schmo Show", 100, 145, [], "2003 hoax reality parody where every contestant except one was an actor.")
+      ]
+    },
+    {
+      id: "tv-scifi-fantasy",
+      category: "tv",
+      scoringMode: "hybrid",
+      text: "Name a sci-fi or fantasy TV series",
+      answers: [
+        a("Stranger Things", 10, 61200),
+        a("Game of Thrones", 10, 58900),
+        a("The Mandalorian", 10, 52400, ["Mandalorian"]),
+        a("Doctor Who", 10, 47800),
+        a("Black Mirror", 10, 44200),
+        a("The Witcher", 30, 21200, ["Witcher"]),
+        a("The Boys", 30, 19800, ["Boys"]),
+        a("Severance", 30, 18100),
+        a("Star Trek: The Next Generation", 30, 16400, ["Star Trek TNG", "Star Trek"]),
+        a("The X-Files", 30, 14900, ["X Files", "X-Files"]),
+        a("Westworld", 30, 13400),
+        a("Buffy the Vampire Slayer", 60, 5900, ["Buffy"]),
+        a("Dark", 60, 5200),
+        a("Andor", 60, 4700),
+        a("The Expanse", 60, 4100),
+        a("Battlestar Galactica", 60, 3600),
+        a("Firefly", 60, 3100),
+        a("Silo", 60, 2700),
+        a("Fringe", 85, 810, [], "J.J. Abrams's parallel-universe FBI science division starring Anna Torv and John Noble."),
+        a("Orphan Black", 85, 730, [], "Tatiana Maslany plays over a dozen distinct clones."),
+        a("Babylon 5", 85, 660, [], "1993 five-year pre-plotted space-station diplomacy saga."),
+        a("Farscape", 100, 185, [], "Jim Henson Creature Shop's wild 1999 living-ship sci-fi cult favorite."),
+        a("Counterpart", 100, 150, [], "J.K. Simmons stars as two cold-war versions of himself in parallel Berlins."),
+        a("Dirk Gently's Holistic Detective Agency", 100, 125, [], "Max Landis and Samuel Barnett's hyper-connected Douglas Adams adaptation.")
+      ]
+    },
+    {
+      id: "mus-bands",
+      category: "music",
+      scoringMode: "hybrid",
+      text: "Name a legendary rock, pop, or indie band",
+      answers: [
+        a("The Beatles", 10, 64200, ["Beatles"]),
+        a("Queen", 10, 60800),
+        a("Nirvana", 10, 56400),
+        a("Pink Floyd", 10, 51900),
+        a("Coldplay", 10, 48200),
+        a("Fleetwood Mac", 30, 21800),
+        a("Led Zeppelin", 30, 20200),
+        a("The Rolling Stones", 30, 18900, ["Rolling Stones"]),
+        a("Metallica", 30, 17400),
+        a("Radiohead", 30, 16100),
+        a("Green Day", 30, 14600),
+        a("Linkin Park", 60, 6200),
+        a("Arctic Monkeys", 60, 5700),
+        a("AC/DC", 60, 5100, ["ACDC"]),
+        a("Red Hot Chili Peppers", 60, 4600, ["RHCP"]),
+        a("Daft Punk", 60, 4100),
+        a("Tame Impala", 60, 3600),
+        a("The Strokes", 60, 3200),
+        a("Paramore", 60, 2800),
+        a("Talking Heads", 85, 830, [], "David Byrne's New Wave art-rock pioneers behind 'Stop Making Sense'."),
+        a("The Smiths", 85, 760, [], "Manchester 1980s indie giants led by Morrissey and Johnny Marr."),
+        a("Pixies", 85, 690, [], "Boston quiet-loud alt-rock trailblazers behind 'Doolittle'."),
+        a("King Gizzard & the Lizard Wizard", 100, 190, ["King Gizzard"], "Prolific Australian psychedelic rockers with 25+ studio albums."),
+        a("Cocteau Twins", 100, 155, [], "Scottish dream-pop innovators famous for Elizabeth Fraser's ethereal vocals."),
+        a("Ween", 100, 130, [], "Genre-hopping cult duo Dean and Gene Ween behind 'The Mollusk'.")
+      ]
+    },
+    {
+      id: "mus-solo-artists",
+      category: "music",
+      scoringMode: "hybrid",
+      text: "Name a famous solo pop, R&B, or country singer",
+      answers: [
+        a("Taylor Swift", 10, 64800),
+        a("Michael Jackson", 10, 61900),
+        a("Beyoncé", 10, 57800, ["Beyonce"]),
+        a("The Weeknd", 10, 53400, ["Weeknd"]),
+        a("Adele", 10, 49200),
+        a("Billie Eilish", 30, 21900),
+        a("Bruno Mars", 30, 20400),
+        a("Rihanna", 30, 18900),
+        a("Lady Gaga", 30, 17400),
+        a("Ariana Grande", 30, 16100),
+        a("Elvis Presley", 30, 14800, ["Elvis"]),
+        a("Madonna", 60, 6100),
+        a("Frank Ocean", 60, 5600),
+        a("SZA", 60, 5100),
+        a("Prince", 60, 4600),
+        a("David Bowie", 60, 4100),
+        a("Lana Del Rey", 60, 3600),
+        a("Dolly Parton", 60, 3100),
+        a("Stevie Wonder", 60, 2700),
+        a("Johnny Cash", 85, 830, [], "The Man in Black, famous for 'At Folsom Prison' and 'Ring of Fire'."),
+        a("Charli XCX", 85, 760, [], "Hyperpop and club-pop auteur behind 'Brat' and 'Pop 2'."),
+        a("Kate Bush", 85, 690, [], "Art-pop visionary behind 'Hounds of Love' and 'Wuthering Heights'."),
+        a("Björk", 100, 190, ["Bjork"], "Icelandic avant-pop icon known for 'Homogenic' and 'Vespertine'."),
+        a("Sade", 100, 155, [], "Smooth-soul collective fronted by Sade Adu, creators of 'Diamond Life'."),
+        a("Fiona Apple", 100, 130, [], "Critically revered pianist-songwriter behind 'Tidal' and 'Fetch the Bolt Cutters'.")
+      ]
+    },
+    {
+      id: "mus-hiphop",
+      category: "music",
+      scoringMode: "hybrid",
+      text: "Name a famous rapper or hip-hop group",
+      answers: [
+        a("Eminem", 10, 63400),
+        a("Kendrick Lamar", 10, 60200),
+        a("Drake", 10, 57800),
+        a("Kanye West", 10, 53100, ["Ye"]),
+        a("Snoop Dogg", 10, 48900),
+        a("Tupac Shakur", 30, 21400, ["2Pac", "Tupac"]),
+        a("Jay-Z", 30, 19800, ["Jay Z"]),
+        a("Travis Scott", 30, 18400),
+        a("Nicki Minaj", 30, 16900),
+        a("Tyler, the Creator", 30, 15400, ["Tyler the Creator"]),
+        a("OutKast", 30, 13900),
+        a("Wu-Tang Clan", 60, 6100, ["Wu Tang Clan"]),
+        a("The Notorious B.I.G.", 60, 5400, ["Biggie Smalls", "Biggie"]),
+        a("J. Cole", 60, 4900, ["J Cole"]),
+        a("Lil Wayne", 60, 4400),
+        a("Nas", 60, 3900),
+        a("50 Cent", 60, 3400),
+        a("Beastie Boys", 60, 2900),
+        a("MF DOOM", 85, 830, ["MF Doom"], "Metal-masked underground lyricist behind 'Madvillainy' and 'MM..FOOD'."),
+        a("A Tribe Called Quest", 85, 760, ["Tribe Called Quest"], "1990s jazz-rap pioneers of 'The Low End Theory'."),
+        a("Lauryn Hill", 85, 690, [], "Fugees voice and creator of Grammy-sweeping solo classic 'The Miseducation'."),
+        a("Run the Jewels", 85, 610, ["RTJ"], "El-P and Killer Mike's hard-hitting rap duo."),
+        a("J Dilla", 100, 190, [], "Detroit beatmaking legend revered for 2006's instrumental opus 'Donuts'."),
+        a("JPEGMAFIA", 100, 150, [], "Experimental producer-rapper behind 'Veteran' and 'SCARING THE HOES'."),
+        a("Del the Funky Homosapien", 100, 125, [], "Oakland sci-fi lyricist from Hieroglyphics and 'Deltron 3030'.")
+      ]
+    },
+    {
+      id: "mus-one-word-song",
+      category: "music",
+      scoringMode: "hybrid",
+      text: "Name a hit song with a one-word title",
+      answers: [
+        a("Thriller", 10, 59400),
+        a("Hello", 10, 55800),
+        a("Happy", 10, 52100),
+        a("Imagine", 10, 48600),
+        a("Yesterday", 10, 44900),
+        a("Umbrella", 30, 21200),
+        a("Toxic", 30, 19800),
+        a("Dreams", 30, 18400),
+        a("Creep", 30, 16900),
+        a("Wonderwall", 30, 15200),
+        a("Hallelujah", 30, 13800),
+        a("Respect", 60, 5900),
+        a("Royals", 60, 5400),
+        a("Zombie", 60, 4800),
+        a("Shallow", 60, 4300),
+        a("Chandelier", 60, 3800),
+        a("Espresso", 60, 3400),
+        a("Levitating", 60, 2900),
+        a("Jolene", 85, 820, [], "Dolly Parton's 1973 pleading country classic covered across generations."),
+        a("Superstition", 85, 760, [], "Stevie Wonder's 1972 clavinet funk landmark."),
+        a("Paranoid", 85, 690, [], "Black Sabbath's blistering 1970 two-minute heavy metal anthem."),
+        a("Vienna", 85, 620, [], "Billy Joel's 1977 'The Stranger' ballad about slowing down."),
+        a("Teardrop", 100, 190, [], "Massive Attack's 1998 trip-hop centerpiece sung by Elizabeth Fraser."),
+        a("Linger", 100, 155, [], "The Cranberries' 1993 breakout ballad driven by Dolores O'Riordan."),
+        a("Sledgehammer", 100, 130, [], "Peter Gabriel's 1986 stop-motion-video chart topper.")
+      ]
+    },
+    {
+      id: "mus-classic-albums",
+      category: "music",
+      scoringMode: "hybrid",
+      text: "Name a classic or iconic music album",
+      answers: [
+        a("Thriller", 10, 62900),
+        a("Abbey Road", 10, 58400),
+        a("The Dark Side of the Moon", 10, 54800, ["Dark Side of the Moon"]),
+        a("Rumours", 10, 49600),
+        a("Nevermind", 10, 46200),
+        a("Back in Black", 30, 21200),
+        a("Purple Rain", 30, 19600),
+        a("1989", 30, 18100),
+        a("Good Kid, M.A.A.D City", 30, 16800, ["Good Kid MAAD City", "GKMC"]),
+        a("OK Computer", 30, 15400),
+        a("To Pimp a Butterfly", 30, 14100, ["TPAB"]),
+        a("Blonde", 60, 6100),
+        a("Discovery", 60, 5400),
+        a("Lemonade", 60, 4900),
+        a("Random Access Memories", 60, 4400),
+        a("Appetite for Destruction", 60, 3800),
+        a("IGOR", 60, 3400),
+        a("Pet Sounds", 60, 2900),
+        a("The Miseducation of Lauryn Hill", 85, 820, ["Miseducation of Lauryn Hill"], "1998 landmark winning five Grammys including Album of the Year."),
+        a("Songs in the Key of Life", 85, 760, [], "Stevie Wonder's sprawling 1976 double-LP masterpiece."),
+        a("Kind of Blue", 85, 690, [], "Miles Davis's 1959 modal-jazz cornerstone with John Coltrane and Bill Evans."),
+        a("In the Aeroplane Over the Sea", 100, 190, [], "Neutral Milk Hotel's 1998 surreal brass-soaked indie folk touchstone."),
+        a("Loveless", 100, 155, [], "My Bloody Valentine's 1991 shoegaze guitar-wall milestone."),
+        a("Madvillainy", 100, 130, [], "2004 underground rap masterwork uniting MF DOOM and Madlib.")
+      ]
+    },
+    {
+      id: "mus-screen-songs",
+      category: "music",
+      scoringMode: "hybrid",
+      text: "Name a famous song from a movie or TV show",
+      answers: [
+        a("Let It Go", 10, 62400),
+        a("My Heart Will Go On", 10, 57800),
+        a("Eye of the Tiger", 10, 53200),
+        a("Lose Yourself", 10, 49600),
+        a("Shallow", 10, 45800),
+        a("Sunflower", 30, 21400),
+        a("Skyfall", 30, 19600),
+        a("Stayin' Alive", 30, 18100, ["Staying Alive"]),
+        a("Footloose", 30, 16500),
+        a("All Star", 30, 15100),
+        a("We Don't Talk About Bruno", 30, 13800),
+        a("Ghostbusters", 60, 5900),
+        a("Danger Zone", 60, 5200),
+        a("Don't You (Forget About Me)", 60, 4700, ["Dont You Forget About Me"]),
+        a("A Whole New World", 60, 4200),
+        a("Kiss from a Rose", 60, 3600),
+        a("Running Up That Hill", 60, 3100),
+        a("Pure Imagination", 85, 810, [], "Gene Wilder's tender 1971 'Willy Wonka' Chocolate Room anthem."),
+        a("Mrs. Robinson", 85, 740, [], "Simon & Garfunkel's 1967 classic written for Mike Nichols's 'The Graduate'."),
+        a("The Rainbow Connection", 85, 680, ["Rainbow Connection"], "Kermit the Frog's banjo opening number in 'The Muppet Movie'."),
+        a("Falling", 100, 185, [], "Julee Cruise and Angelo Badalamenti's dreamy 'Twin Peaks' vocal theme."),
+        a("Nightcall", 100, 150, ["Kavinsky Nightcall"], "Kavinsky's 2010 synthwave opener cruising nighttime Los Angeles in 'Drive'.")
+      ]
+    },
+    {
+      id: "gam-nintendo",
+      category: "games",
+      scoringMode: "hybrid",
+      text: "Name a Nintendo video game or franchise",
+      answers: [
+        a("Super Mario Bros.", 10, 63400, ["Mario", "Super Mario"]),
+        a("Mario Kart 8", 10, 59800, ["Mario Kart"]),
+        a("The Legend of Zelda: Breath of the Wild", 10, 55400, ["Breath of the Wild", "Zelda"]),
+        a("Animal Crossing: New Horizons", 10, 51200, ["Animal Crossing"]),
+        a("Super Smash Bros. Ultimate", 10, 48600, ["Super Smash Bros", "Smash Bros"]),
+        a("Pokemon Red", 30, 21400, ["Pokemon", "Pokémon"]),
+        a("Wii Sports", 30, 19800),
+        a("Super Mario Odyssey", 30, 18200),
+        a("Super Mario 64", 30, 16900),
+        a("Splatoon", 30, 15100),
+        a("Donkey Kong Country", 30, 13800, ["Donkey Kong"]),
+        a("Metroid Prime", 60, 5900, ["Metroid"]),
+        a("Kirby and the Forgotten Land", 60, 5200, ["Kirby"]),
+        a("Luigi's Mansion", 60, 4600),
+        a("Pikmin", 60, 4100),
+        a("Fire Emblem: Three Houses", 60, 3500, ["Fire Emblem"]),
+        a("Star Fox 64", 60, 3000, ["Star Fox"]),
+        a("Paper Mario", 60, 2700),
+        a("EarthBound", 85, 820, ["Mother 2"], "1994 quirky Americana RPG starring Ness that inspired 'Undertale'."),
+        a("Xenoblade Chronicles", 85, 760, [], "Monolith Soft's sprawling sci-fi RPG set atop giant frozen titans."),
+        a("F-Zero", 85, 680, [], "1990 futuristic anti-gravity racer introducing Captain Falcon."),
+        a("Golden Sun", 100, 185, [], "Camelot's beloved 2001 Game Boy Advance Djinn-collecting RPG."),
+        a("Chibi-Robo!", 100, 150, ["Chibi Robo"], "2005 GameCube cult adventure about a four-inch household helper robot."),
+        a("Rhythm Heaven", 100, 130, ["Rhythm Paradise"], "Wacky microgame rhythm series produced by Japanese pop star Tsunku.")
+      ]
+    },
+    {
+      id: "gam-franchises",
+      category: "games",
+      scoringMode: "hybrid",
+      text: "Name an iconic video game franchise",
+      answers: [
+        a("Minecraft", 10, 64100),
+        a("Grand Theft Auto", 10, 61900, ["GTA"]),
+        a("Call of Duty", 10, 58600, ["COD"]),
+        a("Mario", 10, 56200, ["Super Mario"]),
+        a("Pokemon", 10, 53400, ["Pokémon"]),
+        a("Fortnite", 30, 21900),
+        a("The Legend of Zelda", 30, 20600, ["Zelda"]),
+        a("Halo", 30, 18900),
+        a("Final Fantasy", 30, 17400),
+        a("Sonic the Hedgehog", 30, 15900, ["Sonic"]),
+        a("Resident Evil", 30, 14200),
+        a("Assassin's Creed", 60, 6100, ["Assassins Creed"]),
+        a("God of War", 60, 5500),
+        a("The Elder Scrolls", 60, 4900, ["Elder Scrolls", "Skyrim"]),
+        a("Fallout", 60, 4400),
+        a("Street Fighter", 60, 3900),
+        a("Metal Gear Solid", 60, 3400, ["Metal Gear"]),
+        a("Dark Souls", 60, 2900),
+        a("Half-Life", 85, 820, [], "Valve's silent-protagonist sci-fi shooter starring Gordon Freeman."),
+        a("Mass Effect", 85, 760, [], "BioWare's Normandy space-opera RPG trilogy."),
+        a("BioShock", 85, 690, [], "2007 underwater Art Deco dystopia in Rapture."),
+        a("Silent Hill", 85, 620, [], "Konami's fog-drenched psychological survival-horror series."),
+        a("Persona", 100, 190, [], "Atlus's stylish social-sim and demon-fusion RPG spinoff."),
+        a("Chrono Trigger", 100, 155, [], "1995 Dream Team time-travel SNES RPG with Akira Toriyama art."),
+        a("Deus Ex", 100, 130, [], "2000 cyberpunk immersive sim rewarding stealth, hacking, or dialogue.")
+      ]
+    },
+    {
+      id: "gam-characters",
+      category: "games",
+      scoringMode: "hybrid",
+      text: "Name a famous video game character",
+      answers: [
+        a("Mario", 10, 64600),
+        a("Pikachu", 10, 61800),
+        a("Sonic the Hedgehog", 10, 57900, ["Sonic"]),
+        a("Link", 10, 53400),
+        a("Pac-Man", 10, 49200, ["PacMan"]),
+        a("Steve", 30, 21400),
+        a("Kratos", 30, 19800),
+        a("Master Chief", 30, 18400),
+        a("Luigi", 30, 16900),
+        a("Lara Croft", 30, 15400),
+        a("Donkey Kong", 30, 13900),
+        a("Kirby", 60, 6100),
+        a("Bowser", 60, 5400),
+        a("Princess Peach", 60, 4900, ["Peach"]),
+        a("Cloud Strife", 60, 4400, ["Cloud"]),
+        a("Geralt of Rivia", 60, 3900, ["Geralt"]),
+        a("Arthur Morgan", 60, 3400),
+        a("Solid Snake", 60, 2900, ["Snake"]),
+        a("Samus Aran", 85, 820, ["Samus"], "Nintendo's bounty hunter hero whose gender reveal shocked 1986 NES players."),
+        a("GLaDOS", 85, 760, [], "Portal's darkly sarcastic AI testing administrator voiced by Ellen McLain."),
+        a("Sans", 85, 690, [], "'Undertale' pun-loving skeleton hiding one of gaming's toughest boss fights."),
+        a("Ellie", 85, 610, [], "Survivor protagonist of Naughty Dog's 'The Last of Us'."),
+        a("Kiryu Kazuma", 100, 185, ["Kazuma Kiryu"], "The Dragon of Dojima across SEGA's 'Yakuza / Like a Dragon' series."),
+        a("Vivi Ornitier", 100, 150, ["Vivi"], "Timid black mage at the philosophical heart of 'Final Fantasy IX'.")
+      ]
+    },
+    {
+      id: "gam-indie",
+      category: "games",
+      scoringMode: "hybrid",
+      text: "Name a beloved indie video game",
+      answers: [
+        a("Minecraft", 10, 62800),
+        a("Among Us", 10, 57400),
+        a("Stardew Valley", 10, 53200),
+        a("Undertale", 10, 49600),
+        a("Hollow Knight", 10, 45800),
+        a("Cuphead", 30, 21200),
+        a("Hades", 30, 19800),
+        a("Terraria", 30, 18200),
+        a("Celeste", 30, 16500),
+        a("Balatro", 30, 14900),
+        a("Five Nights at Freddy's", 30, 13400, ["FNAF"]),
+        a("Shovel Knight", 60, 5800),
+        a("Slay the Spire", 60, 5100),
+        a("Subnautica", 60, 4500),
+        a("Dead Cells", 60, 3900),
+        a("Hotline Miami", 60, 3400),
+        a("Disco Elysium", 60, 2900),
+        a("Outer Wilds", 85, 830, [], "Mobius Digital's 22-minute solar-system archaeological time-loop mystery."),
+        a("Return of the Obra Dinn", 85, 760, ["Obra Dinn"], "Lucas Pope's 1-bit maritime insurance-detective puzzle aboard a ghost ship."),
+        a("Tunic", 85, 670, [], "Isometric fox adventure hidden inside an unreadable manual."),
+        a("Baba Is You", 85, 590, [], "Mind-bending block-pushing puzzle where every rule can be rewritten."),
+        a("Kentucky Route Zero", 100, 185, [], "Seven-year magical-realist anthology driving a secret underground highway."),
+        a("Cave Story", 100, 150, ["Doukutsu Monogatari"], "Studio Pixel's 2004 solo-developed freeware platformer that sparked the indie boom.")
+      ]
+    },
+    {
+      id: "gam-multiplayer",
+      category: "games",
+      scoringMode: "hybrid",
+      text: "Name a popular multiplayer or party video game",
+      answers: [
+        a("Fortnite", 10, 64200),
+        a("Minecraft", 10, 61400),
+        a("Among Us", 10, 56900),
+        a("Roblox", 10, 53400),
+        a("Mario Kart 8", 10, 49800, ["Mario Kart"]),
+        a("Super Smash Bros.", 30, 21400, ["Smash Bros", "Super Smash Bros Ultimate"]),
+        a("League of Legends", 30, 19800, ["LOL"]),
+        a("Valorant", 30, 18100),
+        a("Rocket League", 30, 16500),
+        a("Counter-Strike", 30, 14900, ["CSGO", "CS2"]),
+        a("Overwatch", 30, 13400, ["Overwatch 2"]),
+        a("Mario Party", 60, 5900),
+        a("Apex Legends", 60, 5200),
+        a("Call of Duty: Warzone", 60, 4700, ["Warzone"]),
+        a("Fall Guys", 60, 4100),
+        a("Overcooked", 60, 3600, ["Overcooked 2"]),
+        a("Helldivers 2", 60, 3100),
+        a("It Takes Two", 60, 2700),
+        a("Jackbox Party Pack", 85, 820, ["Jackbox", "Quiplash"], "Phone-browser couch party staples including Quiplash and Fibbage."),
+        a("Lethal Company", 85, 750, [], "Four-player proximity-chat scrap-scavenging phenomenon by Zeekerss."),
+        a("Left 4 Dead 2", 85, 680, ["Left 4 Dead"], "Valve's co-op AI-Director zombie-survival shooter."),
+        a("TowerFall", 100, 185, ["TowerFall Ascension"], "Matt Thorson's lightning-fast four-player couch archery brawler."),
+        a("Keep Talking and Nobody Explodes", 100, 150, [], "Asymmetric bomb-defusal party game played with a printed paper manual.")
+      ]
+    },
+    {
+      id: "gam-rpg-openworld",
+      category: "games",
+      scoringMode: "hybrid",
+      text: "Name an open-world or RPG video game",
+      answers: [
+        a("The Elder Scrolls V: Skyrim", 10, 62800, ["Skyrim"]),
+        a("Grand Theft Auto V", 10, 60400, ["GTA V", "GTA 5"]),
+        a("Red Dead Redemption 2", 10, 56200, ["RDR2"]),
+        a("Elden Ring", 10, 51900),
+        a("The Witcher 3: Wild Hunt", 10, 47800, ["Witcher 3", "The Witcher 3"]),
+        a("The Legend of Zelda: Breath of the Wild", 30, 21400, ["Breath of the Wild", "Tears of the Kingdom"]),
+        a("Cyberpunk 2077", 30, 19800),
+        a("Baldur's Gate 3", 30, 18400, ["BG3"]),
+        a("Fallout: New Vegas", 30, 16500, ["Fallout New Vegas", "Fallout 4"]),
+        a("Final Fantasy VII", 30, 14900, ["FF7", "Final Fantasy 7"]),
+        a("Persona 5", 30, 13400, ["Persona 5 Royal"]),
+        a("Ghost of Tsushima", 60, 5900),
+        a("Horizon Zero Dawn", 60, 5200),
+        a("Mass Effect 2", 60, 4600),
+        a("Assassin's Creed II", 60, 4100, ["Assassins Creed 2"]),
+        a("Bloodborne", 60, 3600),
+        a("Starfield", 60, 3100),
+        a("Dragon Age: Origins", 85, 810, [], "BioWare's 2009 dark-fantasy RPG with six playable origin prologues."),
+        a("Nier: Automata", 85, 740, ["NieR Automata"], "Yoko Taro and PlatinumGames's android existential action-RPG."),
+        a("Morrowind", 85, 670, ["The Elder Scrolls III: Morrowind"], "2002 Bethesda open world famous for Vvardenfell's alien silt striders."),
+        a("Planescape: Torment", 100, 185, [], "1999 philosophical Infinity Engine RPG opening inside the Mortuary."),
+        a("Kenshi", 100, 145, [], "Unforgiving squad-based desert sandbox RPG built over 12 years by Lo-Fi Games.")
+      ]
+    },
+    {
+      id: "pop-fast-food",
+      category: "pop-culture",
+      scoringMode: "hybrid",
+      text: "Name a fast-food chain or coffee shop",
+      answers: [
+        a("McDonald's", 10, 64900, ["McDonalds"]),
+        a("Starbucks", 10, 61800),
+        a("Chick-fil-A", 10, 56400, ["Chick fil A", "Chickfila"]),
+        a("Taco Bell", 10, 52900),
+        a("Wendy's", 10, 48600, ["Wendys"]),
+        a("Burger King", 30, 21800),
+        a("Subway", 30, 20200),
+        a("KFC", 30, 18900, ["Kentucky Fried Chicken"]),
+        a("Chipotle", 30, 17400),
+        a("In-N-Out Burger", 30, 15900, ["In N Out"]),
+        a("Dunkin'", 30, 14400, ["Dunkin Donuts", "Dunkin"]),
+        a("Popeyes", 60, 6100),
+        a("Five Guys", 60, 5400),
+        a("Raising Cane's", 60, 4900, ["Raising Canes"]),
+        a("Domino's", 60, 4300, ["Dominos"]),
+        a("Panda Express", 60, 3800),
+        a("Shake Shack", 60, 3300),
+        a("Arby's", 60, 2900, ["Arbys"]),
+        a("Whataburger", 85, 810, [], "Texas orange-and-white burger landmark operating since 1950."),
+        a("Culver's", 85, 740, ["Culvers"], "Midwest ButterBurger and frozen-custard drive-in chain."),
+        a("Tim Hortons", 85, 670, [], "Canadian coffee-and-Timbits institution founded in 1964."),
+        a("Jollibee", 85, 590, [], "Filipino fast-food giant beloved for Chickenjoy and sweet spaghetti."),
+        a("Waffle House", 100, 185, [], "24/7 Southern diner icon used informally to gauge storm severity."),
+        a("Cook Out", 100, 145, [], "Southeastern drive-thru famous for 40+ milkshake flavors and trays.")
+      ]
+    },
+    {
+      id: "pop-snacks-candy",
+      category: "pop-culture",
+      scoringMode: "hybrid",
+      text: "Name a snack, chip, or candy brand",
+      answers: [
+        a("Doritos", 10, 63400),
+        a("Oreo", 10, 60200, ["Oreos"]),
+        a("Lay's", 10, 55800, ["Lays"]),
+        a("Reese's", 10, 51400, ["Reeses", "Reese's Peanut Butter Cups"]),
+        a("M&M's", 10, 48200, ["M&Ms", "MMs"]),
+        a("Snickers", 30, 21400),
+        a("Cheetos", 30, 19800),
+        a("Pringles", 30, 18400),
+        a("Kit Kat", 30, 16900, ["KitKat"]),
+        a("Skittles", 30, 15200),
+        a("Goldfish", 30, 13800),
+        a("Takis", 60, 5900),
+        a("Twix", 60, 5300),
+        a("Sour Patch Kids", 60, 4700),
+        a("Cheez-It", 60, 4200, ["Cheez Its", "Cheez-Its"]),
+        a("Starburst", 60, 3600),
+        a("Haribo", 60, 3100),
+        a("Ritz", 60, 2700),
+        a("Pocky", 85, 810, [], "Glico's Japanese chocolate-dipped biscuit sticks launched in 1966."),
+        a("Hi-Chew", 85, 740, ["Hi Chew"], "Morinaga's famously chewy Japanese fruit taffy."),
+        a("Nerds", 85, 670, ["Nerds Gummy Clusters"], "Two-chamber crunchy tangy candy pebbles introduced in 1983."),
+        a("Zapp's", 100, 185, ["Zapps", "Voodoo Chips"], "Louisiana kettle-cooked potato chips famous for Voodoo flavor."),
+        a("Tim Tam", 100, 150, ["Tim Tams"], "Australian chocolate-malted biscuit celebrated for the 'Tim Tam Slam'.")
+      ]
+    },
+    {
+      id: "pop-board-games",
+      category: "pop-culture",
+      scoringMode: "hybrid",
+      text: "Name a classic or modern board game or card game",
+      answers: [
+        a("Monopoly", 10, 64400),
+        a("Uno", 10, 61200),
+        a("Chess", 10, 56800),
+        a("Scrabble", 10, 51400),
+        a("Clue", 10, 46800, ["Cluedo"]),
+        a("Catan", 30, 21400, ["Settlers of Catan"]),
+        a("Risk", 30, 19600),
+        a("Connect 4", 30, 18100, ["Connect Four"]),
+        a("Checkers", 30, 16500),
+        a("Sorry!", 30, 14900, ["Sorry"]),
+        a("Battleship", 30, 13400),
+        a("Cards Against Humanity", 60, 5900),
+        a("Ticket to Ride", 60, 5200),
+        a("Codenames", 60, 4600),
+        a("Jenga", 60, 4100),
+        a("Yahtzee", 60, 3600),
+        a("Dungeons & Dragons", 60, 3100, ["D&D", "DnD"]),
+        a("Candy Land", 60, 2700),
+        a("Wingspan", 85, 820, [], "Elizabeth Hargrave's acclaimed bird-habitat engine builder."),
+        a("Pandemic", 85, 760, [], "Cooperative globe-trotting board game fighting four simultaneous outbreaks."),
+        a("Exploding Kittens", 85, 690, [], "2015 Russian-roulette card game by Elan Lee and The Oatmeal."),
+        a("Azul", 85, 610, [], "2018 Spiel des Jahres winner drafting colorful Portuguese mosaic tiles."),
+        a("Root", 100, 185, [], "Asymmetric woodland warfare game featuring cats, birds, and the Vagabond."),
+        a("Twilight Imperium", 100, 145, [], "Epic 6–8 hour galactic-senate board game marathon.")
+      ]
+    },
+    {
+      id: "pop-in-pairs",
+      category: "pop-culture",
+      scoringMode: "hybrid",
+      text: "Name something that comes in pairs",
+      answers: [
+        a("Socks", 10, 64600),
+        a("Shoes", 10, 61900),
+        a("Eyes", 10, 56200),
+        a("Hands", 10, 51800),
+        a("Gloves", 10, 47400),
+        a("Ears", 30, 21200),
+        a("Chopsticks", 30, 19600),
+        a("Twins", 30, 18100),
+        a("Glasses", 30, 16500),
+        a("Earrings", 30, 14900),
+        a("Scissors", 30, 13400),
+        a("Lungs", 60, 5800),
+        a("Skis", 60, 5100),
+        a("Headphones", 60, 4600),
+        a("Dice", 60, 4100),
+        a("Wings", 60, 3500),
+        a("AirPods", 60, 2900),
+        a("Cufflinks", 85, 810, [], "Two-piece dress-shirt fasteners traditionally matched cleanly."),
+        a("Bookends", 85, 740, [], "Weighted shelf supports flanking a row of hardcovers."),
+        a("Roller Skates", 85, 670, [], "Quad boots worn two at a time at the rink."),
+        a("Antlers", 85, 590, [], "Branched symmetrical headgear grown seasonally by deer and elk."),
+        a("Castanets", 100, 185, [], "Paired Spanish hardwood shells clicked in flamenco rhythm."),
+        a("Nostrils", 100, 150, [], "Twin breathing passages hiding right above your upper lip."),
+        a("Pince-nez", 100, 125, ["Pince Nez"], "Classic armless spectacles pinching the bridge of the nose.")
+      ]
+    },
+    {
+      id: "pop-superheroes",
+      category: "pop-culture",
+      scoringMode: "hybrid",
+      text: "Name a famous superhero or comic-book character",
+      answers: [
+        a("Spider-Man", 10, 65100, ["Spiderman"]),
+        a("Batman", 10, 62800),
+        a("Superman", 10, 58400),
+        a("Iron Man", 10, 54900, ["Ironman"]),
+        a("Captain America", 10, 51200),
+        a("Wonder Woman", 30, 21400),
+        a("Wolverine", 30, 19800),
+        a("Thor", 30, 18400),
+        a("The Hulk", 30, 16900, ["Hulk"]),
+        a("Deadpool", 30, 15600),
+        a("Black Panther", 30, 14100),
+        a("The Flash", 60, 6100, ["Flash"]),
+        a("Doctor Strange", 60, 5400, ["Dr Strange"]),
+        a("Aquaman", 60, 4800),
+        a("Ant-Man", 60, 4300, ["Antman"]),
+        a("Daredevil", 60, 3800),
+        a("Scarlet Witch", 60, 3400, ["Wanda Maximoff"]),
+        a("Green Lantern", 60, 2900),
+        a("Invincible", 85, 820, ["Mark Grayson"], "Robert Kirkman's animated/comic teenage Viltrumite hero."),
+        a("Nightwing", 85, 760, ["Dick Grayson"], "Former first Robin patrolling Bludhaven in blue and black."),
+        a("Hellboy", 85, 690, [], "Mike Mignola's Right Hand of Doom paranormal investigator."),
+        a("Spawn", 85, 610, ["Al Simmons"], "Todd McFarlane's 1992 Image Comics caped hellspawn antihero."),
+        a("Squirrel Girl", 100, 185, ["Doreen Green"], "Unbeatable Marvel hero who famously defeated Thanos and Doctor Doom."),
+        a("Booster Gold", 100, 145, [], "25th-century glory-seeking DC time traveler with robot Skeets.")
+      ]
+    },
+    {
+      id: "pop-drinks-cereal",
+      category: "pop-culture",
+      scoringMode: "hybrid",
+      text: "Name a famous soda, beverage, or breakfast cereal",
+      answers: [
+        a("Coca-Cola", 10, 64800, ["Coke"]),
+        a("Pepsi", 10, 61200),
+        a("Sprite", 10, 56900),
+        a("Dr Pepper", 10, 52400, ["Dr. Pepper"]),
+        a("Cheerios", 10, 48200),
+        a("Mountain Dew", 30, 21400, ["Mtn Dew"]),
+        a("Gatorade", 30, 19800),
+        a("Red Bull", 30, 18400),
+        a("Frosted Flakes", 30, 16900),
+        a("Froot Loops", 30, 15200),
+        a("Lucky Charms", 30, 13800),
+        a("Fanta", 60, 5900),
+        a("Cinnamon Toast Crunch", 60, 5400, ["CTC"]),
+        a("Monster Energy", 60, 4800, ["Monster"]),
+        a("Root Beer", 60, 4200, ["A&W Root Beer", "Barq's"]),
+        a("Cap'n Crunch", 60, 3600, ["Captain Crunch"]),
+        a("LaCroix", 60, 3100, ["La Croix"]),
+        a("Reese's Puffs", 60, 2700, ["Reeses Puffs"]),
+        a("Arizona Iced Tea", 85, 820, ["AriZona"], "Iconic 99-cent tallboy iced tea brand with cherry-blossom cans."),
+        a("Baja Blast", 85, 760, ["Mountain Dew Baja Blast"], "Tropical-lime Taco Bell exclusive soda born in 2004."),
+        a("Cocoa Puffs", 85, 680, [], "General Mills chocolate puffs famous for Sonny the Cuckoo Bird."),
+        a("Irn-Bru", 100, 190, ["Irn Bru"], "Scotland's bright-orange national fizzy drink outselling colas."),
+        a("Moxie", 100, 150, [], "Maine's fiercely bittersweet 1884 soft drink made with gentian root."),
+        a("Grape-Nuts", 100, 125, ["Grape Nuts"], "1897 ultra-crunchy wheat-and-barley cereal containing neither grapes nor nuts.")
+      ]
     }
   ];
 
@@ -2181,34 +3870,90 @@
     {
       id: "pack-animation",
       name: "Animation & Star Casts",
-      desc: "Pixar, Disney, DreamWorks, plus Hanks, DiCaprio, Streep & Keanu.",
+      desc: "DreamWorks, plus Hanks, DiCaprio, Streep, Keanu, Scarlett & John Williams.",
       promptIds: [
-        "ani-pixar", "ani-disney", "ani-dreamworks", "ani-tom-hanks",
-        "ani-dicaprio", "ani-meryl-streep", "ani-keanu"
+        "ani-dreamworks", "ani-tom-hanks", "ani-dicaprio", "ani-meryl-streep",
+        "ani-keanu", "ani-scarlett", "ani-john-williams"
+      ]
+    },
+    {
+      id: "pack-creative",
+      name: "Cult & Creative",
+      desc: "Mockumentaries, bottle movies, stop-motion, AI, time loops & world cinema.",
+      promptIds: [
+        "cre-mockumentary", "cre-music-band", "cre-one-location", "cre-international",
+        "cre-ai-robots", "cre-stop-motion", "cre-time-loop"
+      ]
+    },
+    {
+      id: "pack-disney-nick",
+      name: "Disney & Nickelodeon",
+      desc: "Disney Animation, Pixar, Nickelodeon Movies, DCOMs, musicals & TV movies.",
+      promptIds: [
+        "ani-disney", "dn-nickelodeon", "dn-dcom", "dn-disney-live",
+        "ani-pixar", "dn-disney-musical", "dn-tv-movies"
+      ]
+    },
+    {
+      id: "pack-party-picks",
+      name: "Crowd Favorites",
+      desc: "Villains winning, talking animals, single-day plots, scams, food & survival.",
+      promptIds: [
+        "fun-villain-wins", "fun-sequel-better", "fun-talking-animal", "fun-wedding",
+        "fun-con-artist", "fun-single-day", "fun-survival"
+      ]
+    },
+    {
+      id: "pack-tv-games",
+      name: "TV & Gaming",
+      desc: "Sitcoms, animated shows, prestige dramas, anime, Nintendo & indie games.",
+      promptIds: [
+        "tv-sitcoms", "tv-animated", "tv-drama", "tv-anime",
+        "gam-nintendo", "gam-characters", "gam-indie"
+      ]
+    },
+    {
+      id: "pack-music-pop",
+      name: "Music & Pop Culture",
+      desc: "Bands, solo stars, hip-hop, classic albums, fast food, snacks & board games.",
+      promptIds: [
+        "mus-bands", "mus-solo-artists", "mus-hiphop", "mus-classic-albums",
+        "pop-fast-food", "pop-snacks-candy", "pop-board-games"
       ]
     }
   ];
 
   function normalizeAnswer(raw) {
     if (!raw) return "";
+    if (window.Krillion.Curation && typeof window.Krillion.Curation.normalizeTitle === "function") {
+      return window.Krillion.Curation.normalizeTitle(raw);
+    }
     return String(raw)
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
+      .replace(/½/g, " 1 2 ")
       .toLowerCase()
-      .replace(/&/g, " and ")
+      .replace(/[&+]/g, " and ")
       .replace(/['’`]/g, "")
       .replace(/[^a-z0-9\s]/g, " ")
       .replace(/\s+/g, " ")
       .trim()
-      .replace(/\bpt\b/g, "part")
-      .replace(/\bvol\b/g, "volume")
-      .replace(/\bpart\s+ii\b/g, "2")
-      .replace(/\bii\b/g, "2")
-      .replace(/\biii\b/g, "3")
-      .replace(/\biv\b/g, "4")
-      .replace(/\s+/g, " ")
-      .trim()
-      .replace(/^(the|a|an)\s+/, "");
+      .replace(/^(?:the|a|an)\s+/, "");
+  }
+
+  const NUMBER_WORDS = {
+    zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5",
+    six: "6", seven: "7", eight: "8", nine: "9", ten: "10",
+    eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15",
+    sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20",
+    thirty: "30", forty: "40", fifty: "50", hundred: "100"
+  };
+
+  function normalizeNumberWords(normStr) {
+    if (!normStr) return "";
+    return normStr.split(" ").map(function (w) {
+      return NUMBER_WORDS[w] || w;
+    }).join(" ");
   }
 
   function damerauLevenshtein(aStr, bStr) {
@@ -2216,30 +3961,32 @@
     const n = bStr.length;
     if (m === 0) return n;
     if (n === 0) return m;
-    const d = Array.from({ length: m + 1 }, function () {
-      return new Array(n + 1).fill(0);
-    });
-    for (let i = 0; i <= m; i++) d[i][0] = i;
-    for (let j = 0; j <= n; j++) d[0][j] = j;
+    const stride = n + 1;
+    const d = new Int32Array((m + 1) * stride);
+    for (let i = 0; i <= m; i++) d[i * stride] = i;
+    for (let j = 0; j <= n; j++) d[j] = j;
     for (let i = 1; i <= m; i++) {
+      const aCh = aStr[i - 1];
       for (let j = 1; j <= n; j++) {
-        const cost = aStr[i - 1] === bStr[j - 1] ? 0 : 1;
+        const bCh = bStr[j - 1];
+        const cost = aCh === bCh ? 0 : 1;
         let val = Math.min(
-          d[i - 1][j] + 1,
-          d[i][j - 1] + 1,
-          d[i - 1][j - 1] + cost
+          d[(i - 1) * stride + j] + 1,
+          d[i * stride + (j - 1)] + 1,
+          d[(i - 1) * stride + (j - 1)] + cost
         );
-        if (i > 1 && j > 1 && aStr[i - 1] === bStr[j - 2] && aStr[i - 2] === bStr[j - 1]) {
-          val = Math.min(val, d[i - 2][j - 2] + 1);
+        if (i > 1 && j > 1 && aCh === bStr[j - 2] && aStr[i - 2] === bCh) {
+          const trans = d[(i - 2) * stride + (j - 2)] + 1;
+          if (trans < val) val = trans;
         }
-        d[i][j] = val;
+        d[i * stride + j] = val;
       }
     }
-    return d[m][n];
+    return d[m * stride + n];
   }
 
   function getMaxEditDistance(len) {
-    if (len < 4) return 0;
+    if (len < 3) return 0;
     if (len <= 6) return 1;
     if (len <= 11) return 2;
     if (len <= 17) return 3;
@@ -2262,100 +4009,222 @@
     return totalDist <= Math.max(2, candWords.length) ? totalDist : Infinity;
   }
 
+  function buildPromptIndex(prompt) {
+    const exactMap = new Map();
+    const spacelessMap = new Map();
+    const stemMap = new Map();
+    const candList = [];
+    const subCounts = new Map();
+    const subAnswer = new Map();
+    const prefixCounts = new Map();
+    const prefixAnswers = new Map();
+    const movieTrimCounts = new Map();
+    const movieTrimAnswer = new Map();
+
+    function setExact(key, ans) {
+      if (!key) return;
+      if (!exactMap.has(key)) exactMap.set(key, ans);
+      const numKey = normalizeNumberWords(key);
+      if (numKey && !exactMap.has(numKey)) exactMap.set(numKey, ans);
+    }
+
+    for (let i = 0; i < prompt.answers.length; i++) {
+      const ans = prompt.answers[i];
+      const candidates = [ans.canonical].concat(ans.aliases || []);
+      const seenPerAns = new Set();
+
+      for (let k = 0; k < candidates.length; k++) {
+        const cNorm = normalizeAnswer(candidates[k]);
+        if (!cNorm) continue;
+        setExact(cNorm, ans);
+
+        const noSpace = cNorm.replace(/\s+/g, "");
+        if (noSpace.length >= 5 && !spacelessMap.has(noSpace)) {
+          spacelessMap.set(noSpace, ans);
+        }
+        const noSpaceNum = normalizeNumberWords(cNorm).replace(/\s+/g, "");
+        if (noSpaceNum.length >= 5 && !spacelessMap.has(noSpaceNum)) {
+          spacelessMap.set(noSpaceNum, ans);
+        }
+
+        if (!seenPerAns.has(cNorm)) {
+          seenPerAns.add(cNorm);
+          candList.push({ ans: ans, norm: cNorm, words: cNorm.split(" ") });
+        }
+      }
+
+      // Inspect canonical title for automatic subtitle / franchise stem / "... movie" shorthands
+      const sepMatch = ans.canonical.match(/^(.+?)\s*(?::|\s[-–—]\s)\s*(.+)$/);
+      if (sepMatch) {
+        const leftNorm = normalizeAnswer(sepMatch[1]);
+        const rightNorm = normalizeAnswer(sepMatch[2]);
+        if (leftNorm && leftNorm.length >= 4) {
+          prefixCounts.set(leftNorm, (prefixCounts.get(leftNorm) || 0) + 1);
+          if (!prefixAnswers.has(leftNorm)) prefixAnswers.set(leftNorm, []);
+          prefixAnswers.get(leftNorm).push(ans);
+        }
+        if (rightNorm && rightNorm.length >= 5) {
+          subCounts.set(rightNorm, (subCounts.get(rightNorm) || 0) + 1);
+          subAnswer.set(rightNorm, ans);
+        }
+      }
+
+      const canonNorm = normalizeAnswer(ans.canonical);
+      if (canonNorm.endsWith(" movie")) {
+        const trimmed = canonNorm.slice(0, -6).trim();
+        if (trimmed.length >= 4) {
+          movieTrimCounts.set(trimmed, (movieTrimCounts.get(trimmed) || 0) + 1);
+          movieTrimAnswer.set(trimmed, ans);
+        }
+      }
+    }
+
+    // Register unambiguous subtitles, main prefixes, and "... movie" trims; keep multi-match stems for suggestions
+    subCounts.forEach(function (cnt, key) {
+      if (cnt === 1 && !exactMap.has(key)) setExact(key, subAnswer.get(key));
+    });
+    movieTrimCounts.forEach(function (cnt, key) {
+      if (cnt === 1 && !exactMap.has(key)) setExact(key, movieTrimAnswer.get(key));
+    });
+    prefixCounts.forEach(function (cnt, key) {
+      const list = prefixAnswers.get(key);
+      if (cnt === 1 && !exactMap.has(key)) {
+        setExact(key, list[0]);
+      } else if (cnt >= 2) {
+        const sorted = list.slice().sort(function (x, y) { return (y.picks || 0) - (x.picks || 0); });
+        stemMap.set(key, sorted);
+        const numKey = normalizeNumberWords(key);
+        if (numKey && !stemMap.has(numKey)) stemMap.set(numKey, sorted);
+      }
+    });
+
+    prompt._index = {
+      exactMap: exactMap,
+      spacelessMap: spacelessMap,
+      stemMap: stemMap,
+      candList: candList
+    };
+    return prompt._index;
+  }
+
+  function getPromptIndex(prompt) {
+    return prompt._index || buildPromptIndex(prompt);
+  }
+
   function matchAnswer(prompt, rawInput, allowCorrections) {
     const norm = normalizeAnswer(rawInput);
     if (!norm) return null;
 
-    // 1. Exact canonical or alias match
-    for (let i = 0; i < prompt.answers.length; i++) {
-      const ans = prompt.answers[i];
-      if (normalizeAnswer(ans.canonical) === norm) {
-        return { answer: ans, corrected: false };
-      }
-      if (ans.aliases) {
-        for (let k = 0; k < ans.aliases.length; k++) {
-          if (normalizeAnswer(ans.aliases[k]) === norm) {
-            return { answer: ans, corrected: false };
-          }
-        }
+    const idx = getPromptIndex(prompt);
+    const normNum = normalizeNumberWords(norm);
+
+    // 1. Exact + unambiguous variation match (O(1) lookup)
+    const exactHit = idx.exactMap.get(norm) || idx.exactMap.get(normNum);
+    if (exactHit) {
+      return { answer: exactHit, corrected: false };
+    }
+
+    // 2. Exact spaceless match (e.g. "findingnemo", "spiderman", "walle")
+    const normNoSpace = norm.replace(/\s+/g, "");
+    const normNumNoSpace = normNum.replace(/\s+/g, "");
+    if (normNoSpace.length >= 5) {
+      const spaceHit = idx.spacelessMap.get(normNoSpace) || idx.spacelessMap.get(normNumNoSpace);
+      if (spaceHit) {
+        return { answer: spaceHit, corrected: false };
       }
     }
 
     if (!allowCorrections) return null;
 
-    const normNoSpace = norm.replace(/\s+/g, "");
+    // 3. Fuzzy typo match (only used if a caller passes allowCorrections=true)
+    const suggestions = getSuggestions(prompt, rawInput, 1);
+    return suggestions.length > 0 ? { answer: suggestions[0], corrected: true } : null;
+  }
+
+  function getSuggestions(prompt, rawInput, limit) {
+    const maxOut = typeof limit === "number" && limit > 0 ? limit : 3;
+    const norm = normalizeAnswer(rawInput);
+    if (!norm || norm.length < 2) return [];
+
+    const idx = getPromptIndex(prompt);
+    const normNum = normalizeNumberWords(norm);
     const normWords = norm.split(" ");
+    const scored = [];
+    const seenCanon = new Set();
 
-    // 2. Spaceless exact match (e.g. "findingnemo" -> "Finding Nemo")
-    if (normNoSpace.length >= 5) {
-      for (let i = 0; i < prompt.answers.length; i++) {
-        const ans = prompt.answers[i];
-        const candidates = [ans.canonical].concat(ans.aliases || []);
-        for (let k = 0; k < candidates.length; k++) {
-          if (normalizeAnswer(candidates[k]).replace(/\s+/g, "") === normNoSpace) {
-            return { answer: ans, corrected: true };
-          }
-        }
+    function addScore(ans, score) {
+      if (!ans || !ans.canonical) return;
+      scored.push({ ans: ans, score: score });
+    }
+
+    // 1. Ambiguous franchise stem matches (e.g. "Harry Potter", "Star Wars")
+    const stemHits = idx.stemMap.get(norm) || idx.stemMap.get(normNum);
+    if (stemHits && stemHits.length > 0) {
+      for (let i = 0; i < stemHits.length; i++) {
+        addScore(stemHits[i], 0.99 - i * 0.005);
       }
     }
 
-    // 3. Length-scaled Damerau-Levenshtein + multi-word token fuzzy match
-    let best = null;
-    let bestDist = Infinity;
+    // 2. Prefix / whole-word substring & Damerau-Levenshtein fuzzy scan
+    const candList = idx.candList;
+    for (let i = 0; i < candList.length; i++) {
+      const entry = candList[i];
+      const candNorm = entry.norm;
+      if (!candNorm || candNorm.length < 3) continue;
 
-    for (let i = 0; i < prompt.answers.length; i++) {
-      const ans = prompt.answers[i];
-      const candidates = [ans.canonical].concat(ans.aliases || []);
-      for (let k = 0; k < candidates.length; k++) {
-        const candNorm = normalizeAnswer(candidates[k]);
-        if (!candNorm || candNorm.length < 4) continue;
+      if (norm.length >= 4) {
+        if (candNorm.indexOf(norm + " ") === 0) {
+          addScore(entry.ans, 0.93);
+          continue;
+        }
+        if ((" " + candNorm + " ").indexOf(" " + norm + " ") !== -1) {
+          addScore(entry.ans, 0.87);
+          continue;
+        }
+      }
 
-        const maxLen = Math.max(norm.length, candNorm.length);
-        const maxDist = Math.min(getMaxEditDistance(candNorm.length), Math.floor(maxLen * 0.3));
-        if (maxDist > 0 && Math.abs(candNorm.length - norm.length) <= maxDist) {
-          const dist = damerauLevenshtein(norm, candNorm);
-          if (dist <= maxDist && dist < bestDist) {
-            bestDist = dist;
-            best = ans;
+      if (norm.length === 2 && candNorm.length > 3) continue;
+      const maxLen = Math.max(norm.length, candNorm.length);
+      const maxDist = candNorm.length === 3
+        ? 1
+        : Math.max(1, Math.min(getMaxEditDistance(candNorm.length), Math.floor(maxLen * 0.35)));
+
+      if (Math.abs(candNorm.length - norm.length) <= maxDist) {
+        const dist = damerauLevenshtein(norm, candNorm);
+        if (dist <= maxDist) {
+          const sim = 1 - dist / maxLen;
+          if (sim >= 0.58) {
+            addScore(entry.ans, sim);
+            continue;
           }
         }
+      }
 
-        const candWords = candNorm.split(" ");
-        const tDist = tokenFuzzyMatch(normWords, candWords);
-        if (tDist < bestDist) {
-          bestDist = tDist;
-          best = ans;
-        }
+      const tDist = tokenFuzzyMatch(normWords, entry.words);
+      if (tDist < Infinity) {
+        const tSim = 1 - tDist / Math.max(4, candNorm.length);
+        addScore(entry.ans, Math.max(0.66, tSim));
       }
     }
 
-    return best ? { answer: best, corrected: true } : null;
+    scored.sort(function (x, y) {
+      if (Math.abs(y.score - x.score) > 0.01) return y.score - x.score;
+      return (y.ans.picks || 0) - (x.ans.picks || 0);
+    });
+
+    const out = [];
+    for (let i = 0; i < scored.length && out.length < maxOut; i++) {
+      const aObj = scored[i].ans;
+      if (seenCanon.has(aObj.canonical)) continue;
+      seenCanon.add(aObj.canonical);
+      out.push(aObj);
+    }
+    return out;
   }
 
   function getSuggestion(prompt, rawInput) {
-    const norm = normalizeAnswer(rawInput);
-    if (!norm || norm.length < 4) return null;
-
-    let best = null;
-    let bestSim = 0;
-
-    for (let i = 0; i < prompt.answers.length; i++) {
-      const ans = prompt.answers[i];
-      const candidates = [ans.canonical].concat(ans.aliases || []);
-      for (let k = 0; k < candidates.length; k++) {
-        const candNorm = normalizeAnswer(candidates[k]);
-        if (!candNorm || candNorm.length < 4) continue;
-        const maxLen = Math.max(norm.length, candNorm.length);
-        const dist = damerauLevenshtein(norm, candNorm);
-        const sim = 1 - dist / maxLen;
-        if (sim >= 0.62 && sim > bestSim) {
-          bestSim = sim;
-          best = ans;
-        }
-      }
-    }
-
-    return best;
+    const res = getSuggestions(prompt, rawInput, 1);
+    return res.length > 0 ? res[0] : null;
   }
 
   function hashString(str) {
@@ -2396,6 +4265,56 @@
     return Math.max(1, diff + 1);
   }
 
+  function getPromptFamily(prompt) {
+    if (!prompt || !prompt.id) return "genre";
+    const id = prompt.id;
+    if (id.indexOf("dir-") === 0) return "director";
+    if (
+      id === "ani-tom-hanks" || id === "ani-dicaprio" || id === "ani-meryl-streep" ||
+      id === "ani-keanu" || id === "ani-scarlett" || id === "ani-john-williams" ||
+      id.indexOf("star-") === 0
+    ) {
+      return "person";
+    }
+    if (id.indexOf("dec-") === 0) return "decade";
+    if (
+      id === "ani-pixar" || id === "ani-disney" || id === "ani-dreamworks" ||
+      id === "trv-a24" || id === "cre-neon"
+    ) {
+      return "studio";
+    }
+    if (id.indexOf("fra-") === 0 || id === "gen-bond") return "franchise";
+    if (
+      id === "osc-color-title" || id === "osc-number-title" || id === "osc-one-word" ||
+      id === "trv-animal-title" || id === "trv-city-title" || id === "cre-person-name"
+    ) {
+      return "title-hook";
+    }
+    if (id.indexOf("tv-") === 0) return "tv";
+    if (id.indexOf("mus-") === 0) return "music";
+    if (id.indexOf("gam-") === 0) return "games";
+    if (id.indexOf("pop-") === 0) return "pop-culture";
+    if (id.indexOf("dn-") === 0) return "disney-nick";
+    if (id.indexOf("fun-") === 0) return "party";
+    if (id.indexOf("cre-") === 0) return "creative";
+    if (id.indexOf("osc-") === 0) return "oscars";
+    return "genre";
+  }
+
+  function getPromptDomain(prompt) {
+    if (!prompt || !prompt.id) return "movie";
+    const id = prompt.id;
+    if (
+      id.indexOf("tv-") === 0 ||
+      id.indexOf("mus-") === 0 ||
+      id.indexOf("gam-") === 0 ||
+      id.indexOf("pop-") === 0
+    ) {
+      return "non-movie";
+    }
+    return "movie";
+  }
+
   function getDailyDive(dateStr) {
     const targetDate = dateStr || getTodayDateStr();
     const rng = mulberry32(hashString("krillion-movie-dive-" + targetDate));
@@ -2406,10 +4325,72 @@
       pool[i] = pool[j];
       pool[j] = tmp;
     }
+
+    const cappedFamilies = {
+      director: 1, person: 1, decade: 1, franchise: 1, studio: 1, "title-hook": 1, "disney-nick": 1,
+      tv: 2, music: 2, games: 2, "pop-culture": 2
+    };
+    const chosen = [];
+    const usedIds = new Set();
+    const familyCounts = Object.create(null);
+    let nonMovieCount = 0;
+    let movieCount = 0;
+    const targetNonMovie = rng() < 0.5 ? 3 : 4;
+    const targetMovie = 7 - targetNonMovie;
+
+    function canTake(cand, enforceCaps, enforceNoAdjacent, desiredDomain) {
+      if (usedIds.has(cand.id)) return false;
+      const dom = getPromptDomain(cand);
+      if (desiredDomain && dom !== desiredDomain) return false;
+      const fam = getPromptFamily(cand);
+      const prevFam = chosen.length > 0 ? getPromptFamily(chosen[chosen.length - 1]) : null;
+      if (enforceNoAdjacent && prevFam && fam === prevFam) return false;
+      if (enforceCaps && cappedFamilies[fam] && (familyCounts[fam] || 0) >= cappedFamilies[fam]) return false;
+      return true;
+    }
+
+    function takeCand(cand) {
+      const fam = getPromptFamily(cand);
+      usedIds.add(cand.id);
+      familyCounts[fam] = (familyCounts[fam] || 0) + 1;
+      if (getPromptDomain(cand) === "non-movie") nonMovieCount += 1;
+      else movieCount += 1;
+      chosen.push(cand);
+    }
+
+    const preferNonMovieFirst = rng() < 0.5;
+    for (let step = 0; step < 7 && chosen.length < 7; step++) {
+      const wantNonMovie = (step % 2 === 0 ? preferNonMovieFirst : !preferNonMovieFirst);
+      let wantDomain = wantNonMovie ? "non-movie" : "movie";
+      if (wantDomain === "non-movie" && nonMovieCount >= targetNonMovie) wantDomain = "movie";
+      if (wantDomain === "movie" && movieCount >= targetMovie) wantDomain = "non-movie";
+
+      let picked = null;
+      for (let i = 0; i < pool.length; i++) {
+        if (canTake(pool[i], true, true, wantDomain)) { picked = pool[i]; break; }
+      }
+      if (!picked) {
+        for (let i = 0; i < pool.length; i++) {
+          if (canTake(pool[i], true, true, null)) { picked = pool[i]; break; }
+        }
+      }
+      if (!picked) {
+        for (let i = 0; i < pool.length; i++) {
+          if (canTake(pool[i], true, false, null)) { picked = pool[i]; break; }
+        }
+      }
+      if (!picked) {
+        for (let i = 0; i < pool.length; i++) {
+          if (canTake(pool[i], false, false, null)) { picked = pool[i]; break; }
+        }
+      }
+      if (picked) takeCand(picked);
+    }
+
     return {
       dateStr: targetDate,
       diveNumber: getDiveNumber(targetDate),
-      prompts: pool.slice(0, 7)
+      prompts: chosen
     };
   }
 
@@ -2531,12 +4512,17 @@
           const hasSitelinks = tuple.length >= 5 && typeof tuple[4] === "number" && isFinite(tuple[4]);
 
           // Cap auto-scored Wikidata tail entries at +85; reserve +100 for curated fun-factor gems
-          const entry = a(tuple[0], Math.min(85, rawPts), rawPicks, [], rawFact);
+          const rawAliases = (tuple.length >= 6 && Array.isArray(tuple[5])) ? tuple[5] : [];
+          const entry = a(tuple[0], Math.min(85, rawPts), rawPicks, rawAliases, rawFact);
           entry.source = "wikidata";
           entry.gem = false;
           if (hasSitelinks) {
             entry.sitelinks = tuple[4];
           }
+          rawAliases.forEach(function (al) {
+            const alNorm = normalizeAnswer(al);
+            if (alNorm) seen.add(alNorm);
+          });
           prompt.answers.push(entry);
         });
       }
@@ -2549,6 +4535,7 @@
           ans.gem = ans.points >= 100 && ans.source === "curated";
         });
       }
+      buildPromptIndex(prompt);
     });
   })();
 
@@ -2562,12 +4549,15 @@
     getBearingInfo: getBearingInfo,
     normalizeAnswer: normalizeAnswer,
     matchAnswer: matchAnswer,
+    getSuggestions: getSuggestions,
     getSuggestion: getSuggestion,
     getTodayDateStr: getTodayDateStr,
     getDiveNumber: getDiveNumber,
     getDailyDive: getDailyDive,
     loadDailyDive: loadDailyDive,
     getArchiveList: getArchiveList,
-    getPackPrompts: getPackPrompts
+    getPackPrompts: getPackPrompts,
+    getPromptFamily: getPromptFamily,
+    getPromptDomain: getPromptDomain
   };
 })();

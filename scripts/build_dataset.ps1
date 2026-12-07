@@ -153,38 +153,69 @@ function Clean-FilmDescription {
 }
 
 function Test-IsBlockedDescription {
-  param([string]$Desc)
+  param([string]$Desc, [switch]$AllowTvFilms)
   if (-not $Desc) { return $false }
   $d = $Desc.Trim()
   if ($d -match '^(?:Wikimedia list article|Wikimedia category|short story by|novel by|television series|video game|media franchise|film trilogy|film series)\b') { return $true }
-  if ($d -match '(?i)\b(?:upcoming|unreleased|television film|TV film|TV special|television special|short film|animated short|commercial|advertisement|theme park|amusement ride|web series)\b') { return $true }
-  if ($d -match '\b(?:2026|2027|2028|2029|2030)\b.*\bfilm\b') { return $true }
+  $pat = if ($AllowTvFilms) {
+    '(?i)\b(?:upcoming|unreleased|short film|animated short|commercial|advertisement|theme park|amusement ride|web series)\b'
+  } else {
+    '(?i)\b(?:upcoming|unreleased|television film|TV film|TV special|television special|short film|animated short|commercial|advertisement|theme park|amusement ride|web series)\b'
+  }
+  if ($d -match $pat) { return $true }
+  if ($d -match '\b(?:2027|2028|2029|2030)\b.*\bfilm\b') { return $true }
   return $false
 }
 
 function Get-WikipediaCategoryTitles {
-  param([string[]]$Categories)
+  param([string[]]$Categories, [int]$MaxPerCategory = 250)
   $titles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
   foreach ($cat in $Categories) {
     $continueToken = $null
+    $catCount = 0
     do {
       $url = "${wikiApiEndpoint}?action=query&list=categorymembers&cmtitle=$([System.Uri]::EscapeDataString($cat))&cmlimit=250&cmnamespace=0&cmtype=page&format=json"
       if ($continueToken) {
         $url += "&cmcontinue=$([System.Uri]::EscapeDataString($continueToken))"
       }
-      $resp = Invoke-JsonWithRetry -Url $url -Headers $apiHeaders -TimeoutSec 25 -DelayMs 850
+      $resp = Invoke-JsonWithRetry -Url $url -Headers $apiHeaders -TimeoutSec 18 -DelayMs 750
       if ($resp.query -and $resp.query.categorymembers) {
         foreach ($m in $resp.query.categorymembers) {
           if ($m.title) {
             $t = $m.title.Trim()
             if ($t -notmatch '^(?:List|Index|Category|Template|Portal|Academy Award for)\b' -and $t -notmatch '\bfilmography$') {
               [void]$titles.Add($t)
+              $catCount++
             }
           }
         }
       }
-      $continueToken = if ($resp.continue -and $resp.continue.cmcontinue) { $resp.continue.cmcontinue } else { $null }
+      $continueToken = if ($catCount -lt $MaxPerCategory -and $resp.continue -and $resp.continue.cmcontinue) { $resp.continue.cmcontinue } else { $null }
     } while ($continueToken)
+  }
+  return @($titles)
+}
+
+function Get-WikipediaPageLinks {
+  param([string[]]$Pages, [int]$MaxLinks = 450)
+  $titles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+  foreach ($pg in $Pages) {
+    $url = "${wikiApiEndpoint}?action=parse&page=$([System.Uri]::EscapeDataString($pg))&prop=links&format=json"
+    $resp = Invoke-JsonWithRetry -Url $url -Headers $apiHeaders -TimeoutSec 18 -DelayMs 750
+    if ($resp.parse -and $resp.parse.links) {
+      foreach ($lnk in $resp.parse.links) {
+        if ($titles.Count -ge $MaxLinks) { break }
+        $linkTitle = $lnk.'*'
+        if (-not $linkTitle -and $lnk.title) { $linkTitle = $lnk.title }
+        $ns = if ($null -ne $lnk.ns) { [int]$lnk.ns } else { 0 }
+        if ($ns -eq 0 -and $linkTitle) {
+          $t = $linkTitle.Trim()
+          if ($t -notmatch '^(?:List|Index|Category|Template|Portal|Academy Award for)\b' -and $t -notmatch '\bfilmography$') {
+            [void]$titles.Add($t)
+          }
+        }
+      }
+    }
   }
   return @($titles)
 }
@@ -193,7 +224,8 @@ function Resolve-WikipediaTitlesToRecords {
   param(
     [string[]]$Titles,
     [hashtable]$EntityCache,
-    [System.Collections.Generic.HashSet[string]]$ExistingNorms
+    [System.Collections.Generic.HashSet[string]]$ExistingNorms,
+    [switch]$AllowTvFilms
   )
   $records = New-Object System.Collections.Generic.List[object]
   if (-not $Titles -or $Titles.Count -eq 0) { return $records }
@@ -236,8 +268,8 @@ function Resolve-WikipediaTitlesToRecords {
   for ($i = 0; $i -lt $missingList.Count; $i += 50) {
     $end = [Math]::Min($i + 49, $missingList.Count - 1)
     $batch = $missingList[$i..$end]
-    $url = "${wdApiEndpoint}?action=wbgetentities&ids=$($batch -join '|')&props=labels|descriptions|sitelinks|claims&languages=en|mul&format=json"
-    $resp = Invoke-JsonWithRetry -Url $url -Headers $apiHeaders -TimeoutSec 25 -DelayMs 850
+    $url = "${wdApiEndpoint}?action=wbgetentities&ids=$($batch -join '|')&props=labels|descriptions|aliases|sitelinks|claims&languages=en|mul&format=json"
+    $resp = Invoke-JsonWithRetry -Url $url -Headers $apiHeaders -TimeoutSec 18 -DelayMs 750
     if ($resp.entities) {
       foreach ($prop in $resp.entities.PSObject.Properties) {
         $EntityCache[$prop.Name] = $prop.Value
@@ -262,13 +294,14 @@ function Resolve-WikipediaTitlesToRecords {
     $isBlocked = $false
     $isAllowed = $false
     foreach ($id in $p31Ids) {
+      if ($AllowTvFilms -and $id -eq 'Q506240') { $isAllowed = $true; continue }
       if ($blockedP31.Contains($id)) { $isBlocked = $true }
       if ($allowedFilmP31.Contains($id)) { $isAllowed = $true }
     }
     if ($isBlocked -or -not $isAllowed) { continue }
 
     $rawDesc = if ($ent.descriptions -and $ent.descriptions.en -and $ent.descriptions.en.value) { $ent.descriptions.en.value } else { '' }
-    if (Test-IsBlockedDescription $rawDesc) { continue }
+    if (Test-IsBlockedDescription $rawDesc -AllowTvFilms:$AllowTvFilms) { continue }
 
     $slCount = 0
     if ($ent.sitelinks) {
@@ -285,23 +318,38 @@ function Resolve-WikipediaTitlesToRecords {
       $label = Clean-FilmTitle $wikiTitle
     }
     $label = Clean-FilmTitle $label
+    $labelNorm = Get-NormTitle $label
+    $aliasList = New-Object System.Collections.Generic.List[string]
+    if ($ent.aliases -and $ent.aliases.en) {
+      foreach ($alObj in $ent.aliases.en) {
+        $alVal = Clean-FilmTitle ([string]$alObj.value)
+        if (-not $alVal -or $alVal.Length -lt 2 -or $alVal.Length -gt 60) { continue }
+        if ($alVal -match '[^\u0000-\u024F\u2010-\u2027]') { continue }
+        $alNorm = Get-NormTitle $alVal
+        if ($alNorm -and $alNorm -ne $labelNorm -and ($aliasList -notcontains $alVal)) {
+          $aliasList.Add($alVal)
+          if ($aliasList.Count -ge 3) { break }
+        }
+      }
+    }
 
     $records.Add([pscustomobject]@{
       label     = $label
       sitelinks = [int]$slCount
       desc      = $rawDesc
+      aliases   = @($aliasList)
     })
   }
   return $records
 }
 
 function Convert-BindingsToRecords {
-  param($Bindings)
+  param($Bindings, [switch]$AllowTvFilms)
   $records = New-Object System.Collections.Generic.List[object]
   foreach ($b in $Bindings) {
     if (-not $b.label -or -not $b.label.value) { continue }
     $rawDesc = if ($b.desc -and $b.desc.value) { $b.desc.value } else { '' }
-    if (Test-IsBlockedDescription $rawDesc) { continue }
+    if (Test-IsBlockedDescription $rawDesc -AllowTvFilms:$AllowTvFilms) { continue }
     $sl = 0
     if ($b.sitelinks -and $b.sitelinks.value) {
       $sl = [int]$b.sitelinks.value
@@ -326,21 +374,34 @@ function Convert-RecordsToScoredList {
 
     $sitelinks = [int]$r.sitelinks
     $desc = Clean-FilmDescription $r.desc
+    $recAliases = New-Object System.Collections.Generic.List[string]
+    if ($r.aliases) {
+      foreach ($al in $r.aliases) {
+        if ($al -and ($recAliases -notcontains $al)) { $recAliases.Add([string]$al) }
+      }
+    }
 
     if (-not $byNorm.ContainsKey($norm)) {
       $byNorm[$norm] = [pscustomobject]@{
         label     = $label
         sitelinks = $sitelinks
         desc      = $desc
+        aliases   = $recAliases
       }
     } else {
       $existing = $byNorm[$norm]
+      foreach ($al in $recAliases) {
+        if ($existing.aliases.Count -lt 3 -and ($existing.aliases -notcontains $al)) {
+          $existing.aliases.Add($al)
+        }
+      }
       if ($sitelinks -gt $existing.sitelinks) {
         $bestDesc = if ($desc) { $desc } else { $existing.desc }
         $byNorm[$norm] = [pscustomobject]@{
           label     = $label
           sitelinks = $sitelinks
           desc      = $bestDesc
+          aliases   = $existing.aliases
         }
       } elseif (-not $existing.desc -and $desc) {
         $existing.desc = $desc
@@ -375,8 +436,12 @@ function Convert-RecordsToScoredList {
 
     # Preserve descriptions down to +60 so entries promoted to +85 at runtime keep a non-blank fact
     $fact = if ($pts -ge 60) { $item.desc } else { '' }
-    # 5-tuple: [canonical, points, picks, fact, sitelinks]
-    $out.Add(@([string]$item.label, [int]$pts, [int]$picks, [string]$fact, [int]$item.sitelinks))
+    if ($item.aliases -and $item.aliases.Count -gt 0) {
+      $aliasArr = [string[]]@($item.aliases)
+      $out.Add(@([string]$item.label, [int]$pts, [int]$picks, [string]$fact, [int]$item.sitelinks, $aliasArr))
+    } else {
+      $out.Add(@([string]$item.label, [int]$pts, [int]$picks, [string]$fact, [int]$item.sitelinks))
+    }
   }
   return ,($out.ToArray())
 }
@@ -438,33 +503,34 @@ $queries = [ordered]@{
   'osc-musical'        = Build-FilmQuery '?film wdt:P136 wd:Q842256 .' 350
   'gen-space'          = Build-FilmQuery '{ ?film wdt:P840 wd:Q4169 . } UNION { ?film wdt:P840 wd:Q111 . } UNION { ?film wdt:P840 wd:Q405 . } UNION { ?film wdt:P136 wd:Q468478 . }' 280
   'gen-ocean'          = Build-FilmQuery '{ ?film wdt:P840 wd:Q9430 . } UNION { ?film wdt:P840 wd:Q165 . } UNION { ?film wdt:P840 wd:Q97 . } UNION { ?film wdt:P840 wd:Q98 . } UNION { ?film wdt:P921 wd:Q165 . }' 300
-  'gen-time-travel'    = Build-FilmQuery '{ ?film wdt:P136 wd:Q182154 . } UNION { ?film wdt:P921 wd:Q182154 . }' 250
-  'gen-heist'          = Build-FilmQuery '?film wdt:P136 wd:Q496523 .' 300
+  'gen-time-travel'    = Build-FilmQuery '{ ?film wdt:P136 wd:Q182154 . } UNION { ?film wdt:P921 wd:Q182154 . }' 450
+  'gen-heist'          = Build-FilmQuery '?film wdt:P136 wd:Q496523 .' 350
   'gen-superhero'      = Build-FilmQuery '?film wdt:P136 wd:Q1535153 .' 350
   'gen-horror'         = Build-FilmQuery '?film wdt:P136 wd:Q200092 .' 400
   'gen-sports'         = Build-FilmQuery '?film wdt:P136 wd:Q1339864 .' 300
   'gen-courtroom'      = Build-FilmQuery '?film wdt:P136 wd:Q17013749 .' 250
   'gen-bond'           = Build-FilmQuery '?film wdt:P179 wd:Q2484680 .' 120
   'gen-videogame'      = Build-FilmQuery '?film wdt:P144 ?vg . ?vg wdt:P31 wd:Q7889 .' 250
-  'gen-romcom'         = Build-NotableFilmQuery '?film wdt:P136 wd:Q860626 .' 22 300
-  'gen-comedy'         = Build-NotableFilmQuery '?film wdt:P136 wd:Q157443 .' 35 300
-  'gen-holiday'        = Build-NotableFilmQuery '?film wdt:P136 wd:Q28026639 .' 12 250
-  'gen-coming-of-age'  = Build-NotableFilmQuery '?film wdt:P136 wd:Q212781 .' 14 250
-  'gen-zombie'         = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q2398004 . } UNION { ?film wdt:P136 wd:Q580850 . }' 12 250
-  'gen-western'        = Build-NotableFilmQuery '?film wdt:P136 wd:Q172980 .' 20 300
-  'gen-war'            = Build-NotableFilmQuery '?film wdt:P136 wd:Q369747 .' 24 300
-  'gen-mystery'        = Build-NotableFilmQuery '?film wdt:P136 wd:Q1200678 .' 22 300
-  'gen-dystopia'       = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q1762165 . } UNION { ?film wdt:P136 wd:Q174526 . }' 16 250
-  'gen-monster'        = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q2118815 . } UNION { ?film wdt:P136 wd:Q1194365 . }' 12 250
-  'gen-roadtrip'       = Build-NotableFilmQuery '?film wdt:P136 wd:Q628165 .' 14 250
-  'gen-spy'            = Build-NotableFilmQuery '?film wdt:P136 wd:Q2297927 .' 18 280
+  'gen-romcom'         = Build-NotableFilmQuery '?film wdt:P136 wd:Q860626 .' 12 300
+  'gen-comedy'         = Build-NotableFilmQuery '?film wdt:P136 wd:Q157443 .' 16 350
+  'gen-holiday'        = Build-NotableFilmQuery '?film wdt:P136 wd:Q28026639 .' 6 250
+  'gen-coming-of-age'  = Build-NotableFilmQuery '?film wdt:P136 wd:Q212781 .' 8 300
+  'gen-zombie'         = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q2398004 . } UNION { ?film wdt:P136 wd:Q580850 . }' 6 300
+  'gen-western'        = Build-NotableFilmQuery '?film wdt:P136 wd:Q172980 .' 10 300
+  'gen-war'            = Build-NotableFilmQuery '?film wdt:P136 wd:Q369747 .' 12 300
+  'gen-mystery'        = Build-NotableFilmQuery '?film wdt:P136 wd:Q1200678 .' 12 300
+  'gen-dystopia'       = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q1762165 . } UNION { ?film wdt:P136 wd:Q174526 . }' 8 300
+  'gen-monster'        = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q2118815 . } UNION { ?film wdt:P136 wd:Q1194365 . }' 6 300
+  'gen-roadtrip'       = Build-NotableFilmQuery '?film wdt:P136 wd:Q628165 .' 8 300
+  'gen-spy'            = Build-NotableFilmQuery '?film wdt:P136 wd:Q2297927 .' 10 300
   'fra-star-wars'      = Build-FilmQuery '?film wdt:P179 wd:Q462 .' 80
   'fra-harry-potter'   = Build-FilmQuery '{ ?film wdt:P179 wd:Q216930 . } UNION { ?film wdt:P179 wd:Q28032946 . }' 80
   'fra-mcu'            = Build-FilmQuery '?film wdt:P179 wd:Q642878 .' 100
   'fra-fast-furious'   = Build-FilmQuery '?film wdt:P179 wd:Q1549940 .' 80
-  'fra-jurassic'       = Build-FilmQuery '?film wdt:P179 wd:Q210111 .' 120
-  'fra-tolkien-fantasy'= Build-NotableFilmQuery '?film wdt:P136 wd:Q157394 . ?film wdt:P136 wd:Q319221 .' 18 220
-  'trv-a24'            = Build-FilmQuery '{ ?film wdt:P750 wd:Q16136988 . } UNION { ?film wdt:P272 wd:Q16136988 . }' 220
+  'fra-jurassic'       = Build-FilmQuery '{ ?film wdt:P179 wd:Q210111 . } UNION { ?film wdt:P921 wd:Q430 . }' 180
+  'fra-tolkien-fantasy'= Build-NotableFilmQuery '?film wdt:P136 wd:Q157394 . ?film wdt:P136 wd:Q319221 .' 10 260
+  'trv-a24'            = Build-FilmQuery '{ ?film wdt:P750 wd:Q16136988 . } UNION { ?film wdt:P272 wd:Q16136988 . }' 250
+  'trv-based-on-book'  = Build-NotableFilmQuery '{ ?film wdt:P144 ?book . ?book wdt:P31 wd:Q7725634 . } UNION { ?film wdt:P144 ?book . ?book wdt:P31 wd:Q8261 . }' 14 450
   'trv-twist-ending'   = Build-NotableFilmQuery '?film wdt:P136 wd:Q1342372 .' 999 10
   'ani-pixar'          = Build-FilmQuery '?film wdt:P272 wd:Q127552 .' 120
   'ani-disney'         = Build-FilmQuery '?film wdt:P272 wd:Q1047410 .' 200
@@ -478,6 +544,37 @@ $queries = [ordered]@{
   'star-tom-cruise'    = Build-FilmQuery '?film wdt:P161 wd:Q37079 .' 200
   'star-denzel'        = Build-FilmQuery '?film wdt:P161 wd:Q42101 .' 200
   'star-hans-zimmer'   = Build-FilmQuery '?film wdt:P86 wd:Q76364 .' 250
+  'cre-mockumentary'   = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q472219 . } UNION { ?film wdt:P136 wd:Q185529 . }' 4 280
+  'cre-music-band'     = Build-NotableFilmQuery '{ ?film wdt:P136 wd:Q117467246 . } UNION { ?film wdt:P921 wd:Q215380 . }' 8 280
+  'cre-one-location'   = Build-NotableFilmQuery '?film wdt:P921 wd:Q999999999 .' 999 5
+  'cre-international'  = Build-NotableFilmQuery '{ ?film wdt:P166 wd:Q105304 . } UNION { ?film wdt:P166 wd:Q179808 . }' 10 250
+  'cre-ai-robots'      = Build-NotableFilmQuery '{ ?film wdt:P921 wd:Q11660 . } UNION { ?film wdt:P921 wd:Q11012 . }' 6 300
+  'cre-prison-escape'  = Build-NotableFilmQuery '?film wdt:P136 wd:Q21401869 .' 4 260
+  'cre-train-plane'    = Build-NotableFilmQuery '?film wdt:P921 wd:Q999999999 .' 999 5
+  'cre-about-movies'   = Build-NotableFilmQuery '?film wdt:P921 wd:Q11424 .' 10 250
+  'cre-stop-motion'    = Build-FilmQuery '{ ?film wdt:P31 wd:Q2973181 . } UNION { ?film wdt:P136 wd:Q3072049 . }' 220
+  'cre-neon'           = Build-FilmQuery '{ ?film wdt:P750 wd:Q30607119 . } UNION { ?film wdt:P272 wd:Q30607119 . }' 180
+  'cre-time-loop'      = Build-NotableFilmQuery '?film wdt:P921 wd:Q182154 .' 6 220
+  'dn-nickelodeon'     = Build-FilmQuery '?film wdt:P272 wd:Q1985371 .' 150
+  'dn-dcom'            = Build-NotableFilmQuery '?film wdt:P921 wd:Q999999999 .' 999 5
+  'dn-disney-live'     = Build-NotableFilmQuery '?film wdt:P272 wd:Q191224 .' 10 350
+  'dn-disney-musical'  = Build-FilmQuery '{ ?film wdt:P272 wd:Q1047410 . ?film wdt:P136 wd:Q842256 . } UNION { ?film wdt:P272 wd:Q1047410 . ?film wdt:P136 wd:Q28968511 . }' 120
+  'dn-tv-movies'       = @"
+SELECT ?film ?label ?desc ?sitelinks WHERE {
+  VALUES ?ftype { wd:Q11424 wd:Q202866 wd:Q24869 wd:Q506240 }
+  ?film wdt:P31 ?ftype .
+  ?film wdt:P144 ?tv .
+  { ?tv wdt:P449 wd:Q178837 . } UNION { ?tv wdt:P449 wd:Q154958 . } UNION { ?tv wdt:P272 wd:Q1985371 . } UNION { ?tv wdt:P272 wd:Q1047410 . }
+  OPTIONAL { ?film rdfs:label ?enL . FILTER(LANG(?enL) = "en") }
+  OPTIONAL { ?film rdfs:label ?mulL . FILTER(LANG(?mulL) = "mul") }
+  BIND(COALESCE(?enL, ?mulL) AS ?label)
+  FILTER(BOUND(?label))
+  OPTIONAL { ?film schema:description ?desc . FILTER(LANG(?desc) = "en") }
+  OPTIONAL { ?film wikibase:sitelinks ?sitelinks . }
+}
+ORDER BY DESC(?sitelinks)
+LIMIT 150
+"@
 }
 
 # English Wikipedia category augmentation for sparse/editorial categories
@@ -496,22 +593,54 @@ $wikiCategories = @{
   'dir-james-cameron' = @('Category:Films_directed_by_James_Cameron')
   'osc-best-picture'  = @('Category:Best_Picture_Academy_Award_winners')
   'osc-stephen-king'  = @('Category:Films_based_on_works_by_Stephen_King')
+  'gen-time-travel'   = @('Category:2020s_films_about_time_travel', 'Category:2010s_films_about_time_travel', 'Category:2000s_films_about_time_travel', 'Category:1990s_films_about_time_travel', 'Category:1980s_films_about_time_travel', 'Category:Time_loop_films', 'Category:Canadian_films_about_time_travel', 'Category:American_films_about_time_travel', 'Category:British_films_about_time_travel')
+  'gen-heist'         = @('Category:Heist_films', 'Category:American_heist_films')
+  'gen-courtroom'     = @('Category:Courtroom_films', 'Category:American_legal_drama_films')
+  'gen-spy'           = @('Category:Spy_films', 'Category:Spy_comedy_films')
+  'gen-mystery'       = @('Category:Whodunit_films', 'Category:Detective_films')
   'gen-bond'           = @('Category:James_Bond_films')
   'gen-videogame'      = @('Category:Live-action_films_based_on_video_games', 'Category:Animated_films_based_on_video_games')
   'gen-space'          = @('Category:Films_set_in_outer_space', 'Category:Space_adventure_films')
-  'gen-zombie'         = @('Category:Zombie_films', 'Category:Post-apocalyptic_films')
+  'gen-coming-of-age'  = @('Category:American_coming-of-age_drama_films', 'Category:American_coming-of-age_comedy_films', 'Category:American_high_school_films')
+  'gen-zombie'         = @('Category:Zombie_films', 'Category:American_zombie_films', 'Category:Post-apocalyptic_films')
+  'gen-dystopia'       = @('Category:Dystopian_films', 'Category:Cyberpunk_films')
   'gen-monster'        = @('Category:Kaiju_films', 'Category:Giant_monster_films')
+  'gen-roadtrip'       = @('Category:American_road_movies', 'Category:Road_comedy_films')
   'gen-holiday'        = @('Category:American_Christmas_comedy_films', 'Category:American_Christmas_drama_films')
   'fra-star-wars'      = @('Category:Star_Wars_films')
   'fra-harry-potter'   = @('Category:Harry_Potter_films', 'Category:Fantastic_Beasts_films')
   'fra-mcu'            = @('Category:Marvel_Cinematic_Universe_films')
   'fra-fast-furious'   = @('Category:Fast_&_Furious_films')
+  'fra-jurassic'       = @('Category:Dinosaur_films', 'Category:Animated_films_about_dinosaurs')
   'fra-tolkien-fantasy'= @('Category:Sword_and_sorcery_films', 'Category:High_fantasy_films', 'Category:Films_about_dragons')
-  'trv-twist-ending'   = @('Category:Films_with_surprise_endings')
+  'trv-twist-ending'   = @('Category:Psychological_thriller_films')
   'ani-pixar'          = @('Category:Pixar_animated_films')
   'ani-disney'        = @('Category:Walt_Disney_Animation_Studios_films')
   'ani-dreamworks'    = @('Category:DreamWorks_Animation_films')
+  'cre-mockumentary'  = @('Category:Mockumentary_films', 'Category:Found_footage_films', 'Category:Canadian_mockumentary_films')
+  'cre-music-band'    = @('Category:Films_about_rock_music', 'Category:Films_about_fictional_bands', 'Category:Musical_comedy-drama_films')
+  'cre-one-location'  = @('Category:Films_set_in_one_location')
+  'cre-stop-motion'   = @('Category:Stop-motion_animated_films', 'Category:Clay_animation_films')
+  'cre-prison-escape' = @('Category:Prison_escape_films', 'Category:Prison_films')
+  'cre-train-plane'   = @('Category:Films_set_on_trains', 'Category:Films_set_on_airplanes')
+  'cre-about-movies'  = @('Category:Films_about_filmmaking')
+  'cre-ai-robots'     = @('Category:Films_about_artificial_intelligence', 'Category:Films_about_robots')
+  'cre-time-loop'     = @('Category:Time_loop_films')
+  'cre-international' = @('Category:Best_International_Feature_Film_Academy_Award_winners', "Category:Palme_d'Or_winners")
+  'dn-nickelodeon'    = @('Category:Nickelodeon_Movies_films')
+  'dn-dcom'           = @('Category:Disney_Channel_Original_Movies')
+  'dn-disney-live'    = @('Category:Walt_Disney_Pictures_films')
 }
+
+$wikiPages = @{
+  'trv-a24'        = @('List_of_A24_films')
+  'fra-star-wars'  = @('List_of_Star_Wars_films')
+  'cre-neon'       = @('List_of_Neon_films')
+  'dn-nickelodeon' = @('List_of_Nickelodeon_Movies_productions')
+  'dn-dcom'        = @('List_of_Disney_Channel_original_films')
+}
+
+$allowTvKeys = [System.Collections.Generic.HashSet[string]]::new([string[]]@('dn-dcom', 'dn-tv-movies'))
 
 $entityCache = @{}
 $expansion = [ordered]@{}
@@ -521,10 +650,11 @@ foreach ($key in $queries.Keys) {
   Write-Output "Aggregating $key..."
   $combined = New-Object System.Collections.Generic.List[object]
 
+  $allowTv = $allowTvKeys.Contains($key)
   $wdNorms = [System.Collections.Generic.HashSet[string]]::new()
   try {
     $bindings = Invoke-Sparql -Query $queries[$key]
-    $wdRecords = Convert-BindingsToRecords -Bindings $bindings
+    $wdRecords = Convert-BindingsToRecords -Bindings $bindings -AllowTvFilms:$allowTv
     foreach ($rec in $wdRecords) {
       $combined.Add($rec)
       $n = Get-NormTitle $rec.label
@@ -539,11 +669,26 @@ foreach ($key in $queries.Keys) {
   if ($wikiCategories.ContainsKey($key)) {
     try {
       $wikiTitles = Get-WikipediaCategoryTitles -Categories $wikiCategories[$key]
-      $wikiRecords = Resolve-WikipediaTitlesToRecords -Titles $wikiTitles -EntityCache $entityCache -ExistingNorms $wdNorms
-      $wikiCount = $wikiRecords.Count
-      foreach ($rec in $wikiRecords) { $combined.Add($rec) }
+      $wikiRecords = Resolve-WikipediaTitlesToRecords -Titles $wikiTitles -EntityCache $entityCache -ExistingNorms $wdNorms -AllowTvFilms:$allowTv
+      $wikiCount += $wikiRecords.Count
+      foreach ($rec in $wikiRecords) {
+        $combined.Add($rec)
+        $rn = Get-NormTitle $rec.label
+        if ($rn) { [void]$wdNorms.Add($rn) }
+      }
     } catch {
       Write-Warning "Wikipedia category fetch failed for $key : $($_.Exception.Message)"
+    }
+  }
+
+  if ($wikiPages.ContainsKey($key)) {
+    try {
+      $pageTitles = Get-WikipediaPageLinks -Pages $wikiPages[$key]
+      $pageRecords = Resolve-WikipediaTitlesToRecords -Titles $pageTitles -EntityCache $entityCache -ExistingNorms $wdNorms -AllowTvFilms:$allowTv
+      $wikiCount += $pageRecords.Count
+      foreach ($rec in $pageRecords) { $combined.Add($rec) }
+    } catch {
+      Write-Warning "Wikipedia page link fetch failed for $key : $($_.Exception.Message)"
     }
   }
 
@@ -553,12 +698,25 @@ foreach ($key in $queries.Keys) {
   Write-Output ("  -> {0} unique films (wikidata={1}, wikipedia={2})" -f $list.Count, $wdRecords.Count, $wikiCount)
 }
 
-# Broad query of notable feature films (with sitelinks >= 35) for title-pattern prompts
-Write-Output "Querying Wikidata notable feature films (sitelinks >= 35) for title-pattern prompts..."
-$topQuery = @"
+# Per-decade notable feature films (sitelinks >= 15) + broader title-pattern pool (sitelinks >= 20)
+$decadeRanges = [ordered]@{
+  'dec-1980s' = @('1980-01-01', '1990-01-01', 12)
+  'dec-1990s' = @('1990-01-01', '2000-01-01', 12)
+  'dec-2000s' = @('2000-01-01', '2010-01-01', 14)
+  'dec-2010s' = @('2010-01-01', '2020-01-01', 14)
+  'dec-2020s' = @('2020-01-01', '2027-01-01', 6)
+}
+
+$allPoolRecords = New-Object System.Collections.Generic.List[object]
+foreach ($dKey in $decadeRanges.Keys) {
+  $spec = $decadeRanges[$dKey]
+  Write-Output "Querying Wikidata $dKey ($($spec[0])..$($spec[1]), sitelinks >= $($spec[2]))..."
+  $decQuery = @"
 SELECT ?film ?label ?desc ?sitelinks WHERE {
   ?film wdt:P31 wd:Q11424 .
-  ?film wikibase:sitelinks ?sitelinks . FILTER(?sitelinks >= 35)
+  ?film wikibase:sitelinks ?sitelinks . FILTER(?sitelinks >= $($spec[2]))
+  ?film wdt:P577 ?pub .
+  FILTER(?pub >= "$($spec[0])T00:00:00Z"^^xsd:dateTime && ?pub < "$($spec[1])T00:00:00Z"^^xsd:dateTime)
   OPTIONAL { ?film rdfs:label ?enL . FILTER(LANG(?enL) = "en") }
   OPTIONAL { ?film rdfs:label ?mulL . FILTER(LANG(?mulL) = "mul") }
   BIND(COALESCE(?enL, ?mulL) AS ?label)
@@ -566,33 +724,59 @@ SELECT ?film ?label ?desc ?sitelinks WHERE {
   OPTIONAL { ?film schema:description ?desc . FILTER(LANG(?desc) = "en") }
 }
 ORDER BY DESC(?sitelinks)
-LIMIT 3000
+LIMIT 2000
+"@
+  $decRecs = @()
+  try {
+    $decBindings = Invoke-Sparql -Query $decQuery
+    $decRecs = Convert-BindingsToRecords -Bindings $decBindings
+  } catch {
+    Write-Warning "Decade query failed for $dKey : $($_.Exception.Message)"
+  }
+  $scoredDec = Convert-RecordsToScoredList -Records $decRecs
+  $expansion[$dKey] = $scoredDec
+  $grandTotal += $scoredDec.Count
+  foreach ($r in $decRecs) { $allPoolRecords.Add($r) }
+  Write-Output ("  -> {0} unique films in $dKey" -f $scoredDec.Count)
+}
+
+Write-Output "Querying Wikidata notable feature films (sitelinks >= 20) for title-pattern prompts..."
+$topQuery = @"
+SELECT ?film ?label ?desc ?sitelinks WHERE {
+  ?film wdt:P31 wd:Q11424 .
+  ?film wikibase:sitelinks ?sitelinks . FILTER(?sitelinks >= 20)
+  OPTIONAL { ?film rdfs:label ?enL . FILTER(LANG(?enL) = "en") }
+  OPTIONAL { ?film rdfs:label ?mulL . FILTER(LANG(?mulL) = "mul") }
+  BIND(COALESCE(?enL, ?mulL) AS ?label)
+  FILTER(BOUND(?label))
+  OPTIONAL { ?film schema:description ?desc . FILTER(LANG(?desc) = "en") }
+}
+ORDER BY DESC(?sitelinks)
+LIMIT 6000
 "@
 $topBindings = @()
 try {
   $topBindings = Invoke-Sparql -Query $topQuery
+  foreach ($r in (Convert-BindingsToRecords -Bindings $topBindings)) {
+    $allPoolRecords.Add($r)
+  }
 } catch {
   Write-Warning "Title-pattern broad query failed: $($_.Exception.Message)"
 }
 
-$colorRegex = '(?i)\b(red|blue|green|black|white|yellow|pink|purple|orange|gold|golden|silver|crimson|scarlet|violet|amber|gray|grey|brown)\b'
+$colorRegex = '(?i)\b(red|blue|green|black|white|yellow|pink|purple|orange|gold|golden|silver|crimson|scarlet|violet|amber|gray|grey|brown|emerald|indigo|azure)\b'
 $numberRegex = '(?i)(?:^|\s)(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)(?:\s|$)'
 $oneWordRegex = '^[A-Za-z0-9\-\.\!'':]+$'
-$animalRegex = '(?i)\b(lion|jaws|shark|wolf|wolves|panther|lamb|lambs|dog|dogs|cat|cats|tiger|dragon|bear|bears|bird|mockingbird|eagle|hawk|falcon|fox|horse|monkey|ape|apes|bat|spider|ant|ants|bee|fly|beetle|duck|chicken|rat|mouse|mice|pig|cow|bull|goat|sheep|whale|dolphin|fish|octopus|snake|snakes|crocodile|frog|turtle|owl|crow|raven|swan|lobster|crab|panda|monkey|gorilla)\b'
-$cityRegex = '(?i)\b(new york|los angeles|chicago|seattle|las vegas|miami|boston|san francisco|hollywood|nashville|philadelphia|paris|london|tokyo|rome|venice|bruges|berlin|vienna|prague|amsterdam|dublin|munich|moscow|cairo|casablanca|rio|madagascar|vietnam|america|mexico|france|italy|spain|japan|china|india|ireland|scotland|texas|california|alabama|fargo|brooklyn|manhattan)\b'
+$animalRegex = '(?i)\b(lion|jaws|shark|wolf|wolves|panther|lamb|lambs|dog|dogs|cat|cats|tiger|dragon|bear|bears|bird|mockingbird|eagle|hawk|falcon|fox|horse|horses|stallion|mustang|monkey|ape|apes|bat|spider|ant|ants|bee|bees|fly|beetle|duck|chicken|rat|rats|mouse|mice|pig|pigs|cow|bull|goat|sheep|whale|dolphin|fish|octopus|snake|snakes|crocodile|alligator|frog|turtle|owl|crow|raven|swan|lobster|crab|panda|gorilla|elephant|deer|stag|coyote|jaguar|leopard|cheetah|badger|hedgehog|rabbit|hare|squirrel|beaver|goose|duckling|penguin|seahorse|flamingo|butterfly|moth|scorpion|tarantula|dino|dinosaur)\b'
+$cityRegex = '(?i)\b(new york|los angeles|chicago|seattle|las vegas|miami|boston|san francisco|hollywood|nashville|philadelphia|atlanta|detroit|dallas|houston|new orleans|austin|denver|paris|london|tokyo|rome|venice|bruges|berlin|vienna|prague|amsterdam|dublin|munich|moscow|cairo|casablanca|rio|madagascar|vietnam|america|mexico|france|italy|spain|japan|china|india|ireland|scotland|england|britain|germany|russia|brazil|canada|australia|korea|texas|california|alabama|florida|nevada|fargo|brooklyn|manhattan|bronx|queens|versailles|barcelona|madrid|lisbon|athens|istanbul|bangkok|seoul|shanghai|hong kong|taipei|kyoto|osaka)\b'
 
 $colorRecords = New-Object System.Collections.Generic.List[object]
 $numberRecords = New-Object System.Collections.Generic.List[object]
 $oneWordRecords = New-Object System.Collections.Generic.List[object]
 $animalRecords = New-Object System.Collections.Generic.List[object]
 $cityRecords = New-Object System.Collections.Generic.List[object]
-$dec80sRecords = New-Object System.Collections.Generic.List[object]
-$dec90sRecords = New-Object System.Collections.Generic.List[object]
-$dec00sRecords = New-Object System.Collections.Generic.List[object]
-$dec10sRecords = New-Object System.Collections.Generic.List[object]
-$dec20sRecords = New-Object System.Collections.Generic.List[object]
 
-foreach ($rec in (Convert-BindingsToRecords -Bindings $topBindings)) {
+foreach ($rec in $allPoolRecords) {
   $lbl = $rec.label
   if (-not $lbl) { continue }
   if ($lbl -match $colorRegex) { $colorRecords.Add($rec) }
@@ -602,14 +786,6 @@ foreach ($rec in (Convert-BindingsToRecords -Bindings $topBindings)) {
   }
   if ($lbl -match $animalRegex) { $animalRecords.Add($rec) }
   if ($lbl -match $cityRegex) { $cityRecords.Add($rec) }
-  if ($rec.desc -match '\b(198\d|199\d|200\d|201\d|202\d)\b') {
-    $yr = [int]$matches[1]
-    if ($yr -ge 1980 -and $yr -le 1989) { $dec80sRecords.Add($rec) }
-    elseif ($yr -ge 1990 -and $yr -le 1999) { $dec90sRecords.Add($rec) }
-    elseif ($yr -ge 2000 -and $yr -le 2009) { $dec00sRecords.Add($rec) }
-    elseif ($yr -ge 2010 -and $yr -le 2019) { $dec10sRecords.Add($rec) }
-    elseif ($yr -ge 2020 -and $yr -le 2029) { $dec20sRecords.Add($rec) }
-  }
 }
 
 $expansion['osc-color-title'] = Convert-RecordsToScoredList -Records $colorRecords
@@ -617,17 +793,10 @@ $expansion['osc-number-title'] = Convert-RecordsToScoredList -Records $numberRec
 $expansion['osc-one-word'] = Convert-RecordsToScoredList -Records $oneWordRecords
 $expansion['trv-animal-title'] = Convert-RecordsToScoredList -Records $animalRecords
 $expansion['trv-city-title'] = Convert-RecordsToScoredList -Records $cityRecords
-$expansion['dec-1980s'] = Convert-RecordsToScoredList -Records $dec80sRecords
-$expansion['dec-1990s'] = Convert-RecordsToScoredList -Records $dec90sRecords
-$expansion['dec-2000s'] = Convert-RecordsToScoredList -Records $dec00sRecords
-$expansion['dec-2010s'] = Convert-RecordsToScoredList -Records $dec10sRecords
-$expansion['dec-2020s'] = Convert-RecordsToScoredList -Records $dec20sRecords
 
 $grandTotal += $expansion['osc-color-title'].Count + $expansion['osc-number-title'].Count + $expansion['osc-one-word'].Count +
-  $expansion['trv-animal-title'].Count + $expansion['trv-city-title'].Count +
-  $expansion['dec-1980s'].Count + $expansion['dec-1990s'].Count + $expansion['dec-2000s'].Count +
-  $expansion['dec-2010s'].Count + $expansion['dec-2020s'].Count
-Write-Output "Title/decade additions: color=$($expansion['osc-color-title'].Count), number=$($expansion['osc-number-title'].Count), one-word=$($expansion['osc-one-word'].Count), animal=$($expansion['trv-animal-title'].Count), city=$($expansion['trv-city-title'].Count), 80s=$($expansion['dec-1980s'].Count), 90s=$($expansion['dec-1990s'].Count), 00s=$($expansion['dec-2000s'].Count), 10s=$($expansion['dec-2010s'].Count), 20s=$($expansion['dec-2020s'].Count)"
+  $expansion['trv-animal-title'].Count + $expansion['trv-city-title'].Count
+Write-Output "Title additions: color=$($expansion['osc-color-title'].Count), number=$($expansion['osc-number-title'].Count), one-word=$($expansion['osc-one-word'].Count), animal=$($expansion['trv-animal-title'].Count), city=$($expansion['trv-city-title'].Count)"
 
 # Serialize manually per prompt to avoid PowerShell ConvertTo-Json 0- or 1-element array unrolling bugs
 $propParts = New-Object System.Collections.Generic.List[string]

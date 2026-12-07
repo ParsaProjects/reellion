@@ -94,7 +94,66 @@
     "dir-james-cameron": "mechanical",
     "star-tom-cruise": "mechanical",
     "star-denzel": "mechanical",
-    "star-hans-zimmer": "mechanical"
+    "star-hans-zimmer": "mechanical",
+
+    // Creative, Indie & World Cinema (12)
+    "cre-mockumentary": "hybrid",
+    "cre-music-band": "hybrid",
+    "cre-one-location": "hybrid",
+    "cre-international": "hybrid",
+    "cre-ai-robots": "hybrid",
+    "cre-prison-escape": "hybrid",
+    "cre-train-plane": "hybrid",
+    "cre-about-movies": "hybrid",
+    "cre-stop-motion": "mechanical",
+    "cre-person-name": "hybrid",
+    "cre-neon": "mechanical",
+    "cre-time-loop": "hybrid",
+
+    // Disney & Nickelodeon (5)
+    "dn-nickelodeon": "mechanical",
+    "dn-dcom": "mechanical",
+    "dn-disney-live": "hybrid",
+    "dn-disney-musical": "hybrid",
+    "dn-tv-movies": "hybrid",
+
+    // Party & Crowd Favorites (10)
+    "fun-villain-wins": "hybrid",
+    "fun-sequel-better": "hybrid",
+    "fun-fake-place": "hybrid",
+    "fun-talking-animal": "hybrid",
+    "fun-wedding": "hybrid",
+    "fun-con-artist": "hybrid",
+    "fun-single-day": "hybrid",
+    "fun-school-college": "hybrid",
+    "fun-food-cooking": "hybrid",
+    "fun-survival": "hybrid",
+
+    // TV, Music, Games & Pop Culture (24)
+    "tv-sitcoms": "hybrid",
+    "tv-animated": "hybrid",
+    "tv-drama": "hybrid",
+    "tv-anime": "hybrid",
+    "tv-reality": "hybrid",
+    "tv-scifi-fantasy": "hybrid",
+    "mus-bands": "hybrid",
+    "mus-solo-artists": "hybrid",
+    "mus-hiphop": "hybrid",
+    "mus-one-word-song": "hybrid",
+    "mus-classic-albums": "hybrid",
+    "mus-screen-songs": "hybrid",
+    "gam-nintendo": "hybrid",
+    "gam-franchises": "hybrid",
+    "gam-characters": "hybrid",
+    "gam-indie": "hybrid",
+    "gam-multiplayer": "hybrid",
+    "gam-rpg-openworld": "hybrid",
+    "pop-fast-food": "hybrid",
+    "pop-snacks-candy": "hybrid",
+    "pop-board-games": "hybrid",
+    "pop-in-pairs": "hybrid",
+    "pop-superheroes": "hybrid",
+    "pop-drinks-cereal": "hybrid"
   };
 
   // Fun-Factor "Cult Classic Gem" (+100) registry:
@@ -806,6 +865,246 @@
       { canonical: "True Romance", picks: 185, fact: "1993 marimba-driven theme 'You're So Cool' inspired by Carl Orff." },
       { canonical: "Cool Runnings", picks: 155, fact: "1993 Jamaican bobsled favorite scored by Zimmer." },
       { canonical: "Days of Thunder", picks: 130, fact: "1990 Tony Scott NASCAR drama featuring Zimmer's guitar-synth score." }
+    ],
+    "cre-mockumentary": [
+      { canonical: "The Dirties", picks: 180, fact: "Matt Johnson's 2013 Canadian mockumentary debut winner at Slamdance." },
+      { canonical: "Noroi: The Curse", picks: 165, fact: "Koji Shiraishi's 2005 Japanese found-footage occult mystery." },
+      { canonical: "Man Bites Dog", picks: 140, fact: "1992 Belgian black-comedy crime mockumentary by Remy Belvaux." }
+    ],
+    "cre-music-band": [
+      { canonical: "Frank", picks: 190, fact: "2014 indie comedy starring Michael Fassbender inside a giant papier-mache head." },
+      { canonical: "Hedwig and the Angry Inch", picks: 155, fact: "2001 punk-glam rock musical directed by and starring John Cameron Mitchell." },
+      { canonical: "Control", picks: 135, fact: "Anton Corbijn's 2007 monochrome biopic of Joy Division singer Ian Curtis." }
+    ],
+    "cre-one-location": [
+      { canonical: "The Man from Earth", picks: 185, fact: "2007 cabin dialogue sci-fi drama written by Jerome Bixby." },
+      { canonical: "Pontypool", picks: 150, fact: "2008 Canadian linguistic-virus horror set inside a small radio station." },
+      { canonical: "Tape", picks: 130, fact: "Richard Linklater's 2001 single-motel-room drama with Ethan Hawke and Uma Thurman." }
+    ],
+    "cre-international": [
+      { canonical: "La Haine", picks: 195, fact: "Mathieu Kassovitz's 1995 French black-and-white Parisian banlieue classic." },
+      { canonical: "Stalker", picks: 160, fact: "Andrei Tarkovsky's 1979 Soviet sci-fi odyssey into The Zone." },
+      { canonical: "Persona", picks: 135, fact: "Ingmar Bergman's 1966 Swedish modernist psychological chamber drama." }
+    ],
+    "cre-ai-robots": [
+      { canonical: "Robot Dreams", picks: 190, fact: "Pablo Berger's wordless 2023 animated tale set in 1980s Manhattan." },
+      { canonical: "Metropolis", picks: 155, fact: "Fritz Lang's 1927 silent expressionist landmark featuring the Machine-Man." },
+      { canonical: "Colossus: The Forbin Project", picks: 125, fact: "1970 Cold War thriller about a defense supercomputer seizing nuclear control." }
+    ],
+    "cre-prison-escape": [
+      { canonical: "A Man Escaped", picks: 175, fact: "Robert Bresson's 1956 French WWII prison-break masterwork." },
+      { canonical: "Le Trou", picks: 145, fact: "Jacques Becker's 1960 French tunneling escape classic." },
+      { canonical: "Down by Law", picks: 125, fact: "Jim Jarmusch's 1986 black-and-white New Orleans prison comedy." }
+    ],
+    "cre-train-plane": [
+      { canonical: "The Lady Vanishes", picks: 180, fact: "Alfred Hitchcock's 1938 British mystery set aboard a transcontinental train." },
+      { canonical: "Runaway Train", picks: 150, fact: "1985 Alaskan survival thriller written from a script by Akira Kurosawa." }
+    ],
+    "cre-about-movies": [
+      { canonical: "8½", picks: 195, fact: "Federico Fellini's 1963 surreal masterpiece about a blocked film director." },
+      { canonical: "Day for Night", picks: 160, fact: "Francois Truffaut's 1973 Oscar-winning tribute to making 'Meet Pamela'." },
+      { canonical: "Living in Oblivion", picks: 135, fact: "Tom DiCillo's 1995 indie-filmmaking nightmare starring Steve Buscemi." }
+    ],
+    "cre-stop-motion": [
+      { canonical: "Mary and Max", picks: 185, fact: "Adam Elliot's 2009 claymation pen-pal drama voiced by Toni Collette and Philip Seymour Hoffman." },
+      { canonical: "My Life as a Zucchini", picks: 150, fact: "Claude Barras's 2016 Swiss-French Oscar-nominated stop-motion film." },
+      { canonical: "Mad God", picks: 130, fact: "Phil Tippett's 30-year dark stop-motion passion project released in 2021." }
+    ],
+    "cre-person-name": [
+      { canonical: "Tár", picks: 190, fact: "Todd Field's 2022 psychological drama starring Cate Blanchett as Lydia Tar." },
+      { canonical: "Barton Fink", picks: 155, fact: "Coen brothers' 1991 Palme d'Or winner starring John Turturro." }
+    ],
+    "cre-neon": [
+      { canonical: "Colossal", picks: 185, fact: "NEON's very first theatrical release (2017), starring Anne Hathaway." },
+      { canonical: "Border", picks: 155, fact: "2018 Swedish supernatural drama directed by Ali Abbasi." },
+      { canonical: "La Chimera", picks: 130, fact: "Alice Rohrwacher's 2023 Italian tomb-raiding fable starring Josh O'Connor." }
+    ],
+    "cre-time-loop": [
+      { canonical: "Beyond the Infinite Two Minutes", picks: 190, fact: "2020 Japanese comedy filmed as one continuous shot around a 120-second time monitor." },
+      { canonical: "Synecdoche, New York", picks: 155, fact: "Charlie Kaufman's 2008 labyrinthine life-stage masterpiece starring Philip Seymour Hoffman." },
+      { canonical: "Triangle", picks: 130, fact: "2009 haunted ocean-liner time-loop puzzle starring Melissa George." }
+    ],
+    "dn-nickelodeon": [
+      { canonical: "Good Burger 2", picks: 185, fact: "2023 sequel reuniting Kenan Thompson and Kel Mitchell as Dexter and Ed." },
+      { canonical: "Angus, Thongs and Perfect Snogging", picks: 150, fact: "Gurinder Chadha's 2008 British teen comedy co-produced by Nickelodeon Movies." },
+      { canonical: "Fun Size", picks: 125, fact: "2012 Halloween teen comedy directed by Josh Schwartz and starring Victoria Justice." }
+    ],
+    "dn-dcom": [
+      { canonical: "Motocrossed", picks: 185, fact: "2001 Twelfth Night-inspired motocross DCOM starring Alana Austin." },
+      { canonical: "Phantom of the Megaplex", picks: 155, fact: "2000 movie-theater mystery starring Taylor Handley and Mickey Rooney." },
+      { canonical: "Pixel Perfect", picks: 130, fact: "2004 holographic pop-star DCOM featuring the band Zetta Bytes." }
+    ],
+    "dn-disney-live": [
+      { canonical: "Flight of the Navigator", picks: 190, fact: "1986 time-dilation sci-fi adventure about a boy abducted to 1986." },
+      { canonical: "Return to Oz", picks: 160, fact: "Walter Murch's darkly whimsical 1985 sequel featuring the Wheelers and Tik-Tok." },
+      { canonical: "The Black Hole", picks: 130, fact: "Disney's 1979 deep-space sci-fi epic featuring V.I.N.CENT. and Maximilian." }
+    ],
+    "dn-disney-musical": [
+      { canonical: "The Sword in the Stone", picks: 185, fact: "1963 Arthurian Sherman Brothers musical released as Walt Disney's final animated film." },
+      { canonical: "The Great Mouse Detective", picks: 155, fact: "1986 Basil of Baker Street mystery featuring Vincent Price singing 'The World's Greatest Criminal Mind'." },
+      { canonical: "The Many Adventures of Winnie the Pooh", picks: 130, fact: "1977 anthology compiling Disney's classic Hundred Acre Wood musical featurettes." }
+    ],
+    "dn-tv-movies": [
+      { canonical: "Teacher's Pet", picks: 185, fact: "Gary Baseman's 2004 musical feature adaptation starring Nathan Lane as Spot." },
+      { canonical: "Pooh's Heffalump Movie", picks: 150, fact: "2005 Hundred Acre Wood feature introducing Lumpy the Heffalump." },
+      { canonical: "Rugrats Go Wild", picks: 130, fact: "2003 Nickelodeon crossover uniting the Rugrats and the Wild Thornberrys." }
+    ],
+    "fun-villain-wins": [
+      { canonical: "Fallen", picks: 185, fact: "1998 Denzel Washington supernatural thriller ending on 'Time Is on My Side'." },
+      { canonical: "Skeleton Key", picks: 155, fact: "2005 Louisiana hoodoo gothic thriller starring Kate Hudson." },
+      { canonical: "Brightburn", picks: 130, fact: "2019 dark superhero horror asking what if young Superman turned evil." }
+    ],
+    "fun-sequel-better": [
+      { canonical: "The Bride of Frankenstein", picks: 190, fact: "James Whale's witty 1935 Universal Monsters masterpiece." },
+      { canonical: "For a Few Dollars More", picks: 155, fact: "Sergio Leone's 1965 Dollars Trilogy middle entry with Clint Eastwood and Lee Van Cleef." },
+      { canonical: "22 Jump Street", picks: 130, fact: "2014 college comedy openly mocking the formula of big-budget sequels." }
+    ],
+    "fun-fake-place": [
+      { canonical: "Sin City", picks: 185, fact: "Robert Rodriguez and Frank Miller's stylized 2005 Basin City noir." },
+      { canonical: "City of Ember", picks: 150, fact: "2008 subterranean dying-generator dystopia starring Saoirse Ronan." },
+      { canonical: "Dinotopia", picks: 125, fact: "Gurney-inspired hidden island where humans and dinosaurs coexist." }
+    ],
+    "fun-talking-animal": [
+      { canonical: "Cats Don't Dance", picks: 185, fact: "1997 Gene Kelly-choreographed animated musical about Danny the cat in Hollywood." },
+      { canonical: "A Talking Cat!?!", picks: 150, fact: "Notorious 2013 low-budget family comedy voiced by Eric Roberts." },
+      { canonical: "Babe: Pig in the City", picks: 125, fact: "George Miller's darkly inventive 1998 urban follow-up." }
+    ],
+    "fun-wedding": [
+      { canonical: "Ready or Not", picks: 185, fact: "2019 wedding-night hide-and-seek horror comedy starring Samara Weaving." },
+      { canonical: "REC 3: Genesis", picks: 150, fact: "2012 Spanish zombie outbreak crashing a daytime wedding reception." },
+      { canonical: "The Philadelphia Story", picks: 125, fact: "George Cukor's razor-sharp 1940 society wedding screwball classic." }
+    ],
+    "fun-con-artist": [
+      { canonical: "The Grifters", picks: 185, fact: "Stephen Frears's 1990 neo-noir with Anjelica Huston, John Cusack, and Annette Bening." },
+      { canonical: "Diggstown", picks: 150, fact: "1992 boxing-town ten-man bet con starring James Woods and Louis Gossett Jr." },
+      { canonical: "F for Fake", picks: 125, fact: "Orson Welles's 1973 playful essay film on art forger Elmyr de Hory." }
+    ],
+    "fun-single-day": [
+      { canonical: "Cleo from 5 to 7", picks: 185, fact: "Agnes Varda's 1962 French New Wave afternoon waiting on test results." },
+      { canonical: "Shiva Baby", picks: 150, fact: "Emma Seligman's 2020 panic-attack comedy inside one Brooklyn shiva." },
+      { canonical: "Night on Earth", picks: 125, fact: "Jim Jarmusch's 1991 anthology following five nocturnal taxi rides simultaneously." }
+    ],
+    "fun-school-college": [
+      { canonical: "Real Genius", picks: 185, fact: "1985 Caltech-inspired laser prodigy comedy starring Val Kilmer." },
+      { canonical: "To Sir, with Love", picks: 155, fact: "Sidney Poitier's beloved 1967 East End London classroom drama." },
+      { canonical: "Kicking and Screaming", picks: 130, fact: "Noah Baumbach's 1995 post-graduation inertia comedy about lingering on campus." }
+    ],
+    "fun-food-cooking": [
+      { canonical: "Tampopo", picks: 185, fact: "Juzo Itami's 1985 Japanese 'ramen western' about crafting the perfect noodle bowl." },
+      { canonical: "Like Water for Chocolate", picks: 150, fact: "1992 Mexican magical-realist romance where emotions infuse every dish." },
+      { canonical: "The Taste of Things", picks: 125, fact: "Tran Anh Hung's 2023 Cannes Best Director French culinary romance." }
+    ],
+    "fun-survival": [
+      { canonical: "Hell in the Pacific", picks: 185, fact: "John Boorman's 1968 two-man desert-island standoff with Lee Marvin and Toshiro Mifune." },
+      { canonical: "Flight of the Phoenix", picks: 155, fact: "1965 Sahara plane-crash crew rebuilding a flyable aircraft from wreckage." },
+      { canonical: "Kon-Tiki", picks: 130, fact: "2012 Norwegian true-story balsa-raft Pacific crossing nominated for an Oscar." }
+    ],
+    "tv-sitcoms": [
+      { canonical: "Better Off Ted", picks: 185, fact: "Satirical 2009 workplace comedy set inside amoral megacorp Veridian Dynamics." },
+      { canonical: "Garth Marenghi's Darkplace", picks: 145, fact: "2004 British horror-hospital parody posing as a lost 1980s cult series." }
+    ],
+    "tv-animated": [
+      { canonical: "Home Movies", picks: 180, fact: "Brendon Small and Loren Bouchard's improvisational 1999 cult cartoon." },
+      { canonical: "Infinity Train", picks: 145, fact: "Anthology sci-fi mystery aboard a desert train of glowing puzzle cars." }
+    ],
+    "tv-drama": [
+      { canonical: "Halt and Catch Fire", picks: 190, fact: "AMC's four-season 1980s–90s PC and early-web character drama." },
+      { canonical: "Rectify", picks: 155, fact: "Slow-burn Georgia drama about a man released after 19 years on death row." },
+      { canonical: "Patriot", picks: 130, fact: "Dryly comic espionage drama starring Michael Dorman as folk-singing spy John Tavner." }
+    ],
+    "tv-anime": [
+      { canonical: "Mushishi", picks: 185, fact: "Serene supernatural anthology following wandering researcher Ginko." },
+      { canonical: "Odd Taxi", picks: 150, fact: "2021 tight-knit Tokyo crime mystery told with anthropomorphic animal characters." }
+    ],
+    "tv-reality": [
+      { canonical: "The Mole", picks: 185, fact: "Saboteur-hunting adventure race revived globally by Netflix." },
+      { canonical: "The Joe Schmo Show", picks: 145, fact: "2003 hoax reality parody where every contestant except one was an actor." }
+    ],
+    "tv-scifi-fantasy": [
+      { canonical: "Farscape", picks: 185, fact: "Jim Henson Creature Shop's wild 1999 living-ship sci-fi cult favorite." },
+      { canonical: "Counterpart", picks: 150, fact: "J.K. Simmons stars as two cold-war versions of himself in parallel Berlins." },
+      { canonical: "Dirk Gently's Holistic Detective Agency", picks: 125, fact: "Max Landis and Samuel Barnett's hyper-connected Douglas Adams adaptation." }
+    ],
+    "mus-bands": [
+      { canonical: "King Gizzard & the Lizard Wizard", picks: 190, fact: "Prolific Australian psychedelic rockers with 25+ studio albums." },
+      { canonical: "Cocteau Twins", picks: 155, fact: "Scottish dream-pop innovators famous for Elizabeth Fraser's ethereal vocals." },
+      { canonical: "Ween", picks: 130, fact: "Genre-hopping cult duo Dean and Gene Ween behind 'The Mollusk'." }
+    ],
+    "mus-solo-artists": [
+      { canonical: "Björk", picks: 190, fact: "Icelandic avant-pop icon known for 'Homogenic' and 'Vespertine'." },
+      { canonical: "Sade", picks: 155, fact: "Smooth-soul collective fronted by Sade Adu, creators of 'Diamond Life'." },
+      { canonical: "Fiona Apple", picks: 130, fact: "Critically revered pianist-songwriter behind 'Tidal' and 'Fetch the Bolt Cutters'." }
+    ],
+    "mus-hiphop": [
+      { canonical: "J Dilla", picks: 190, fact: "Detroit beatmaking legend revered for 2006's instrumental opus 'Donuts'." },
+      { canonical: "JPEGMAFIA", picks: 150, fact: "Experimental producer-rapper behind 'Veteran' and 'SCARING THE HOES'." },
+      { canonical: "Del the Funky Homosapien", picks: 125, fact: "Oakland sci-fi lyricist from Hieroglyphics and 'Deltron 3030'." }
+    ],
+    "mus-one-word-song": [
+      { canonical: "Teardrop", picks: 190, fact: "Massive Attack's 1998 trip-hop centerpiece sung by Elizabeth Fraser." },
+      { canonical: "Linger", picks: 155, fact: "The Cranberries' 1993 breakout ballad driven by Dolores O'Riordan." },
+      { canonical: "Sledgehammer", picks: 130, fact: "Peter Gabriel's 1986 stop-motion-video chart topper." }
+    ],
+    "mus-classic-albums": [
+      { canonical: "In the Aeroplane Over the Sea", picks: 190, fact: "Neutral Milk Hotel's 1998 surreal brass-soaked indie folk touchstone." },
+      { canonical: "Loveless", picks: 155, fact: "My Bloody Valentine's 1991 shoegaze guitar-wall milestone." },
+      { canonical: "Madvillainy", picks: 130, fact: "2004 underground rap masterwork uniting MF DOOM and Madlib." }
+    ],
+    "mus-screen-songs": [
+      { canonical: "Falling", picks: 185, fact: "Julee Cruise and Angelo Badalamenti's dreamy 'Twin Peaks' vocal theme." },
+      { canonical: "Nightcall", picks: 150, fact: "Kavinsky's 2010 synthwave opener cruising nighttime Los Angeles in 'Drive'." }
+    ],
+    "gam-nintendo": [
+      { canonical: "Golden Sun", picks: 185, fact: "Camelot's beloved 2001 Game Boy Advance Djinn-collecting RPG." },
+      { canonical: "Chibi-Robo!", picks: 150, fact: "2005 GameCube cult adventure about a four-inch household helper robot." },
+      { canonical: "Rhythm Heaven", picks: 130, fact: "Wacky microgame rhythm series produced by Japanese pop star Tsunku." }
+    ],
+    "gam-franchises": [
+      { canonical: "Persona", picks: 190, fact: "Atlus's stylish social-sim and demon-fusion RPG spinoff." },
+      { canonical: "Chrono Trigger", picks: 155, fact: "1995 Dream Team time-travel SNES RPG with Akira Toriyama art." },
+      { canonical: "Deus Ex", picks: 130, fact: "2000 cyberpunk immersive sim rewarding stealth, hacking, or dialogue." }
+    ],
+    "gam-characters": [
+      { canonical: "Kiryu Kazuma", picks: 185, fact: "The Dragon of Dojima across SEGA's 'Yakuza / Like a Dragon' series." },
+      { canonical: "Vivi Ornitier", picks: 150, fact: "Timid black mage at the philosophical heart of 'Final Fantasy IX'." }
+    ],
+    "gam-indie": [
+      { canonical: "Kentucky Route Zero", picks: 185, fact: "Seven-year magical-realist anthology driving a secret underground highway." },
+      { canonical: "Cave Story", picks: 150, fact: "Studio Pixel's 2004 solo-developed freeware platformer that sparked the indie boom." }
+    ],
+    "gam-multiplayer": [
+      { canonical: "TowerFall", picks: 185, fact: "Matt Thorson's lightning-fast four-player couch archery brawler." },
+      { canonical: "Keep Talking and Nobody Explodes", picks: 150, fact: "Asymmetric bomb-defusal party game played with a printed paper manual." }
+    ],
+    "gam-rpg-openworld": [
+      { canonical: "Planescape: Torment", picks: 185, fact: "1999 philosophical Infinity Engine RPG opening inside the Mortuary." },
+      { canonical: "Kenshi", picks: 145, fact: "Unforgiving squad-based desert sandbox RPG built over 12 years by Lo-Fi Games." }
+    ],
+    "pop-fast-food": [
+      { canonical: "Waffle House", picks: 185, fact: "24/7 Southern diner icon used informally to gauge storm severity." },
+      { canonical: "Cook Out", picks: 145, fact: "Southeastern drive-thru famous for 40+ milkshake flavors and trays." }
+    ],
+    "pop-snacks-candy": [
+      { canonical: "Zapp's", picks: 185, fact: "Louisiana kettle-cooked potato chips famous for Voodoo flavor." },
+      { canonical: "Tim Tam", picks: 150, fact: "Australian chocolate-malted biscuit celebrated for the 'Tim Tam Slam'." }
+    ],
+    "pop-board-games": [
+      { canonical: "Root", picks: 185, fact: "Asymmetric woodland warfare game featuring cats, birds, and the Vagabond." },
+      { canonical: "Twilight Imperium", picks: 145, fact: "Epic 6–8 hour galactic-senate board game marathon." }
+    ],
+    "pop-in-pairs": [
+      { canonical: "Castanets", picks: 185, fact: "Paired Spanish hardwood shells clicked in flamenco rhythm." },
+      { canonical: "Nostrils", picks: 150, fact: "Twin breathing passages hiding right above your upper lip." },
+      { canonical: "Pince-nez", picks: 125, fact: "Classic armless spectacles pinching the bridge of the nose." }
+    ],
+    "pop-superheroes": [
+      { canonical: "Squirrel Girl", picks: 185, fact: "Unbeatable Marvel hero who famously defeated Thanos and Doctor Doom." },
+      { canonical: "Booster Gold", picks: 145, fact: "25th-century glory-seeking DC time traveler with robot Skeets." }
+    ],
+    "pop-drinks-cereal": [
+      { canonical: "Irn-Bru", picks: 190, fact: "Scotland's bright-orange national fizzy drink outselling colas." },
+      { canonical: "Moxie", picks: 150, fact: "Maine's fiercely bittersweet 1884 soft drink made with gentian root." },
+      { canonical: "Grape-Nuts", picks: 125, fact: "1897 ultra-crunchy wheat-and-barley cereal containing neither grapes nor nuts." }
     ]
   };
 
@@ -898,24 +1197,52 @@
 
   function normalizeTitle(raw) {
     if (!raw) return "";
-    return String(raw)
+    let s = String(raw)
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/&/g, " and ")
+      .replace(/½/g, " 1 2 ")
+      .toLowerCase();
+
+    // Collapse dotted initialisms before stripping punctuation (e.g. "E.T." -> "et", "A.I." -> "ai")
+    let prev;
+    do {
+      prev = s;
+      s = s.replace(/\b([a-z])\.(?=[a-z](?:\b|\.))/g, "$1");
+    } while (s !== prev);
+
+    s = s
+      .replace(/[&+]/g, " and ")
       .replace(/['’`]/g, "")
       .replace(/[^a-z0-9\s]/g, " ")
       .replace(/\s+/g, " ")
       .trim()
+      .replace(/\bmr\b/g, "mister")
+      .replace(/\bmrs\b/g, "missus")
+      .replace(/\bdr\b/g, "doctor")
+      .replace(/\bst\b/g, "saint")
+      .replace(/\b(?:vs|versus)\b/g, "v")
       .replace(/\bpt\b/g, "part")
       .replace(/\bvol\b/g, "volume")
-      .replace(/\bpart\s+ii\b/g, "2")
-      .replace(/\bii\b/g, "2")
-      .replace(/\biii\b/g, "3")
-      .replace(/\biv\b/g, "4")
+      .replace(/\bpart\s+(?:ii|2)\b/g, "2")
+      .replace(/\bpart\s+(?:iii|3)\b/g, "3")
+      .replace(/\bpart\s+(?:iv|4)\b/g, "4")
       .replace(/\s+/g, " ")
-      .trim()
-      .replace(/^(the|a|an)\s+/, "");
+      .trim();
+
+    if (!s) return "";
+    const romanMap = { ii: "2", iii: "3", iv: "4", v: "5", vi: "6", vii: "7", viii: "8", ix: "9", x: "10" };
+    const words = s.split(" ");
+    if (words.length >= 2) {
+      for (let i = 0; i < words.length; i++) {
+        if (romanMap[words[i]]) {
+          words[i] = romanMap[words[i]];
+        }
+      }
+      s = words.join(" ");
+    }
+
+    const stripped = s.replace(/^(?:the|a|an)\s+/, "");
+    return stripped.length >= 2 ? stripped : s;
   }
 
   function clamp(val, min, max) {
