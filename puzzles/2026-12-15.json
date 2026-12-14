@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-15",
+  "diveNumber": 20,
+  "promptIds": [
+    "gen-monster",
+    "gen-videogame",
+    "cre-one-location",
+    "fun-single-day",
+    "mus-solo-artists",
+    "osc-sequel",
+    "tv-drama"
+  ]
+}
